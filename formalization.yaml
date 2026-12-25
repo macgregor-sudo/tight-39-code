@@ -24,13 +24,6 @@
   },
   "sources": [
     {
-      "type": "original-proof",
-      "title": "On the local geometry of the tight 39-point code in 𝕆P²",
-      "relationship": "other",
-      "location": "README.md and the modules imported by Solution.lean",
-      "note": "Formal proofs of the 29 compared statements. The complex component theorem, the local dimension theorem in small inductive dimension and the bounds for overlap potentials are proved here and are not in the paper listed next. This source classification is not a novelty certification. Established mathematical inputs and borrowed formal implementations are attributed separately."
-    },
-    {
       "type": "paper",
       "title": "On the local geometry of the tight 39-point code in the octonionic projective plane",
       "authors": [
@@ -39,7 +32,7 @@
       "relationship": "formalizes",
       "id": "https://hexagonmath.org/abs/2611.00340v3",
       "location": "Table 2 in Section 9 gives the status of every numbered statement and the corresponding Lean declarations",
-      "note": "Version 3, 24 December 2026. The Lean code is that of revision 46f01c135aacea9003435e7f1dc99b4a69568e83, which the paper names. Some numbered statements are proved only in the text of the paper; Table 2 and the three comments after it say which, and where a formal statement is narrower than the printed one."
+      "note": "Version 3, 24 December 2026. The Lean code is that of revision 46f01c135aacea9003435e7f1dc99b4a69568e83, which the paper names. Some numbered statements are proved only in the text of the paper; Table 2 and the three comments after it say which, and where a formal statement is narrower than the printed one. The complex component theorem, the local dimension theorem in small inductive dimension and the bounds for overlap potentials are proved in the package and are not in the paper."
     },
     {
       "type": "paper",
