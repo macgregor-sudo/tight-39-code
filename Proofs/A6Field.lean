@@ -10,10 +10,9 @@ public import Mathlib.Tactic.NormNum.Prime
 
 Every file of the A6 compact library uses Mathlib's `ZMod.instField` (Mathlib/Algebra/Field/ZMod.lean), selected by the
 single `Fact (Nat.Prime 1048573)` instance below. No other `Field (ZMod 1048573)` instance or `Fact` instance may be
-declared anywhere in the library (Q's `Matrix.zmodField` is only ever used by Q inside proofs via `letI`; the
-feasibility copy of TopGlue's global `fieldZMod1048573` instance is removed). `zmodField_eq` records that Q's structure
-is definitionally Mathlib's (`A6Compact.zmodField_eq`, proved by `rfl` in interface/A6SpecLin.lean), so facts proved
-under Q's `letI` transfer.
+declared anywhere in the library (`Matrix.zmodField` is used only inside proofs, via `letI`).
+`A6Compact.zmodField_eq` (`A6SpecLin.lean`, proved by `rfl`) records that this structure is
+definitionally Mathlib's, so facts proved under that `letI` transfer.
 Lean v4.35.0-rc2, Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55; Mathlib-only imports (cheap for certificate files).
 -/
 
@@ -27,7 +26,7 @@ theorem prime_p : Nat.Prime 1048573 := by norm_num
 /-- THE primality instance (selects Mathlib's `ZMod.instField`). -/
 instance fact_prime_p : Fact (Nat.Prime 1048573) := ⟨prime_p⟩
 
-/-- The field `F = ZMod 1048573`. -/
+/-- The field `F = ZMod 1048573` (in the A6 files `F` is this field, not the residual map). -/
 abbrev F : Type := ZMod 1048573
 
 end A6Compact

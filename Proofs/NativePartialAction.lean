@@ -8,8 +8,8 @@ set_option backward.proofsInPublic true
 /-!
 # Partial actions preserve every original configuration row
 
-The component predicate below has exactly the four branches of the original F
-family. In particular its pair condition is scalar, including pairs within a
+The component predicate below has exactly the four kinds of equation of the
+system F. In particular its pair condition is scalar, including pairs within a
 frame. No within-frame Jordan-product condition is added. The evaluation theorem
 binds this predicate to every original numbered polynomial, without using G.
 
@@ -68,7 +68,7 @@ structure OriginalEquations (h t : S) (C : Configuration S) : Prop where
     coordinatePairing (C ij.val.1) (C ij.val.2) =
       if ij.val.1.val / 3 = ij.val.2.val / 3 then 0 else t
 
-/-- Evaluation of the four typed original residual branches. -/
+/-- Evaluation of the four kinds of equation of F. -/
 def originalValue (h t : S) (C : Configuration S) : FLabel → S
   | .inl (i, k) => coordinateProduct h (C i) (C i) k - C i k
   | .inr (.inl i) => coordinateTrace (C i) - 1
@@ -102,7 +102,7 @@ private theorem eval_point (C : Configuration S) (i : Fin 39) (k : Fin 27) :
     MvPolynomial.eval (pack C) (point i k) = C i k := by
   simp only [point, MvPolynomial.eval_X, pack_variableIndex]
 
-/-- All four original typed branches evaluate to their literal component formulas. -/
+/-- All four kinds of equation evaluate to their literal component formulas. -/
 theorem eval_fResidual (h t : S) (C : Configuration S) (q : FLabel) :
     MvPolynomial.eval (pack C) (fResidual h t q) = originalValue h t C q := by
   rcases q with ⟨i, k⟩ | i | ⟨f, k⟩ | ij

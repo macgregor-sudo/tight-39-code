@@ -5,7 +5,7 @@ public import NativePartialAction
 @[expose] public section
 
 /-!
-Frame-preserving relabelling of the literal original native residuals.
+Frame-preserving relabeling of the literal original native residuals.
 The action is pullback: the new point (f,a) is the old point (σ f, τ f a).
 The induced residual permutation retains all four original row blocks, including
 every unordered point pair with its within-frame 0 / cross-frame t convention.
@@ -124,7 +124,7 @@ private theorem pair_value (h t : S) (C : Configuration S) (p : Pair 39) :
       eq_comm.trans hframe
     simp only [hframe']
 
-/-- Off-shell equivariance of every existing typed residual, with no solution premise. -/
+/-- Equivariance of every residual at every configuration, not only at solutions. -/
 theorem originalValue_relabel (h t : S) (C : Configuration S) (q : FLabel) :
     originalValue h t (relabel σ τ C) q =
       originalValue h t C (labelPerm σ τ q) := by
@@ -138,14 +138,14 @@ theorem originalValue_relabel (h t : S) (C : Configuration S) (q : FLabel) :
     rfl
   · exact pair_value σ τ h t C p
 
-/-- Off-shell equivariance in the literal all-2184 polynomial row numbering. -/
+/-- Equivariance at every configuration, in the numbering of all 2184 rows of F. -/
 theorem original_fRow_relabel (h t : S) (C : Configuration S) (r : Fin 2184) :
     MvPolynomial.eval (pack (relabel σ τ C)) (fRow h t r) =
       MvPolynomial.eval (pack C) (fRow h t (rowPerm σ τ r)) := by
   rw [eval_fRow, eval_fRow, originalValue_relabel]
   simp only [rowPerm, Equiv.trans_apply, fNumber.symm_apply_apply]
 
-/-- Relabelling preserves and reflects the exact original solution set. -/
+/-- Relabeling preserves and reflects the exact original solution set. -/
 theorem all_original_F_iff (h t : S) (C : Configuration S) :
     (∀ r : Fin 2184, MvPolynomial.eval (pack (relabel σ τ C)) (fRow h t r) = 0) ↔
       ∀ r : Fin 2184, MvPolynomial.eval (pack C) (fRow h t r) = 0 := by

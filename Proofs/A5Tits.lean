@@ -5,13 +5,13 @@ public import A5Defs
 @[expose] public section
 
 /-!
-# The two-sided Tits action as a native automorphism (piece TITS)
+# The two-sided Tits action as a native automorphism
 
-In the accepted Tits coordinates (`nativeTitsMatrixPair x = (a, B)`, `a` Hermitian), the map
+In the Tits coordinates (`nativeTitsMatrixPair x = (a, B)`, `a` Hermitian), the map
 `(a, B) ↦ (g a gᴴ, g B hᴴ)` is a native Jordan automorphism when `g, h` are unitary with
 `det g = det h` (so in particular for `g, h ∈ SU(3)` and for conjugation by any unitary `u`,
-`g = h = u`). Route: the accepted product formula `native_tits_product_pair`
-(`compactSecondTitsProduct`) and injectivity of `nativeTitsMatrixPair`, in the style of the accepted
+`g = h = u`). Route: the product formula `native_tits_product_pair`
+(`compactSecondTitsProduct`) and injectivity of `nativeTitsMatrixPair`, in the style of
 `NativeRightSU3Action`; the adjugate term uses `adj (g B hᴴ) = det g · conj (det h) · h adj B gᴴ`-type
 identities for unitary `g, h` (classical: Yokota, arXiv:0902.0431, Thm 2.12.2, with the fixer on the
 other side; here the native convention puts right multiplication on `B`).
@@ -71,7 +71,7 @@ private theorem tits_adjugate_two_sided {g h : TitsComplexMatrix} (hg : g * gᴴ
   rw [Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, hs, one_smul,
     Matrix.mul_assoc]
 
-/-- Visible product covariance under `(a, B) ↦ (g a gᴴ, g B hᴴ)`. -/
+/-- Covariance of the first component of the product under `(a, B) ↦ (g a gᴴ, g B hᴴ)`. -/
 private theorem tits_productComplex_two {g h : TitsComplexMatrix} (hg : g * gᴴ = 1)
     (hh : h * hᴴ = 1) (a B c D : TitsComplexMatrix) :
     compactSecondTitsProductComplex (g * a * gᴴ) (g * B * hᴴ) (g * c * gᴴ) (g * D * hᴴ) =
@@ -91,7 +91,8 @@ private theorem tits_productComplex_two {g h : TitsComplexMatrix} (hg : g * gᴴ
   simp only [Matrix.mul_add, Matrix.add_mul, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul,
     Matrix.smul_mul, Matrix.mul_one, hg]
 
-/-- Hidden product covariance under `(a, B) ↦ (g a gᴴ, g B hᴴ)`, `det g = det h`. -/
+/-- Covariance of the second component of the product under `(a, B) ↦ (g a gᴴ, g B hᴴ)`,
+`det g = det h`. -/
 private theorem tits_productHidden_two {g h : TitsComplexMatrix} (hg : g * gᴴ = 1)
     (hh : h * hᴴ = 1) (hdet : g.det = h.det) (a B c D : TitsComplexMatrix) :
     compactSecondTitsProductHidden (g * a * gᴴ) (g * B * hᴴ) (g * c * gᴴ) (g * D * hᴴ) =
@@ -151,13 +152,13 @@ theorem titsTwoSided_pair (g h : TitsComplexMatrix) (x : Glennie.Albert) :
   rw [Elim.mkPoint_pair]
   rfl
 
-/-- The native trace is the real part of the trace of the visible block. -/
+/-- The native trace is the real part of the trace of the component `a`. -/
 private theorem tits_trace_pair (x : Glennie.Albert) :
     ((Glennie.trace x : ℝ) : ℂ) = (nativeTitsMatrixPair x).1.trace :=
   (hermitianMatrix_trace (toTitsCoordinates x)).symm
 
 /-- Jordan law and trace: the two-sided action by unitaries with equal determinant is a native
-automorphism. Classical (Yokota, arXiv:0902.0431, Thm 2.12.2); proved here from the accepted
+automorphism. Classical (Yokota, arXiv:0902.0431, Thm 2.12.2); proved here from the
 second Tits product formula `native_tits_product_pair`. -/
 theorem titsTwoSided_isNativeAut {g h : TitsComplexMatrix} (hg : g * gᴴ = 1) (hh : h * hᴴ = 1)
     (hdet : g.det = h.det) : IsNativeAut (titsTwoSided g h) where

@@ -4,17 +4,17 @@ public import PairingA5PreCfg
 @[expose] public section
 
 noncomputable section
-/- Exact finite-dimensional chart data and germ conventions, inline fragment.
- Requires Mathlib.Analysis.Normed.Algebra.MatrixExponential. These definitions
- do not specify the four native branches or their chosen slice map. -/
+/- The coordinate blocks and the germ conventions (`IsGermImage`, `IsGermSubset`) are defined
+ in PairingDefinitions.lean. They do not specify the four families
+ or their chosen slice map. -/
 namespace Option2StatementA5
 open Complex Filter Topology
 open scoped Matrix BigOperators
 
 end Option2StatementA5
 
-/- Exact phase-chart and eighteen-parameter anchored family constructors.
-Requires the checked A5PreCfgDefinitions and A5ChartDefinitions fragments. -/
+/- The torus coordinates of a phase triple and the eighteen-parameter family containing
+quartet `H` (`preMap`) are defined in PairingDefinitions.lean. -/
 namespace Option2StatementA5Anchor
 open CKM.NativeFirstOrder Option2StatementA5
 open scoped BigOperators

@@ -35,8 +35,8 @@ theorem referenceNativePhase_mem : referenceNativePhase ∈ nativePivotLocus :=
 theorem nativePivotLocus_nonempty : nativePivotLocus.Nonempty :=
   ⟨referenceNativePhase, referenceNativePhase_mem⟩
 
-/-- Accepted polynomial density is applied on the ACTUAL four-phase torus.
-This is only a Jacobian pivot locus, not the quadratic/Hilbert propagation. -/
+/-- Polynomial density is applied on the ACTUAL four-phase torus.
+This is only the locus of nonzero selected minor, not the quadratic/Hilbert propagation. -/
 theorem isOpen_dense_nativePivotLocus : IsOpen nativePivotLocus ∧ Dense nativePivotLocus := by
   rw [nativePivotLocus_eq_polynomial]
   exact ⟨CKM.NativeGoodPhase.isOpen_evalNeZeroSet pivotPolynomial,

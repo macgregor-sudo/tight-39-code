@@ -10,6 +10,14 @@ public import HTPhaseKronSem
 /-!
 # Integer value engine for `Σ_r ℓ_r(u) Q_r(N(y)·Φ(u))` (computation only)
 
+Here `ℓ_r` are the entries of a covector, `Q_r` is the quadratic part of row `r`,
+`N(y) = Σ_j y_j (A_j − K_j)` with the operators of `HTPCValAData` and `DirKData`, and `Φ(u)`
+(`PhiR`; `u` is written `U` in `HTPCValEngSound`) is the configuration `P(ξ)` at `u = ξ/ξ_*`, with
+`ξ_*` the base parameter. *Book* refers to the paper's quadratic maps `H` and `T` (Appendix C).
+*Window* `t` is the nine points `3+9t, …, 11+9t` of the paper's lobe `t`, and *sheet* `t` its family
+of quartet `t`. `J_t` (`jMem`) is spanned by the three diagonal coordinates and three coordinate
+planes, one in each off-diagonal entry; it is the subalgebra `A_t` of Section 4 of the paper.
+
 Everything is computed in the kernel from ORIGINAL data: the base point `baseQ12`, the plane characters
 `planeExp`, the typed row labels, the certificate operators (the derivation-extension lists `aPairs` and the specified
 `kPairs`), the covector list and the Book quadric `Dictionary.terms`. No computed table is a literal.
@@ -17,10 +25,12 @@ Everything is computed in the kernel from ORIGINAL data: the base point `baseQ12
 Structural reduction (proved in `HTPCValEngSound`): on a window state `p` (window `t`), `w_p = (N(y)Φ(u))_p` lies in
 `J_t` and only the generators of sheet `t` contribute; pair rows between different windows reduce to the three
 diagonal coordinates; idempotency rows `(p,k)` with `k ∉ J_t` vanish (product closure of `J_t`); trace and frame rows
-have no quadratic part. So the engine needs `4bD·w` only on the 108 window-diagonal coordinates (`dAt`, Laurent terms
-keyed by `eKey + M·j`), and checks each window block `(t,t')` separately against the Book quadric terms whose two
-sheets are `{t,t'}` (`blockCheck`, one kernel declaration per block). Integer phased point adapted from the phased-covector engine’s
-`HTPCovEngine` (first-party team code, same workspace), renamed into `ValEng`.
+have no quadratic part. So the engine needs `4bD·w` only on the 108 window-diagonal coordinates
+(`dPoly`, `d0`, `wd`: Laurent terms keyed by `eKey`, one list per generator), and checks each window
+block `(t,t')` separately against the Book quadric terms whose two sheets are `{t,t'}`
+(`blockCheck`, one kernel declaration per block). Integer phased point adapted from the
+phased-covector engine’s `HTPCovEngine` (first-party team code, same workspace), renamed into
+`ValEng`.
 -/
 
 set_option autoImplicit false
@@ -216,7 +226,7 @@ def part (pe : PEntry) : ℕ :=
   | .inr (.inr (.inr ij)) => blk (winSt ij.val.1.val) (winSt ij.val.2.val)
   | _ => 16
 
-/-- The packed block integer of one entry: `wz · Σ_{c<3} wd(p,c,1) · wd(q,c,6)`. -/
+/-- The packed block integer of one entry: `wz · Σ_{c<3} wd(p,c,1) · wd(q,c,24)`. -/
 def bInt (K : ℕ) (pe : PEntry) : Z4 :=
   match pe.e.label with
   | .inr (.inr (.inr ij)) =>

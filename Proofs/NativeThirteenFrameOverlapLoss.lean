@@ -15,9 +15,9 @@ set_option backward.proofsInPublic true
 The carrier and Frame predicate are the existing literal Glennie declarations.
 Unordered frame pairs use their unique increasing order. Within each frame,
 unordered pairs of its three labels likewise use increasing order. The disjoint
-sum of within-frame and cross-frame indices defines the full pair energy below.
+sum of within-frame and cross-frame indices defines the full overlap loss below.
 No native norm/distance comparison, global optimality or distinctness is assumed.
-The imported native source owners retain their existing provenance and notices.
+The imported native source modules retain their existing provenance and notices.
 -/
 
 open scoped BigOperators
@@ -34,7 +34,7 @@ abbrev ThirteenPointPair := ThirteenWithinPair ⊕ ThirteenCrossPair
 theorem thirteen_frame_pair_card : Fintype.card ThirteenFramePair = 78 := by decide
 theorem frame_triple_pair_card : Fintype.card FrameTriplePair = 3 := by decide
 
-/-- There are 39 labelled entries; this does not assert distinctness of their values. -/
+/-- There are 39 labeled entries; this does not assert distinctness of their values. -/
 theorem thirteen_frame_entry_card : Fintype.card ThirteenFrameEntry = 39 := by
   norm_num [ThirteenFrameEntry, Fintype.card_prod]
 
@@ -103,7 +103,7 @@ theorem thirteen_frame_energy_decomposition
     norm_num
   rw [hwithin]
 
-/-- Actual thirteen-frame pair loss is comparable to the literal cross-overlap
+/-- Actual thirteen-frame overlap loss is comparable to the literal cross-overlap
 squared residual. Regularity is required near `1/3`, not at the constant within-
 frame value `0`. No native residual-to-distance estimate is used or concluded. -/
 theorem thirteen_frame_overlap_loss_sandwich

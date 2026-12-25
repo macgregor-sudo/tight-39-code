@@ -9,15 +9,16 @@ public import HTRouteKron
 # H values at phase ξ (first-party)
 
 `Hxi_value`: for every unit ξ and every real ambient direction `V`,
-`residualHxi ξ (originalF (Pξ + V))_ia = U^{-c_ia} · q_ia(d_i(U)⁻¹ · V)`, where `q_ia` is the ACTUAL
-contracted quadratic of `weightC i a` at the accepted base (`contractedQuadratic Pbase (weightC i a)`).
-`H_base_quadratic`: `BookHT.H z i a = q_ia(realV z)` (accepted fixed-seed `native_H_reproduction`,
-HTRouteKron, plus the accepted quadratic expansion `contractedF_add_eq_quadratic`).
-Hence the value identity at phase ξ is EXACTLY the transported anchor-velocity identity
-`TAV : q_ia(d_i(U)⁻¹ · V z) = U^{c_ia} · q_ia(realV z)`, which only reads the quartet-`i` anchor
-coordinates (accepted `hasAnchorSupport`). `H_reproduction_of_TAV` proves the Book value from it.
-`TAV_low`: for quartets 0, 1 (d_i = id, c = 1) TAV holds for every direction that equals `realV z`
-on the 21 states of frame 0 and windows 0, 1.
+`residualHxi ξ (originalF (Pξ + V))_ia = c_ia(U)⁻¹ · q_ia(d_i(U)⁻¹ · V)`, where
+`c_ia(U) = U^{cExp i a}` and `q_ia` is the contracted quadratic of `weightC i a` at the base
+parameter ξ_* (`exactPhases`), `contractedQuadratic Pbase (weightC i a)`. `H_base_quadratic`:
+`BookHT.H z i a = q_ia(realV z)` (`native_H_reproduction` in HTRouteKron, plus the expansion
+`contractedF_add_eq_quadratic`); `BookHT.H` is the map `H` of the paper. Hence the value identity at
+phase ξ is exactly the transported identity `TAV : q_ia(d_i(U)⁻¹ · V z) = c_ia(U) · q_ia(realV z)`,
+which only reads the coordinates of the points of quartet `i` (`hasAnchorSupport`).
+`H_reproduction_of_TAV` proves the value of `H` from it. `TAV_low`: for quartets 0, 1 (where d_i =
+id and c = 1) TAV holds for every direction equal to `realV z` on the 21 points of frame 0, lobes 0
+and 1.
 -/
 
 set_option autoImplicit false
@@ -46,7 +47,7 @@ theorem contract_real (ell : Weights) (x : Fin 1053 → ℝ) :
   refine Finset.sum_congr rfl fun r _ => ?_
   rw [← eval_real_row]; rfl
 
-/-- The base value is the base contracted quadratic on `realV z` (fixed seed). -/
+/-- The base value is the base contracted quadratic on `realV z` (at the base parameter). -/
 theorem H_base_quadratic (z : BookHT.Blocks) (i : Fin 4) (a : Fin 3) :
     (BookHT.H z i).ofLp a = eval (cplx (realV z)) (qH i a) := by
   rw [← Option2.NativeStress.HTRouteKron.native_H_reproduction z i a]
@@ -70,7 +71,8 @@ theorem Hxi_value (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (i : Fin 4) (a : F
   rw [h]
   rfl
 
-/-- The transported anchor-velocity identity (the exact remaining value statement). -/
+/-- The transported identity for the values on quartet `i`. `H_reproduction_phase`
+(HTPhaseCompleteHPhase) proves the value identity at every unit phase by another route. -/
 def TAV (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (V : BookHT.Blocks → Fin 1053 → ℝ) : Prop :=
   ∀ (i : Fin 4) (a : Fin 3) (z : BookHT.Blocks),
     eval (stateAct (invCartan (Ux ξ hξ) i) (cplx (V z))) (qH i a) =
@@ -86,7 +88,7 @@ theorem H_reproduction_of_TAV (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (V : B
   intro a
   rw [Hxi_value, hT i a z, H_base_quadratic, ← mul_assoc, mul_comm (mono _ _), mono_mul_neg, one_mul]
 
-/-- The base quadratic only reads quartet-`i` anchor coordinates. -/
+/-- The base quadratic only reads the coordinates of the points of quartet `i`. -/
 theorem qH_anchor_congr (i : Fin 4) (a : Fin 3) (X Y : Fin 1053 → ℂ)
     (h : ∀ v, AnchorCoordinate i v → X v = Y v) : eval X (qH i a) = eval Y (qH i a) := by
   rw [qH, ← contractedF_add_eq_quadratic Pbase _ Pbase_solution (Pbase_equilibrium i a),
@@ -106,7 +108,7 @@ theorem invCartan_low (U : Fin 4 → ℂˣ) (i : Fin 4) (hi : i = 0 ∨ i = 1) (
     funext j; rw [hd]; simpa [Ex.neg] using mono_zero (Uinv U)
   rw [h1, h2, rotForm_one]
 
-/-- **TAV for quartets 0 and 1**, for every direction agreeing with `realV z` on states `< 21`. -/
+/-- **TAV for quartets 0 and 1**, for every direction agreeing with `realV z` on points `< 21`. -/
 theorem TAV_low (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (V : BookHT.Blocks → Fin 1053 → ℝ)
     (hV : ∀ z (v : Fin 1053), v.val / 27 < 21 → V z v = realV z v)
     (i : Fin 4) (hi : i = 0 ∨ i = 1) (a : Fin 3) (z : BookHT.Blocks) :

@@ -5,7 +5,9 @@ public import NativeOrbitStressJetConsumer
 
 @[expose] public section
 
-/-! Exact native nonlinear-to-affine transfer. Reproduction inputs remain explicit until their heavy closure qualifies. -/
+/-! Transfer from the reduced equations to the affine map `u ↦ F(P + Vu)`. The two reproduction
+identities `h(F(P + Vu)) = H(u)` and `t(F(P + Vu)) = T(u)` (the paper's proposition "Finite
+identities") are hypotheses here. -/
 set_option Elab.async false
 noncomputable section
 namespace Option2.NativeStress.BookHT.ReducedQuadratic
@@ -56,7 +58,7 @@ theorem stress_reducedQuadratic_eq_affine {W : Type*}
     (by simpa only [affineBook_zero] using hann) z
   simpa only [← affineResidual_native, affineBook_zero, (affineBook_derivative 0).fderiv] using h.symm
 
-/-- Exact reproduction is an input here, not an assumed cone or rank statement. -/
+/-- The reproduction identity `hrepro` is a hypothesis here; no zero set or rank is assumed. -/
 theorem stress_reducedQuadratic_of_reproduction {W : Type*}
     [NormedAddCommGroup W] [NormedSpace ℝ W] (ell : Residual →L[ℝ] W)
     (Q : QuadraticMap ℝ Blocks W)
@@ -70,8 +72,8 @@ theorem stress_reducedQuadratic_of_reproduction {W : Type*}
   rw [he]
   exact half_hessian_quadratic Q z
 
-/-- The full reduced quadratic cone follows from two exact reproductions and actual sheet vanishing.
-This theorem is conditional on the displayed native input identities; it is not the assembled H/T endpoint. -/
+/-- The zero set of the quadratic part of the reduced equations is the union of the four axes, given
+that `ellH` and `ellT` annihilate the derivative and satisfy the two reproduction identities. -/
 theorem reducedQuadratic_zero_cone_of_reproduction
     (ellH ellT : Residual →L[ℝ] Blocks)
     (hannH : ellH.comp (fderiv ℝ AnalyticDerivative.originalF (literalCfg exactPhases)) = 0)

@@ -73,7 +73,7 @@ theorem originalF_complex (x : NativeAmbient) (r : Fin 2184) :
   rw [shapeValue_map]
   norm_num [rowValue]
 
-/-- At the literal Book base, the exact H contraction of the full residual is
+/-- At the configuration P(ξ_*), the exact H contraction of the full residual is
 its homogeneous quadratic evaluator for every real ambient displacement. -/
 theorem residual_eq_homogeneous (x : NativeAmbient) (i : Fin 4) (a : Fin 3) :
     residualContraction (Option2.NativeStress.originalF (bookBase+x)) i a =

@@ -1,12 +1,13 @@
 /-
-Isolated first-party derivative prototype for the unchanged original UEB residual.
+First-party derivative of the original residual
+of the unitary error basis (UEB) equations.
 Ordinary finite-dimensional real calculus, using existing Mathlib product, sum,
 pi and multilinear derivative APIs. No upstream proof body is copied.
 Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55, Apache-2.0; Lean v4.35.0-rc2.
 Thanks to the Lean and Mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke, 1676.
-No first-party release license is assigned here.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 module
 
@@ -24,7 +25,7 @@ namespace ArchitectureUEBDerivative
 local notation "matrixMul" => (fun (A B : Matrix Index Index ℂ) => A * B)
 
 /-- Explicit function carriers keep the normed Pi instances visible when the
-unchanged, non-exposed Challenge probe is imported. These are definitionally
+non-exposed `UEBResidualDefinitions` is imported. These are definitionally
 the original `Mat`, `Family`, and `Residual`, not different mathematical models. -/
 abbrev AmbientMatrix := Index → Index → ℂ
 abbrev AmbientFamily := Label → AmbientMatrix

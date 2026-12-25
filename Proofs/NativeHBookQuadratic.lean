@@ -33,7 +33,7 @@ theorem bookTree_evaluate (i : Fin 4) (a : Fin 3) (z : BookHT.Blocks) :
   rw [bookTree, CoeffTree.evaluate_collect Q12.toComplex _ (bookTerms_bound i a)]
   exact bookTerms_evaluate i a z
 
-/-- A single complete polynomial equality suffices for all Book blocks. -/
+/-- One polynomial equality gives the model H (`BookHT.H`) on all four triples `BookHT.Blocks`. -/
 theorem homogeneousH_eq_Book_of_tree (i : Fin 4) (a : Fin 3)
     (h : restrictionTree i a = bookTree i a) (z : BookHT.Blocks) :
     homogeneousH i a (BookHT.TangentCoordinates.V (realCoordinates z)) = BookHT.H z i a := by

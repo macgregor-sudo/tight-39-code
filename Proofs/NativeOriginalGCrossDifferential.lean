@@ -3,14 +3,14 @@ module
 public import NativeOriginalGSumDifferential
 
 /-!
-# Original G cross rows bind to the actual native trace differential
+# Cross-frame rows of the 3159-equation system G (`gNumber`): the native trace differential
 
 Canonical gNumber(gCross fg a b) rows of the unchanged centered original G
 matrix keep all1053 columns at h=1/2,t=1/3. The action is the sum of actual
 native trace-Jordan pairings with the two original point/tangent orders.
-The original strict frame pair and ordered outcomes retain their exact owners.
+The original strict frame pair and ordered outcomes are unchanged.
 The weighted coordinate pairing is proved equal to actual native trace using
-the accepted product contraction and native coordinate identities.
+the product contraction and native coordinate identities.
 
 First-party theorem composition; no residual, row map, pairing or native
 carrier is replaced. Imported compact-albert-recognition,
@@ -18,7 +18,8 @@ https://github.com/macgregor-sudo/compact-albert-recognition,
 commit40d3b344180d9ddb78aaa2876873377c1e631515, and Mathlib,
 https://github.com/leanprover-community/mathlib4,
 commit065356127b1dc0016f66b7283ce0ce2c4055aa55, retain Apache-2.0 notices
-in their owners. No third-party proof copied; no release license assigned.
+in their modules. No third-party proof copied.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 Thanks to their contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke,1676.
@@ -37,7 +38,7 @@ theorem coordinateTrace_real_eq_native_trace (x : Fin 27 → ℝ) :
   rfl
 
 /-- The actual integer-weight coordinate pairing is the actual unnormalized
-native trace pairing, via the accepted normalized product identity. -/
+native trace pairing, via the normalized product identity. -/
 theorem coordinatePairing_real_eq_native_trace (x y : Fin 27 → ℝ) :
     coordinatePairing x y =
       Glennie.trace (Glennie.jordan (fromUpperCoordinates x) (fromUpperCoordinates y)) := by

@@ -4,14 +4,14 @@ public import PointShape
 public import NativeExactCKMConfiguration
 
 /-!
-# The accepted real CKM point equals the ring-generic shape at real constants
+# The real configuration `P(ξ_*)` equals the ring-generic shape at real constants
 
 `nativePoint_shape`: `upperCoordinates (nativePoint i) = shape realConsts i`,
-proved once per point TYPE (coordinate anchor; the generic native outer
+proved once per point TYPE (coordinate idempotent; the generic native outer
 product; octonion product/conjugate/norm in coordinates), with no case split
 over the 39 points. `complex_coords` then complexifies by `shape_map`.
 
-First-party composition over the accepted definitions; no borrowed text.
+`ξ_*` is `exactPhases` (Appendix C of the paper). First-party composition; no borrowed text.
 -/
 
 @[expose] public section
@@ -78,7 +78,7 @@ theorem octCoords_basis (b : Fin 8) :
     simp [octCoords, nativeOctonionBasis, nativeCoordinateBasis, fromUpperCoordinates,
       firstUpperCoordinateIndex, basisVec]
 
-/-- The real scalar inputs of the accepted point. -/
+/-- The real scalar inputs of the configuration `P(ξ_*)`. -/
 def realConsts : Consts ℝ :=
   ⟨1/3, fun r => (character r).re, fun r => (character r).im,
     fun p => (exactPhases p).re, fun p => (exactPhases p).im⟩
@@ -97,7 +97,7 @@ theorem family_shape (q : Fin 4) (s t : PhaseIndex) :
   split_ifs <;>
     simp only [upper_outer, octCoords_mul, octCoords_basis, charVec_real, phasedVec_real] <;> rfl
 
-/-- The accepted point, all 39 points at once, equals the generic shape. -/
+/-- Each of the 39 points of the configuration equals the generic shape. -/
 theorem nativePoint_shape (i : Fin 39) :
     upperCoordinates (nativePoint i) = shape realConsts i := by
   unfold nativePoint shape
@@ -105,7 +105,7 @@ theorem nativePoint_shape (i : Fin 39) :
   · exact upper_coordinatePoint _
   · exact family_shape _ _ _
 
-/-- Complexified coordinates of the accepted point. -/
+/-- Complexified coordinates of the configuration. -/
 theorem complex_coords (i : Fin 39) (k : Fin 27) :
     ((upperCoordinates (nativePoint i) k : ℝ) : ℂ) =
       shape (realConsts.map Complex.ofRealHom) i k := by

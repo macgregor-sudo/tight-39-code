@@ -83,7 +83,7 @@ theorem sliceDiffLin_bijective (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) :
     exact ⟨(⟨D, hD⟩, ⟨z, hz⟩), rfl⟩
 
 /-- Generic chain rule for `p ↦ B (g p.1) (P + ι p.2)` at `0`, stated over abstract normed spaces so
-that no product-of-submodule instance unification happens (the `ophOf` trick of COMMON.md). -/
+that no product-of-submodule instance unification happens (as in `ophOf` below). -/
 private theorem slice_hasStrictFDerivAt_generic {E₁ E₂ A V : Type*} [NormedAddCommGroup E₁]
     [NormedSpace ℝ E₁] [NormedAddCommGroup E₂] [NormedSpace ℝ E₂] [NormedAddCommGroup A]
     [NormedSpace ℝ A] [NormedAddCommGroup V] [NormedSpace ℝ V]

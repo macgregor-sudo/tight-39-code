@@ -5,13 +5,13 @@ public import NativeUnlabelledOpenPatch
 @[expose] public section
 
 /-!
-# Open dense native quotient patches
+# Dense open patches in the unlabeled space
 
-Remove the boundaries of the finitely many fixed-point sets in the actual
-slice zero set. On the resulting open dense set the point stabilizer fixes a
-neighborhood pointwise. Finite separation then gives genuine open patches in
-the actual code quotient. The slice itself need not be smooth, and no dimension
-claim follows from this topological result alone.
+Remove the boundaries of the finitely many fixed-point sets in the zero set in
+the slice. On the resulting open dense set the point stabilizer fixes a
+neighborhood pointwise. Finite separation then gives open patches in the
+unlabeled space (`CodeModuli`: tight codes modulo automorphisms and relabelings).
+The slice zero set need not be smooth, and no dimension claim follows here.
 
 The argument uses mathlib's `interior_frontier`, `isClosed_eq` and finite
 intersection of dense open sets. No analytic uniqueness or free action is
@@ -101,9 +101,9 @@ theorem regularStabilizerPoint_has_open_code_patches (hξ : IsUnitPhase ξ)
   obtain ⟨U,hU,hpU,hUV,hQ⟩ := exists_open_code_patch_homeomorph hξ hW hemb p hV hfix
   exact ⟨U,hU,hpU,hUV.trans hVO,hQ⟩
 
-/-- Every unit phase has an actual finite-slice neighborhood containing an
-explicit open dense locus of arbitrarily small open code quotient patches.
-All native quotient hypotheses are supplied by the accepted slice theorem. -/
+/-- At every parameter `ξ` (resonant or not) the zero set in some neighborhood `W` in the slice has
+an open dense subset whose points have arbitrarily small open neighborhoods homeomorphic to open
+sets of the unlabeled space `CodeModuli`. -/
 theorem native_dense_open_code_patches (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) :
     ∃ W : Set Cfg, IsOpen W ∧ literalCfg ξ ∈ W ∧
       ∃ hW : ∀ γ ∈ stab ξ, ∀ C : Cfg, γ • C ∈ W ↔ C ∈ W,

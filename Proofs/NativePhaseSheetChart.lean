@@ -5,9 +5,9 @@ public import BookNativeSheetChart
 
 @[expose] public section
 
-/-! A nonlinear simultaneous sheet chart at each good phase. The common germ is
-inserted through its actual analytic inclusion in every native family. This is a
-chart on the full normal space, before elimination of the residual range. -/
+/-! A nonlinear simultaneous chart of the four families (sheets) at each good (nonresonant)
+phase. The common germ is inserted through its actual analytic inclusion in every native family.
+This is a chart on the full normal space, before elimination of the residual range. -/
 set_option Elab.async false
 noncomputable section
 namespace Option2.NativeStress.PhaseSheetChart

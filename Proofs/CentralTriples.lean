@@ -19,9 +19,7 @@ specified cube roots. The core uses no unitarity, spectral decomposition or
 matrix inverse. The final wrapper derives its quadratic from the displayed
 unitary and conjugate-transpose equations.
 
-Mathematical source: MASTER.md §6.2 and the prior source review
-`../jet-budget/CENTRAL-TRIPLES-SOURCE-REVIEW.md`. The adjugate route was suggested
-in the Gemini review identified there. These are independently written proofs;
+These are independently written proofs;
 no upstream implementation body is copied or adapted.
 
 Imported source: https://github.com/leanprover-community/mathlib4,

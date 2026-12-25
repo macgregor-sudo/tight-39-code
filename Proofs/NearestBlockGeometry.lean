@@ -12,7 +12,7 @@ public import Mathlib.Tactic.NormNum
 # Nearest orthogonal block and normal rescaling
 
 Lean 4.35.0-rc2 / Mathlib
-065356127b1dc0016f66b7283ce0ce2c4055aa55. No analytic prototype dependency.
+065356127b1dc0016f66b7283ce0ce2c4055aa55.
 All projections and distances below are the actual Mathlib constructions.
 -/
 

@@ -18,14 +18,14 @@ set_option backward.proofsInPublic true
 
 Definitions shared by the first-order calculations; their properties are proved in the importing modules.
 
-* `literalPoint ξ`: MASTER §6.3's literal labelled family at arbitrary phases `ξ = (A,B,C,D)`, with the
-  same branches and point order as the seed `ExactCKMConfiguration.nativePoint` (`exactPhases ↦ ξ`).
-* `tangentSpace ξ`: the kernel of the real Fréchet derivative of the accepted `originalF` (all 2184
+* `literalPoint ξ`: the labeled family `P(ξ)`, equation (7) of the paper, at arbitrary phases `ξ = (A,B,C,D)`, with
+  the branches and point order of `ExactCKMConfiguration.nativePoint`, the case `ξ = exactPhases`.
+* `tangentSpace ξ`: the kernel of the real Fréchet derivative of `originalF` (all 2184
   original rows, all 1053 real coordinates) at `literalCfg ξ`.
 * `compensated g π`: the pointwise automorphism `g` combined with the label permutation `π`.
-* `R0`, `R1`: the two order-three generators (MASTER §6.5); `R1 := T₁ ∘ R0 ∘ T₁⁻¹`.
-* `stdAnchored q W`: the standard anchored Tits form (quartet in frames 0–3, hidden frames 4–12 are
-  `p(ω^t W_l)`), with its generator shift `stdShift` and elimination map `elimForward`.
+* `R0`, `R1`: the two order-three generators, `θ₀` and `θ₁` in Lemma 5.2 of the paper; `R1 := T₁ ∘ R0 ∘ T₁⁻¹`.
+* `stdAnchored q W`: the standard anchored configuration (quartet in frames 0–3, hidden frames 4–12
+  are `p(ω^t W_l)`), with its generator shift `stdShift` and elimination map `elimForward`.
 * `AnchorBinding`: everything one anchor must supply.
 -/
 
@@ -39,9 +39,9 @@ open CompactAlbert UnitaryErrorBases.ComplexQuartet
 /-- Unit complex phases. -/
 def IsUnitPhase (ξ : Fin 4 → ℂ) : Prop := ∀ a, Complex.normSq (ξ a) = 1
 
-/-! ## The literal family (MASTER §6.3) -/
+/-! ## The literal family (equation (7) of the paper) -/
 
-/-- Native labelled family at phases `ξ = (A,B,C,D)`; `s` names the frame within group `q`, `t` the outcome. -/
+/-- Native labeled family at phases `ξ = (A,B,C,D)`; `s` names the frame within lobe `q`, `t` the outcome. -/
 def literalFamilyPoint (ξ : Fin 4 → ℂ) (q : Fin 4) (s t : PhaseIndex) : Glennie.Albert :=
   if q = 0 then literalNativePhasePoint s t
   else if q = 1 then
@@ -83,7 +83,7 @@ def tangentSpace (ξ : Fin 4 → ℂ) : Submodule ℝ (PartialAction.Configurati
 
 /-! ## Labels, compensated actions and native automorphisms -/
 
-/-- The point relabelling `(f, a) ↦ (fperm f, τ f a)` in the original order `3f + a`. -/
+/-- The point relabeling `(f, a) ↦ (fperm f, τ f a)` in the original order `3f + a`. -/
 def pointRelabel (fperm : Equiv.Perm (Fin 13)) (τ : Fin 13 → Equiv.Perm (Fin 3)) : Equiv.Perm (Fin 39) :=
   (finProdFinEquiv : Fin 13 × Fin 3 ≃ Fin 39).symm.trans
     ((Equiv.prodShear fperm τ).trans (finProdFinEquiv : Fin 13 × Fin 3 ≃ Fin 39))
@@ -107,13 +107,13 @@ def signedTransport (perm : Fin 27 → Fin 27) (sgn : Fin 27 → ℤ) : Glennie.
   upperCoordinateEquiv.symm.toLinearMap ∘ₗ
     (LinearMap.pi fun k => ((sgn k : ℝ)) • LinearMap.proj (perm k)) ∘ₗ upperCoordinateEquiv.toLinearMap
 
-/-- The accepted signed transports `T₁, T₂, T₃` (index `0, 1, 2`), as native maps. -/
+/-- The signed transports `T₁, T₂, T₃` (index `0, 1, 2`), as native maps. -/
 def transportT : Fin 3 → Glennie.Albert →ₗ[ℝ] Glennie.Albert
   | 0 => signedTransport TitsS.Transport.T1p TitsS.Transport.T1s
   | 1 => signedTransport TitsS.Transport.T2p TitsS.Transport.T2s
   | 2 => signedTransport TitsS.Transport.T3p TitsS.Transport.T3s
 
-/-- The accepted inverse transport data `T₁⁻¹, T₂⁻¹, T₃⁻¹`, as native maps. -/
+/-- The inverse transport data `T₁⁻¹, T₂⁻¹, T₃⁻¹`, as native maps. -/
 def transportTinv : Fin 3 → Glennie.Albert →ₗ[ℝ] Glennie.Albert
   | 0 => signedTransport TitsS.Transport.T1pinv TitsS.Transport.T1si
   | 1 => signedTransport TitsS.Transport.T2pinv TitsS.Transport.T2si
@@ -123,8 +123,26 @@ def transportTinv : Fin 3 → Glennie.Albert →ₗ[ℝ] Glennie.Albert
 def R0 : Glennie.Albert →ₗ[ℝ] Glennie.Albert :=
   nativeRightMultiply (UnitaryErrorBases.ThreeCycleFourier.omega • (1 : TitsComplexMatrix))
 
-/-- Second generator `R₁ = T₁ R₀ T₁⁻¹` (MASTER §6.5). -/
+/-- Second generator `R₁ = T₁ R₀ T₁⁻¹` (`θ₁` in Lemma 5.2 of the paper). -/
 def R1 : Glennie.Albert →ₗ[ℝ] Glennie.Albert := transportT 0 ∘ₗ R0 ∘ₗ transportTinv 0
+
+/-!
+Words used in the comments of this package. The paper is *On the local geometry of the tight
+39-point code in the octonionic projective plane*.
+
+* *Native* means stated for the concrete algebra `Glennie.Albert`, the algebra `J` of the paper.
+* *Anchor `H`* (`H = 0, 1, 2, 3`) means quartet `H` of the paper, with the order-three automorphism
+  `anchorGenerator H`, which fixes its twelve points.
+* For a point with Tits coordinates `(a, B)`, `a` is called its *visible* and `B` its *hidden*
+  component. The *hidden frames* are the nine frames outside the quartet.
+* *Lobe `q`* (`q = 0, 1, 2, 3`) consists of the frames `3q + 1`, `3q + 2`, `3q + 3`.
+* The members of a *unitary error basis* always have determinant one here.
+* The phases `A, B, C, D` are the parameters `ξ₁, ξ₂, ξ₃, ξ₄` of the paper, the *outcome* of a point
+  is its index `t` in its frame, `r_H` is the paper's `r_i`, and a *compensated* automorphism is one
+  followed by the relabeling that undoes its permutation of the points.
+* `A3`, `A4` and `A5` name groups of files: `A3*.lean` (the tangent dimension), `A4*.lean` (the
+  symmetry representation) and `A5*.lean` (the four families in the slice).
+-/
 
 /-- The generators of the four order-three subgroups `(1,0), (0,1), (2,2), (2,1)` of `K = C₃ × C₃`. -/
 def anchorGenerator : Fin 4 → Module.End ℝ Glennie.Albert
@@ -147,13 +165,13 @@ def anchorShift : Fin 4 → Fin 13 → Fin 3
   | 2 => fun f => 2 * shift0 f + 2 * shift1 f
   | 3 => fun f => 2 * shift0 f + shift1 f
 
-/-! ## The standard anchored Tits form -/
+/-! ## The standard anchored configuration -/
 
-/-- Hidden-frame labels: frame `4 + k`, with `k = finProdFinEquiv l`. -/
+/-- Matrix labels of the hidden frames: frame `4 + k`, with `k = finProdFinEquiv l`. -/
 def hiddenFrameEquiv : UnitaryErrorBases.Label ≃ Fin 9 :=
   (finProdFinEquiv : Fin 3 × Fin 3 ≃ Fin 9)
 
-/-- The frame index of hidden label `l`. -/
+/-- The frame index of the matrix label `l`. -/
 def hiddenFrame (l : UnitaryErrorBases.Label) : Fin 13 :=
   ⟨4 + (hiddenFrameEquiv l).val, by have := (hiddenFrameEquiv l).isLt; omega⟩
 
@@ -183,7 +201,7 @@ def elimForward :
       (3 : ℝ) • ((LinearMap.snd ℝ TitsComplexMatrix TitsComplexMatrix) ∘ₗ nativeTitsMatrixPair ∘ₗ
         LinearMap.proj (framePointIndex (hiddenFrame l) 0)))
 
-/-- First-order space of a labelled quartet `q` in `H₃(ℂ)` (Jordan product `(xy + yx)/2`, trace form
+/-- First-order space of a labeled quartet `q` in `H₃(ℂ)` (Jordan product `(xy + yx)/2`, trace form
 `Re tr(xy)`), written as the native system restricted to visible variations. -/
 def quartetFirstOrder (q : Fin 4 → Fin 3 → TitsComplexMatrix) :
     Submodule ℝ (Fin 4 → Fin 3 → TitsComplexMatrix) where
@@ -233,7 +251,8 @@ def quartetFirstOrder (q : Fin 4 → Fin 3 → TitsComplexMatrix) :
         Complex.real_smul, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero,
         hx5 k k' t t' hk, mul_zero]
 
-/-- The standard complete complex quartet: coordinate projectors, then the nine phase projectors. -/
+/-- The standard complex quartet, a complete set of four mutually unbiased bases of `ℂ³`: coordinate
+projectors, then the nine phase projectors. -/
 def stdQuartet : Fin 4 → Fin 3 → {a : TitsComplexMatrix // a.IsHermitian}
   | 0, t => ⟨coordinateProjector t, coordinateProjector_isHermitian t⟩
   | ⟨k + 1, _⟩, t => ⟨phaseProjector (k : PhaseIndex) (t : PhaseIndex),
@@ -241,12 +260,13 @@ def stdQuartet : Fin 4 → Fin 3 → {a : TitsComplexMatrix // a.IsHermitian}
 
 /-! ## Phase triples and the per-anchor binding -/
 
-/-- The four normalized phase triples `d_H` of the brief (index `j : ZMod 3`), with `ξ = (A,B,C,D)`. -/
+/-- The four normalized phase triples `d_H`, equation (16) of the paper (index `j : ZMod 3`), with
+`ξ = (A,B,C,D)`. -/
 def anchorPhases (ξ : Fin 4 → ℂ) : Fin 4 → UnitaryErrorBases.Index → ℂ := CKM.NativeFirstOrder.selectFour (![ξ 0 * ξ 1 / ξ 2, (ξ 0 * ξ 3)⁻¹, ξ 2 * ξ 3 / ξ 1]) (![ξ 0 * ξ 2 * ξ 3, -(ξ 1 / ξ 2), -(ξ 0 * ξ 1 * ξ 3)⁻¹]) (![-(ξ 2 * ξ 3), (ξ 2)⁻¹, -(ξ 3)⁻¹]) (![-(ξ 0)⁻¹, -(ξ 1)⁻¹, ξ 0 * ξ 1])
 /-- Everything one anchor supplies: a native automorphism `Ψ` conjugating the anchor generator `ρ`
-to `R0`, a frame/outcome relabelling `λ` compatible with the shifts, and the standard anchored form of
-`Ψ ∘ P ∘ λ` with an idempotent quartet of tangent dimension eight and a unitary error basis whose
-first-order space has the accepted dimension `18 + 2 r(d)`. -/
+to `R0`, a frame/outcome relabeling `λ` compatible with the shifts, and `Ψ ∘ P ∘ λ` as a
+standard anchored configuration with an idempotent quartet of tangent dimension eight and a unitary
+error basis whose first-order space has dimension `18 + 2 r(d)`. -/
 structure AnchorBinding (ρ : Module.End ℝ Glennie.Albert) (σ : Fin 13 → Fin 3)
     (P : Fin 39 → Glennie.Albert) (d : UnitaryErrorBases.PhaseTriple) where
   Ψ : Glennie.Albert →ₗ[ℝ] Glennie.Albert

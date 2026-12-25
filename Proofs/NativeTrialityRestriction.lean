@@ -9,7 +9,7 @@ public import NativeTrialityPeirce
 A related triple `t = (A, B, C)` extends to an endomorphism of the native Albert algebra that kills
 the diagonal and acts on the upper entries `(o01, o02, o12)` by `(A, C, B)`:
 `extendTriple t ⟨d0, d1, d2, o01, o02, o12⟩ = ⟨0, 0, 0, A o01, C o02, B o12⟩`.
-Skewness and (6.9) give the two other mixed-product identities
+Skewness and `C (x y) = (A x) y + x (B y)` give the two other mixed-product identities
 `A (z ȳ) = (C z) ȳ + z (B y)‾` and `B (x̄ z) = (A x)‾ z + x̄ (C z)`, so by the native coordinate product
 formulas the extension is a Jordan derivation fixing the diagonal. Conversely a diagonal-fixing
 derivation preserves the three Peirce slots and restricts to a related triple
@@ -242,7 +242,7 @@ theorem restr_idem2_slot12 (a : Octonion) : jordan idem2 (slot12 a) = (1/2 : ℝ
 theorem restr_half_smul_eq_zero {a : Octonion} (h : (1/2 : ℝ) • a = 0) : a = 0 :=
   (smul_eq_zero.mp h).resolve_left (by norm_num)
 
-/-- A diagonal-fixing derivation maps each Peirce slot into itself. -/
+/-- `D` in `diagonalFixer` maps slot `o01` into itself; the next two theorems treat `o02`, `o12`. -/
 theorem diagonalFixer_map_slot01 {D : Module.End ℝ Albert} (hD : D ∈ diagonalFixer) (a : Octonion) :
     D (slot01 a) = slot01 ((D (slot01 a)).o01) := by
   obtain ⟨-, h0, h1, -⟩ := mem_diagonalFixer.mp hD

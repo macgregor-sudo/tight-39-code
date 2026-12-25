@@ -12,10 +12,11 @@ The row and column index types may differ; only their finite sums are used.
 
 These elementary identities are first-party proofs from the definitions in
 mathlib, with no copied proof body or novelty claim. The imported mathlib
-revision is065356127b1dc0016f66b7283ce0ce2c4055aa55 (Apache-2.0), with
-Lean4.35.0-rc2. Thanks to the mathlib contributors.
+revision is 065356127b1dc0016f66b7283ce0ce2c4055aa55 (Apache-2.0), with
+Lean 4.35.0-rc2. Thanks to the mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac
-Newton, letter to Robert Hooke,1676. No release license is selected here.
+Newton, letter to Robert Hooke, 1676.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 namespace QuadraticCertificate.ComplexMatrixSupport

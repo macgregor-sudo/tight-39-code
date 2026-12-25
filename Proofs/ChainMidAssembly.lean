@@ -6,13 +6,13 @@ public import ChainMidCount
 @[expose] public section
 
 /-!
-# CHAINMID prototype: steps 4–5 + Vandermonde assembled (generic field, no data)
+# The bound on the relation quotients from a bound in 24 variables (generic field, no data)
 
-From (i) a pivoted 80-dimensional slice `B` with `L·B = 0` and `rank L ≥ n − 80`,
+From (i) a matrix `B` in pivot form with 80 columns, `L·B = 0` and `rank L ≥ n − 80`,
 (ii) a coordinate change `M : 80 → 56 ⊕ 24` with right inverse `N` (`M * N = 1`),
 (iii) forms `t` in the 24 `x`-variables whose images lie in the span of the transformed restricted quadrics,
 (iv) a per-degree bound `h(m) ≤ 4·C(m+5,5) + 1540·C(m+4,4)` for `K[x₁..x₂₄]/(t)`,
-we get the cumulative bound on the uncut relation quotients consumed by
+we get the cumulative bound on the uncut relation quotients used by
 `equationJet_finrank_le_cumulative_relations`:
 `∑_{d≤N} finrank (equationCutPiece g E w [] d) ≤ 4·C(N+62,62) + 1540·C(N+61,61)`.
 -/
@@ -28,7 +28,7 @@ theorem restrictedQuadric_isHomogeneous {m : ℕ} (B : Matrix (Fin n) (Fin m) K)
     (restrictedQuadric B g w s).IsHomogeneous 2 :=
   restrict_isHomogeneous B (equationAnnihilatorQuadric_isHomogeneous g (w s))
 
-/-- Per-degree form of steps 4–5. -/
+/-- The bound in one degree, as a convolution with the 56 free variables. -/
 theorem finrank_equationCutPiece_le_convolution {B : Matrix (Fin n) (Fin 80) K}
     {piv : Fin 80 → Fin n} (hB : IsPivot B piv) (g : ι → MvPolynomial (Fin n) K) (E : ε → ι)
     (w : κ → ι → K) (hvanish : cutLinearSpace g E [] ≤ linearAnnihilator B)
@@ -49,7 +49,7 @@ theorem finrank_equationCutPiece_le_convolution {B : Matrix (Fin n) (Fin 80) K}
   rw [finrank_homogeneousSubmodule, Nat.multichoose_eq,
     show 56 + ij.2 - 1 = ij.2 + 55 by omega, Nat.choose_symm_add]
 
-/-- Cumulative form, the shape consumed by the jet chain (`cumulative f N = ∑_{d ≤ N} f d`). -/
+/-- Cumulative form, the shape used for the jet bound (`cumulative f N = ∑_{d ≤ N} f d`). -/
 theorem cumulative_equationCutPiece_le {B : Matrix (Fin n) (Fin 80) K}
     {piv : Fin 80 → Fin n} (hB : IsPivot B piv) (g : ι → MvPolynomial (Fin n) K) (E : ε → ι)
     (w : κ → ι → K) (hvanish : cutLinearSpace g E [] ≤ linearAnnihilator B)

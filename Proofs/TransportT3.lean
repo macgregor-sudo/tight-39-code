@@ -5,7 +5,9 @@ public import TransportData
 
 @[expose] public section
 
-/-! Transport T3 (with coordinate permutation `T3_perm` and signs `T3_sign`) is a structure automorphism: kernel `decide` per output. -/
+/-! The signed coordinate permutation T3 (permutation `T3_perm`, signs `T3_sign`) preserves the
+product, the unit and the trace (`T3_isAut`). The Lean kernel checks each output coordinate by
+`decide`. -/
 
 namespace TitsS.Transport
 
@@ -52,7 +54,7 @@ theorem T3_isAut {S : Type*} [CommRing S] (h : S) :
     IsAut h (sgnPerm T3p T3s : (Fin 27 → S) → (Fin 27 → S)) :=
   sgnPerm_isAut h T3_structureAut T3_numOK
 
-/-! The inverse transport (data lists `T3_inv_perm`, `T3_inv_sign`). -/
+/-! The inverse permutation (data lists `T3_inv_perm`, `T3_inv_sign`). -/
 
 def T3si : Fin 27 → ℤ := sgnOfList T3_inv_sign
 

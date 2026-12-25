@@ -9,10 +9,11 @@ public import A5Fixer
 # The four phase directions are independent modulo the orbit
 
 If `D • P + phaseDer θ = 0` with `D` a derivation, `D` kills the 21 phase-independent points
-(`literalPoint_low`), among them the anchor-0 quartet, so `D = gaugeDer 0 k`; on the nine
-phase-independent hidden points `p(U)` (`U` invertible) it acts by `U ↦ U suMat k`, which vanishes
-only for `k = 0`. Then `phaseDer θ = 0`, and the explicit derivative of the literal family forces
-`θ = 0`. Hence the common family has an injective 56-parameter derivative at every unit phase.
+(`literalPoint_low`), among them those of quartet 0, so `D = gaugeDer 0 k`; on the nine
+phase-independent points `p(U)` outside quartet 0 (`U` invertible) it acts by `U ↦ U suMat k`, which
+vanishes only for `k = 0`. Then `phaseDer θ = 0`, and the explicit derivative of the literal family
+forces `θ = 0`. Hence the common family has an injective 56-parameter derivative at every unit
+phase.
 -/
 
 noncomputable section
@@ -51,7 +52,7 @@ private lemma phase_commonPhase_unit {ξ₀ : Fin 4 → ℂ} (hξ₀ : IsUnitPha
   rw [commonPhase, map_mul, hξ₀ a, one_mul, Complex.normSq_eq_norm_sq,
     Complex.norm_exp_ofReal_mul_I, one_pow]
 
-/-- Directional derivative of a continuous linear reading of the literal phase family. -/
+/-- Directional derivative, in the parameter `ξ`, of a continuous linear function of `P(ξ)`. -/
 private lemma phase_hasDerivAt {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {ξ₀ : Fin 4 → ℂ} (hξ₀ : IsUnitPhase ξ₀) (θ : Fin 4 → ℝ) (L : Cfg →L[ℝ] F) :
     HasDerivAt (fun s : ℝ => L (literalCfg (commonPhase ξ₀ (s • θ)))) (L (phaseDer ξ₀ θ)) 0 := by
@@ -74,7 +75,7 @@ private lemma phaseDer_low {ξ₀ : Fin 4 → ℂ} (hξ₀ : IsUnitPhase ξ₀) 
   rw [hconst] at hd
   exact hd.unique (hasDerivAt_const _ _)
 
-/-- The hidden entry `(r, c)` of point `i`, a continuous real-linear functional on `Cfg`. -/
+/-- Entry `(r, c)` of the component `B` of point `i`, continuous and real-linear on `Cfg`. -/
 private def phase_entry (i : Fin 39) (r c : Fin 3) : Cfg →L[ℝ] ℂ :=
   LinearMap.toContinuousLinearMap
     { toFun := fun C => (nativeTitsMatrixPair (NativePolynomial.upperCoordinateEquiv.symm (C i))).2 r c
@@ -91,7 +92,7 @@ private lemma phase_entry_literal (ξ : Fin 4 → ℂ) (i : Fin 39) (r c : Fin 3
   rw [NativePolynomial.fromUpperCoordinates_upperCoordinates, hU, nativeComplementaryPoint_pair]
   rfl
 
-/-- One phase angle is detected by one explicit hidden entry. -/
+/-- One coordinate `θ a` is detected by one explicit entry of a component `B`. -/
 private lemma phase_coord_zero {ξ₀ : Fin 4 → ℂ} (hξ₀ : IsUnitPhase ξ₀) (θ : Fin 4 → ℝ)
     (hθ : phaseDer ξ₀ θ = 0) (a : Fin 4) (i : Fin 39) (r c : Fin 3) (σ : ℂ) (hσ : σ ≠ 0)
     (hform : ∀ ξ, IsUnitPhase ξ → phase_entry i r c (literalCfg ξ) = σ * star (ξ a)) :
@@ -140,7 +141,7 @@ private lemma phase_point12 (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) :
     literalPoint ξ ⟨12, by norm_num⟩ = nativeComplementaryPoint (hiddenMatrix ξ 0 0 0) :=
   literalPoint_hidden ξ hξ 0 0 0
 
-/-- `phaseDer θ = 0` forces `θ = 0` (frame group `q = 2` reads `ξ 0, ξ 1`, `q = 3` reads `ξ 2, ξ 3`). -/
+/-- `phaseDer θ = 0` forces `θ = 0`: lobe 2 determines `θ 0, θ 1`, lobe 3 determines `θ 2, θ 3`. -/
 private lemma phase_theta_zero {ξ₀ : Fin 4 → ℂ} (hξ₀ : IsUnitPhase ξ₀) (θ : Fin 4 → ℝ)
     (hθ : phaseDer ξ₀ θ = 0) : θ = 0 := by
   funext a

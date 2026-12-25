@@ -1,13 +1,14 @@
 module
 
 /-
-Four-branch algebraic assembly. AI-assisted first-party source (Fable). Pin: Lean v4.35.0-rc2,
+Four-branch algebraic assembly. AI-generated first-party source (see README.md). Pin: Lean v4.35.0-rc2,
 Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55. No sorry, no custom axioms.
 
-Content: the ring-theoretic glue between the consumer's `I ≤ J` premise and the generic
-vanishing theorem.  Nothing here is specific to the sheet maps: given four algebra maps
-`ρ i : GermRing 1053 →ₐ[ℂ] GermRing 62` whose values on coordinates are `γ i k - P k`,
-the containment `I ≤ J` follows from `aeval (γ i) (fRow r) = 0` for all `i r`.
+Content: the containment `I ≤ J`, where `I` is the ideal of the translated rows of `F` and `J` is
+the intersection of the kernels of four algebra maps. It is a hypothesis of
+`colon_krullDim_le_sixty_one`.  Nothing here is specific to the maps of the four families: given
+four algebra maps `ρ i : GermRing 1053 →ₐ[ℂ] GermRing 62` whose values on coordinates are
+`γ i k - P k`, the containment `I ≤ J` follows from `aeval (γ i) (fRow r) = 0` for all `i r`.
 -/
 public import ConvergentResidualJetMap
 public import PolynomialJetPrerequisitesModule
@@ -49,7 +50,7 @@ theorem map_span_le_ker {R S T ι : Type*} [CommRing R] [CommRing S] [CommRing T
   rintro _ ⟨r, rfl⟩
   simpa [Ideal.mem_comap, RingHom.mem_ker] using h r
 
-/-- The consumer's containment premise, derived from coordinate values and generic vanishing. -/
+/-- The containment `I ≤ J`, derived from coordinate values and generic vanishing. -/
 theorem translated_fIdeal_le_iInf_ker {m : ℕ}
     (P : Fin 1053 → ℂ) (ρ : Fin 4 → GermRing 1053 →ₐ[ℂ] GermRing m)
     (γ : Fin 4 → Fin 1053 → GermRing m)

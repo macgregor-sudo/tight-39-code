@@ -9,16 +9,14 @@ public import FourierTransport
 # Global parameter recovery for the actual normalized monomial family
 
 This is the normalized monomial family, using
-the accepted monomialFamily, PhaseTriple, Index, Label and IsSpecialUnitary.
+the monomialFamily, PhaseTriple, Index, Label and IsSpecialUnitary.
 The construction uses the original nine-matrix array. No quotient topology, native
 gauge classification, immersion or complete A2 theorem is asserted.
 
-First-party proof using the accepted actual construction and pinned matrix
-APIs. The imported ThreeCycleUnitaryErrorBasis source has SHA256
-b2cf6cfa97aa341f80fc9781d28de4a79c1a47e9116a9ff0aefd40ddcffa71ef.
-FourierTransport is the existing facade selecting the native Fourier owner,
-not a second copy of its declarations. No upstream proof body is copied;
-imported owners retain their license and attribution records.
+First-party proof using the construction in ThreeCycleUnitaryErrorBasis and pinned matrix
+APIs. FourierTransport only re-exports the Fourier declarations; it is
+not a second copy of them. No upstream proof body is copied;
+imported modules retain their license and attribution records.
 Thanks to the native-model, CKM, Lean and mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac
 Newton, letter to Robert Hooke, 1676.
@@ -31,7 +29,7 @@ namespace UnitaryErrorBases.ThreeCycleNormalized
 
 open ThreeCycleMatrix
 
-/-- The exact common-right-normalized construction from MASTER section6.7. -/
+/-- The normalized family `U_ab(g, d) = g E_ab(d) g*` of Section 4 of the paper, with `g = Q`. -/
 def normalizedFamily (Q : Mat) (d : PhaseTriple) : Family :=
   fun p => Q * monomialFamily d p * Q.conjTranspose
 
@@ -146,7 +144,7 @@ private lemma conjugate_equality_intertwines (Q Q' A B : Mat)
 
 /-- Equality of the actual normalized constructed arrays recovers the entire
 phase triple and the conjugating matrix up to a central cube root of unity.
-The matrix and phase hypotheses are exactly the accepted original ones. -/
+The matrix and phase hypotheses are exactly the original ones. -/
 theorem normalizedFamily_parameter_recovery
     (Q Q' : Mat) (d d' : PhaseTriple)
     (hQ : IsSpecialUnitary Q) (hQ' : IsSpecialUnitary Q')

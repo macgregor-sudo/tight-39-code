@@ -9,7 +9,7 @@ public import Mathlib.RingTheory.Ideal.Maps
 /-!
 Equal polynomial ideals have the same first-order kernels at a common zero.
 The original translated degree-one coefficient matrix is retained literally.
-The proof uses ordinary polynomial coefficients and the already accepted affine
+The proof uses ordinary polynomial coefficients and the affine
 coefficient theorem; no analytic carrier, formal-series comparison or desired
 kernel equality is assumed. First-party proof; no implementation body copied.
 -/

@@ -8,13 +8,13 @@ public import NativeActualNineFrameDictionary
 
 /-!
 The actual normalized three-cycle construction gives native nine-frame arrays.
-The accepted Challenge dictionary supplies the explicit ZMod3/Fin3 matrix
-reindexing and clock-first Label→Fin9 convention val=3a+b, without transpose or
-star. Its compound UEB transport preserves SU3 and full complex orthogonality.
-Only the actual normalized constructed family's validity is proved here; no
-native validity, seed equality, topology, quotient/global embedding, full A2 or
-original2184F conclusion is assumed or asserted.
-First-party composition of exact accepted owners and pinned matrix APIs.
+The Challenge dictionary supplies the explicit ZMod3/Fin3 matrix reindexing and the
+Label→Fin9 convention val=3a+b, with the clock exponent a first, without transpose or star. Its
+compound transport of unitary error bases preserves SU3 and full complex orthogonality.
+Only the actual normalized constructed family's validity is proved here; no native validity,
+equality of base points, topology, quotient/global embedding, full theorem `native_normalized_A2`
+or conclusion on the 2184 rows of F is assumed or asserted.
+First-party composition of exact modules and pinned matrix APIs.
 Thanks to their contributors. “If I have seen further it is by standing on the
 sholders of Giants.” — Isaac Newton, 1676.
 https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
@@ -51,7 +51,7 @@ private theorem conjugate_cross_trace (Q A B : Mat) (hQ : IsSpecialUnitary Q) :
     _ = ((Q.conjTranspose * Q) * (A.conjTranspose * B)).trace := Matrix.trace_mul_cycle _ _ _
     _ = (A.conjTranspose * B).trace := by rw [hQ.1, Matrix.one_mul]
 
-/-- The exact accepted normalizedFamily construction is a UEB under precisely
+/-- The exact normalizedFamily construction is a unitary error basis under precisely
 the original special-unitary Q and PhaseTriple d hypotheses. -/
 theorem normalizedFamily_isUnitaryErrorBasis (Q : Mat) (d : PhaseTriple)
     (hQ : IsSpecialUnitary Q) : IsUnitaryErrorBasis (normalizedFamily Q d) := by
@@ -73,12 +73,12 @@ open UnitaryErrorBases.ThreeCycleNormalized
 open ActualNineFrameDictionary
 open QuadraticCertificate.ExactCKMConfiguration
 
-/-- Reuse the accepted inverse matrix/label reindexing; no new flattening. -/
+/-- Reuse the inverse matrix/label reindexing; no new flattening. -/
 def nativeThreeCycleArray (Q : Mat) (d : PhaseTriple) : Fin 9 → TitsComplexMatrix :=
   nativeArrayOfChallengeFamily (normalizedFamily Q d)
 
-/-- Explicit formula: the Fin9 label is inverted by the accepted clock-first
-bijection, and row/column indices are both sent Fin3→ZMod3 with no star/swap. -/
+/-- Explicit formula: the Fin9 label is inverted by the bijection
+(a,b) ↦ 3a+b, and row/column indices are both sent Fin3→ZMod3 with no star/swap. -/
 theorem nativeThreeCycleArray_apply (Q : Mat) (d : PhaseTriple) (r : Fin 9) (i j : Fin 3) :
     nativeThreeCycleArray Q d r i j =
       normalizedFamily Q d (challengeLabelEquiv.symm r)
@@ -97,7 +97,7 @@ theorem nativeThreeCycleArray_zero (Q : Mat) (d : PhaseTriple) (hQ : IsSpecialUn
   rw [hlabel, hn]
   rfl
 
-/-- The accepted compound index transport gives all actual SU3 matrices and
+/-- The compound index transport gives all actual SU3 matrices and
 full complex cross-traces, without a native-correspondence premise. -/
 theorem nativeThreeCycleArray_conditions (Q : Mat) (d : PhaseTriple) (hQ : IsSpecialUnitary Q) :
     (∀ r : Fin 9, nativeThreeCycleArray Q d r * (nativeThreeCycleArray Q d r).conjTranspose = 1 ∧
@@ -109,7 +109,7 @@ theorem nativeThreeCycleArray_conditions (Q : Mat) (d : PhaseTriple) (hQ : IsSpe
   exact normalizedFamily_isUnitaryErrorBasis Q d hQ
 
 /-- The actual reindexed normalized three-cycle family constructs nine native
-central triples with every original first12readout and all labelled cross-readouts. -/
+central triples with all overlaps with the twelve quartet points and all labeled cross-overlaps. -/
 theorem nativeThreeCycleArray_actual_nine_frames (Q : Mat) (d : PhaseTriple) (hQ : IsSpecialUnitary Q) :
     ((∀ r : Fin 9, Glennie.Frame (nativeCentralTriple (nativeThreeCycleArray Q d r)) ∧
       ∀ k : Fin 3, ∀ i : Fin 39, i.val < 12 →

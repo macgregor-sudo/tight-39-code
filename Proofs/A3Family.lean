@@ -14,7 +14,10 @@ public import NativeOriginalGIdempotencyDifferential
 @[expose] public section
 
 /-!
-# The literal all-phase family: seed binding, standard Tits forms, all original equations
+# The literal all-phase family: agreement with the seed, standard Tits forms, all original equations
+
+The seed is `ExactCKMConfiguration.nativePoint`, the configuration at the fixed phases
+`exactPhases`.
 -/
 
 noncomputable section
@@ -24,7 +27,8 @@ namespace CKM.NativeFirstOrder
 open NativePolynomial NativePolynomial.ConfigurationResiduals CompactAlbert
 open UnitaryErrorBases.ComplexQuartet
 
-/-- Hidden matrices of the standard picture: group `g` (frames `4 + 3g + s`), outcome `t`. -/
+/-- Hidden matrices of the literal family in Tits coordinates: lobe `g + 1` (frames `4 + 3g + s`),
+outcome `t`. -/
 def hiddenMatrix (ξ : Fin 4 → ℂ) (g : Fin 3) (s t : PhaseIndex) : TitsComplexMatrix :=
   match g with
   | 0 => QuadraticCertificate.ExactCKMThreeHiddenFrames.twoInputMatrix
@@ -53,7 +57,7 @@ theorem literalPoint_of_ge (ξ : Fin 4 → ℂ) (i : Fin 39) (h : 3 ≤ i.val) :
   · omega
   · rfl
 
-/-- A point `12 + 9g + 3s + t` is the family point of group `g + 1`. -/
+/-- A point `12 + 9g + 3s + t` is the family point of lobe `g + 1`. -/
 theorem literalPoint_eq_family (ξ : Fin 4 → ℂ) (g : Fin 3) (s t : PhaseIndex) (i : Fin 39)
     (hi : i.val = 12 + 9 * g.val + 3 * s.val + t.val) :
     literalPoint ξ i = literalFamilyPoint ξ g.succ s t := by
@@ -69,7 +73,7 @@ theorem literalPoint_eq_family (ξ : Fin 4 → ℂ) (g : Fin 3) (s t : PhaseInde
   have e2 : (i.val - 3) % 3 = t.val := by omega
   rw [e0, e1, e2, ZMod.natCast_zmod_val, ZMod.natCast_zmod_val]
 
-/-- The three hidden branches, through the phase-generic native binders. -/
+/-- The points of lobes 1, 2, 3 are the complementary points of the matrices `hiddenMatrix`. -/
 theorem literalFamilyPoint_hidden (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (g : Fin 3)
     (s t : PhaseIndex) :
     literalFamilyPoint ξ g.succ s t = nativeComplementaryPoint (hiddenMatrix ξ g s t) := by
@@ -153,7 +157,7 @@ theorem literal_low_frame (ξ : Fin 4 → ℂ) (f : Fin 13) (hf : f.val < 7) :
   rw [h]
   exact QuadraticCertificate.ExactCKMAllFrames.nativePoint_all_frames f
 
-/-- A hidden frame of group `1` or `2` is the reverse central triple of a special unitary. -/
+/-- A frame of lobe 2 or 3 (`g = 1, 2`) is the reverse central triple of a special unitary. -/
 theorem hidden_frame (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (g : Fin 3) (hg : g ≠ 0)
     (s : PhaseIndex) :
     Glennie.Frame (fun t : Fin 3 => nativeComplementaryPoint (hiddenMatrix ξ g s t)) := by

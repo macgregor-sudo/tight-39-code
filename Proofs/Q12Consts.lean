@@ -4,12 +4,12 @@ public import PointShape
 public import Q12
 
 /-!
-# Exact Q12 scalar inputs for the accepted CKM point
+# Exact Q12 scalar inputs for the configuration `P(ξ_*)`
 
-`q12Consts : PointShape.Consts Q12`: 1/3, the characters 1, ω, ω² split into
-real/imaginary parts (each in ℚ(√3)), and the four exact rational phases
-(3+4i)/5, (5+12i)/13, (15+8i)/17, (21+20i)/29 split likewise. All entries
-are `Q12.lit` literals (briefs/Q12-LITERAL-FORMAT.md).
+`q12Consts : PointShape.Consts Q12`: 1/3, the cube roots of unity 1, ω, ω² split into
+real/imaginary parts (each in ℚ(√3)), and the four coordinates (3+4i)/5, (5+12i)/13,
+(15+8i)/17, (21+20i)/29 of the base parameter `ξ_*` (Appendix C of the paper), split
+likewise. All entries are `Q12.lit` literals.
 First-party, no borrowed text.
 -/
 

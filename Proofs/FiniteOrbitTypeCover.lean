@@ -35,8 +35,8 @@ theorem isOpen_stabilizer_le (K : Subgroup G) :
   exact isOpen_iInter_of_finite fun g =>
     (isClosed_eq (continuous_const_smul g.1) continuous_id).isOpen_compl
 
-/-- Each exact stabilizer piece is relatively clopen in a fixed conjugacy
-orbit type. Subgroups of the wrong conjugacy class simply give empty pieces. -/
+/-- The points with stabilizer exactly `K` form a relatively clopen set in a fixed conjugacy
+orbit type. Subgroups of the wrong conjugacy class simply give empty sets. -/
 theorem isClopen_exact_piece (H K : Subgroup G) (hcard : Nat.card K = Nat.card H) :
     IsClopen {x : orbitType (X := X) H | MulAction.stabilizer G x.1 = K} := by
   have heqClosed : {x : orbitType (X := X) H | MulAction.stabilizer G x.1 = K} =
@@ -63,7 +63,7 @@ theorem isClopen_exact_piece (H K : Subgroup G) (hcard : Nat.card K = Nat.card H
     heqOpen ▸ (isOpen_stabilizer_le K).preimage continuous_subtype_val⟩
 
 /-- This cover is finite because the indexing subgroups belong to a finite group.
-It covers by relatively clopen exact-stabilizer pieces, not by finitely many charts. -/
+It covers by these relatively clopen sets, not by finitely many charts. -/
 theorem exact_piece_cover (H : Subgroup G) :
     (⋃ K : {K : Subgroup G // Nat.card K = Nat.card H},
       {x : orbitType (X := X) H | MulAction.stabilizer G x.1 = K.1}) = Set.univ := by

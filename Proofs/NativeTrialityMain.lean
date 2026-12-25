@@ -5,17 +5,17 @@ public import NativeTrialityCyclic
 public import NativeTrialitySection
 
 /-!
-# Native triality and the 52-dimensional derivation algebra (MASTER §6.6)
+# Native triality and the 52-dimensional derivation algebra
 
 The public endpoint `native_derivation_triality` assembles, for the actual native compact Albert
 algebra and octonions:
 
-1. every Jordan derivation is trace-free, skew for the positive trace pairing and kills the unit;
+1. Jordan derivations have trace-zero values, are skew for the positive trace pairing and kill `1`;
 2. Peirce restriction `peirceRestrictionEquiv : diagonalFixer ≃ₗ⁅ℝ⁆ relatedTriples` is a Lie
    equivalence with inverse extension, which acts on upper slots `(o01, o02, o12)` by `(A, C, B)`;
 3. the two projections `firstProjEquiv`, `secondProjEquiv : relatedTriples ≃ₗ⁅ℝ⁆ skewEnd` are Lie
-   equivalences; the cyclic action is `(B, K C K, A)`, the cyclic seed is `(R_u, -L_u - R_u, L_u)` and the
-   first cyclic Peirce slot carries the second projection;
+   equivalences; with `K` octonion conjugation, the cyclic action is `(B, K C K, A)`, the cyclic
+   seed is `(R_u, -L_u - R_u, L_u)` and the first cyclic Peirce slot carries the second projection;
 4. the inner section `4 [L_v, L_{e_i}]` splits the derivations linearly as
    `(O × O × O) × diagonalFixer`, so the fixer has dimension 28 and the derivations dimension 52.
 
@@ -46,9 +46,9 @@ theorem finrank_jordanDerivations : Module.finrank ℝ jordanDerivations = 52 :=
     Module.finrank_prod (R := ℝ) (M := Octonion) (M' := Octonion × Octonion),
     Module.finrank_prod (R := ℝ) (M := Octonion) (M' := Octonion), finrank_octonion, finrank_diagonalFixer]
 
-/-- The native derivation/triality endpoint (MASTER §6.6, lines 694–732). -/
+/-- The main theorem of this file: items 1 to 4 of the header, with the dimensions 28 and 52. -/
 theorem native_derivation_triality :
-    -- (1) trace-free, skew, unit-killing
+    -- (1) trace-zero values, skew, unit-killing
     (∀ D ∈ jordanDerivations, (∀ x, Glennie.trace (D x) = 0) ∧ (∀ x y, Glennie.inner (D x) y + Glennie.inner x (D y) = 0) ∧
         D 1 = 0) ∧
     -- (2) restriction/extension, both inverse laws, upper-slot order (A, C, B)

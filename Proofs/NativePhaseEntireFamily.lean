@@ -6,9 +6,9 @@ public import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 @[expose] public section
 
-/-! Explicit entire extension of the actual exponential raw family at anchor 0.
+/-! Explicit entire extension of the actual exponential raw family of quartet 0.
 The phase is fixed. New complex parameters are never conjugated in the formulas:
-the second hidden matrix expression conjugates coefficients only.  -/
+the second expression for the matrix component B conjugates coefficients only.  -/
 
 noncomputable section
 set_option maxRecDepth 2000
@@ -303,7 +303,7 @@ theorem preExtension_entire (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) :
     (fun _ : ParamIndex → ℂ => fun k => ((PartialAction.pack (faman_preBase ξ 0) k : ℝ) : ℂ))).add
       ((complexMap packedPreLin).toContinuousLinearMap.differentiable.comp hh)
 
-/-- The actual anchor-0 exponential family in all 1053 complex coordinates. -/
+/-- The actual exponential family of quartet 0 in all 1053 complex coordinates. -/
 def rawExtension (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (z : ParamIndex → ℂ) :
     Fin 1053 → ℂ :=
   PartialAction.pack (fun i => NormedSpace.exp (complexDer z)

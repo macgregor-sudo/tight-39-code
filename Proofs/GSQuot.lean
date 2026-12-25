@@ -5,7 +5,7 @@ public import GSLocal
 @[expose] public section
 
 /-!
-# The labelled orbit-space germ of the original zero set and the slice zero-set germ
+# The labeled orbit-space germ of the original zero set and the slice zero-set germ
 
 * `zeroSet = {C : Cfg | originalF C = 0}`, with the subspace topology of `Cfg` (it may be
   singular; no manifold structure or dimension is used).
@@ -17,7 +17,7 @@ public import GSLocal
   `sliceToOrbit ξ W : sliceGerm ξ W → OrbitSpace` the restriction of the quotient map.
 * `exists_sliceToOrbit_isOpenEmbedding`: for some open neighbourhood `W` of `P`, `sliceToOrbit ξ W`
   is an open embedding: a homeomorphism of the slice zero-set germ onto an open neighbourhood of
-  the class of `P` in the labelled orbit space.
+  the class of `P` in the labeled orbit space.
 -/
 
 noncomputable section
@@ -47,7 +47,7 @@ private theorem quot_actC_cancel_inv {A : CEnd} (hA : A ∈ autC) (C : Cfg) :
     actC A (actC (Ring.inverse A) C) = C := by
   rw [quot_actC_actC, (mul_inverse_of_mem_autOf hA).1, actC_one]; rfl
 
-/-- The labelled orbit relation of the full group on the zero set. -/
+/-- The labeled orbit relation of the full group on the zero set. -/
 def orbitSetoid : Setoid zeroSet where
   r C C' := ∃ A ∈ autC, actC A C = C'
   iseqv := by
@@ -57,7 +57,7 @@ def orbitSetoid : Setoid zeroSet where
     · rintro C C' C'' ⟨A, hA, h⟩ ⟨B, hB, h'⟩
       exact ⟨B * A, mul_mem_autOf hB hA, by rw [← quot_actC_actC, h, h']⟩
 
-/-- The labelled orbit space of the original zero set, with the quotient topology. -/
+/-- The labeled orbit space of the original zero set, with the quotient topology. -/
 abbrev OrbitSpace := Quotient orbitSetoid
 
 theorem literalCfg_mem_zeroSet (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) : literalCfg ξ ∈ zeroSet :=

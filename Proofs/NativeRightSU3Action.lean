@@ -19,7 +19,7 @@ sectorAdjointAdjugate_mul and sectorAdjointAdjugate_unitary.
 Changes: use the already checked Tits row B=Mᴴ=−conj Z, so the old parameter
 h=Vᴴ acts by B↦BV; use the existing actual compactTitsCoordinateEquiv and
 native_tits_product_pair instead of importing another native sector model.
-The matrix covariance argument is retained, including singular hidden inputs.
+The matrix covariance argument is retained, including singular second components B.
 No native carrier, product, bilinearity law or cubic identity is redefined.
 The common-right SU(3) subgroup is classical; this adapter makes no novelty,
 exhaustion, quotient, Lie-group or manifold claim.
@@ -35,7 +35,7 @@ source file has a separate author/copyright notice; none is invented here.
 The pinned project README and notice credit AI-generated development under
 Robert MacGregor's direction and maintenance; this is project provenance,
 not an invented per-file authorship claim.
-No release license is assigned to new contributions by this adaptation.
+New contributions: License Apache-2.0, as declared for this package in formalization.yaml.
 Thanks to the compact-albert-recognition, Lean and mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac Newton, letter to Robert Hooke, 1676.
 Quotation source: https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
@@ -47,7 +47,7 @@ noncomputable section
 
 namespace CompactAlbert
 
-/-- Right multiplication of the actual hidden row block, linear over R. -/
+/-- Right multiplication of the second matrix component B, linear over R. -/
 def titsRightMultiply (V : TitsComplexMatrix) : TitsCoordinates →ₗ[ℝ] TitsCoordinates where
   toFun q := (q.1, q.2.1, q.2.2 * V)
   map_add' q r := by
@@ -77,7 +77,7 @@ theorem nativeRightMultiply_coordinates (V : TitsComplexMatrix) (x : Glennie.Alb
   change compactTitsCoordinateEquiv (compactTitsCoordinateEquiv.symm _) = _
   exact compactTitsCoordinateEquiv.apply_symm_apply _
 
-/-- Both matrix components of the actual native map, in the fixed B-row gauge. -/
+/-- Both matrix components of the actual native map, in the fixed B-row convention. -/
 theorem nativeRightMultiply_pair (V : TitsComplexMatrix) (x : Glennie.Albert) :
     nativeTitsMatrixPair (nativeRightMultiply V x) =
       ((nativeTitsMatrixPair x).1, (nativeTitsMatrixPair x).2 * V) := by
@@ -127,7 +127,7 @@ private theorem productHidden_right (V : TitsComplexMatrix)
     Matrix.add_mul, Matrix.smul_mul, Matrix.mul_assoc]
 
 /-- Actual native product preservation for determinant-one unitaries.
-The hidden arguments and their sum may be singular. -/
+The second components of the arguments and their sum may be singular. -/
 theorem nativeRightMultiply_jordan (V : TitsComplexMatrix)
     (hV : V * V.conjTranspose = (1 : TitsComplexMatrix)) (hd : V.det = 1)
     (x y : Glennie.Albert) :
@@ -152,7 +152,7 @@ theorem nativeRightMultiply_trace (V : TitsComplexMatrix) (x : Glennie.Albert) :
   rw [nativeRightMultiply_coordinates]
   rfl
 
-/-- The actual native unit has zero hidden block and is fixed. -/
+/-- The actual native unit has zero second component and is fixed. -/
 theorem nativeRightMultiply_unit (V : TitsComplexMatrix) :
     nativeRightMultiply V (1 : Glennie.Albert) = 1 := by
   apply compactTitsCoordinateEquiv.injective
@@ -233,7 +233,7 @@ theorem nativeRightMultiply_faithful (V W : TitsComplexMatrix)
 
 end CompactAlbert
 
-/- Co-import consumer for the actual native right action and polynomial branch. -/
+/- The actual native right action, imported together with the polynomial evaluation module. -/
 
 
 #check @CompactAlbert.nativeRightMultiply

@@ -14,7 +14,8 @@ public import NativeTrialityMain
   `ω^(1,0,1,1)`, `ω^(2,2,0,2)`, `ω^(1,1,2,0)` on `o01`, `o02`, `o12`. On the first cyclic Peirce
   slot `o12` the joint exponents are the Peirce weight characters `(0,1),(2,1),(2,2),(1,0)`.
 * `K` acts on endomorphisms by conjugation `D ↦ g D g²` (`g³ = 1`); this preserves the native
-  Jordan derivations and the ordered diagonal fixer (`derAction`, `sAction`).
+  Jordan derivations and the ordered diagonal fixer, the derivations that vanish on the three
+  diagonal idempotents (`derAction`, `sAction`).
 * `psi : s ≃ₗ⁅ℝ⁆ skewEnd` is the restriction/extension Lie equivalence followed by the **second**
   projection (the first cyclic slot `E₂₃ = o12`); it intertwines `sAction` with `adRot` of the `o12`
   plane rotations.
@@ -91,7 +92,7 @@ theorem omegaPow_one (e : Fin 4 → ℕ) (r : Fin 4) (h : e r = 1) : omegaPow e 
 theorem omegaPow_two (e : Fin 4 → ℕ) (r : Fin 4) (h : e r = 2) : omegaPow e r = ω ^ 2 := by
   rw [omegaPow, h]
 
--- (integration) `planeRot_apply` is taken from `A4PlaneRot`.
+-- `planeRot_apply` is taken from `A4PlaneRot`.
 
 theorem R0_eq_slotwise :
     R0 = slotwise (planeRot (omegaPow r0Exp)) (planeRot (omegaPow r0Exp)) (planeRot (omegaPow r0Exp)) := by
@@ -499,7 +500,7 @@ theorem ω_pow_eq_one_iff (n : ℕ) : ω ^ n = 1 ↔ n % 3 = 0 := by
 theorem omegaPow_eq_one_iff (e : Fin 4 → ℕ) (r : Fin 4) : omegaPow e r = 1 ↔ e r % 3 = 0 :=
   ω_pow_eq_one_iff (e r)
 
-/-- Slotwise products of three plane rotations. -/
+/-- The product of three plane embeddings: `ℂ³ → O³`, one coordinate plane in each slot. -/
 def emb3 (qa qb qc : Fin 4) : (ℂ × ℂ × ℂ) →ₗ[ℝ] (Octonion × Octonion × Octonion) :=
   LinearMap.prodMap (planeEmb qa) (LinearMap.prodMap (planeEmb qb) (planeEmb qc))
 

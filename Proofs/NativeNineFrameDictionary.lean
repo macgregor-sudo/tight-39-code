@@ -7,7 +7,7 @@ public import NativePolynomialEvaluationStaged
 /-
 # Nine actual complementary frames and their special-unitary matrix array
 
-This first-party composition calls the passed actual native ordered-frame
+This first-party composition calls the actual native ordered-frame
 dictionary and the either-order Hilbert–Schmidt overlap equivalence. The
 point, frame, trace and matrix product facts come from those declarations;
 no octonion or Albert foundation is reproved or copied here.
@@ -26,7 +26,8 @@ commit 40d3b344180d9ddb78aaa2876873377c1e631515. Its Apache-2.0 LICENSE and
 notice are retained in LICENSES/Native-Albert-Apache-2.0.txt and
 LICENSES/Native-Albert-THIRD-PARTY-NOTICES.md (public scope/locator clarifications).
 All upstream and adapted-code notices remain in the imported modules. This
-file copies no proof body and assigns no release license to new contributions.
+file copies no proof body.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 Thanks to the native project, Lean and mathlib contributors for these results.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac Newton, letter to Robert Hooke, 1676.
 Quotation source: https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
@@ -40,10 +41,10 @@ namespace CompactAlbert
 
 open UnitaryErrorBases.ComplexQuartet
 
-/-- Nine actual ordered frames with the original twelve quartet readouts and
+/-- Nine actual ordered frames with overlaps 1/3 with the twelve quartet points and
 mutual complementarity are exactly the two central orders of a trace-orthogonal
 array of determinant-one unitary matrices. Each order and representative is
-retained; no quotient, relabelling or bundled UEB identification is assumed. -/
+retained; no quotient, relabeling or bundled unitary-error-basis identification is assumed. -/
 theorem native_nine_complementary_frames_iff_exists_unitary_array
     (p : Fin 9 → Fin 3 → Glennie.Albert) :
     ((∀ r : Fin 9, Glennie.Frame (p r)) ∧
@@ -90,7 +91,7 @@ theorem native_nine_complementary_frames_iff_exists_unitary_array
 
 end CompactAlbert
 
-/- The actual nine-frame statement co-imported with both existing branches. -/
+/- The actual nine-frame statement co-imported with both existing import paths. -/
 
 
 #check @CompactAlbert.native_nine_complementary_frames_iff_exists_unitary_array

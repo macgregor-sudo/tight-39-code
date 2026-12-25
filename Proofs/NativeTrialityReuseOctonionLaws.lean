@@ -6,8 +6,8 @@ public import NativePolynomialEvaluationStaged
 # Octonion laws of the native compact Cayley–Dickson octonions
 
 Norm multiplicativity, the conjugate inverse, the left and right alternative laws, the Moufang law
-and associativity of the real part, for `Glennie.octMul` exactly as used by the accepted native
-closure (`NativeIncludedQuartetReadouts`). Every law is proved by expanding the two quaternion
+and associativity of the real part, for the product `Glennie.octMul` defined in
+`NativeIncludedQuartetReadouts`. Every law is proved by expanding the two quaternion
 components; nothing is assumed.
 -/
 
@@ -21,10 +21,6 @@ that Robert MacGregor directs the AI-generated development and is the maintainer
 SPDX-License-Identifier: Apache-2.0
 Modification: declarations moved from namespace `Glennie` to `CKM.NativeDerivationTriality.Reuse` (with `open Glennie`)
 and imported against the closure's identical `Glennie` definitions; bodies unchanged.
-
-Second-hand copy: this file is identical to the earlier source port `RealOrbitSlice/Reuse/OctonionLaws.lean`
-(sha256 df10200fcd85014c4ac769ad3b4a0bdc8d1ebccd8b0612c192ba0c1bfff1cd25, package claude-real-orbit-slice-2026-10-24) except that the
-namespace `RealOrbitSlice.Reuse` is renamed `CKM.NativeDerivationTriality.Reuse` and module names are flattened.
 -/
 
 @[expose] public section

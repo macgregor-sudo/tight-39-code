@@ -7,14 +7,14 @@ public import A5AnchorF
 
 /-!
 # Slice germs are pointwise `K`-fixed, lie in the zero set, and have the fixed tangent spaces
-(piece SLICEB)
 
 For `y = P + sliceFam p`, `y = A • preCfg(..)` with `A ∈ G` near `1`; `kAct H` fixes `preCfg`
 exactly (`kAct_preCfg`), so `kAct H y = (kConj H A · A⁻¹) • y` with the group element near `1`; both
 `y` and `kAct H y` lie in the slice (`kAct_literalCfg`, `kAct_mem_normalC`) near `P`, so they are
 equal by the group/slice local orbit relation `exists_local_orbit_injective`. The common germ is fixed
-by every generator. Derivatives of fixed analytic germs in the zero set lie in `(T ∩ N)^H`; dimensions
-`10 = 10` and `4 = 4` (`finrank_fixQ`, `finrank_fixQK`) give equality.
+by every generator. Derivatives of fixed analytic germs in the zero set lie in `fixQ ξ₀ H`,
+the subspace of `T ∩ N` fixed by `kAct H`; dimensions `10 = 10` and `4 = 4` (`finrank_fixQ`,
+`finrank_fixQK`) give equality.
 -/
 
 noncomputable section
@@ -203,7 +203,8 @@ theorem eventually_originalF_sliceCommon {ξ₀ : Fin 4 → ℂ} (hξ₀ : IsUni
   rw [← h1]
   exact h2
 
-/-- Tangent identification: the slice family of `H` has tangent space exactly `Q^H`. -/
+/-- Tangent identification: the slice family of `H` has tangent space exactly `fixQ ξ₀ H`,
+the subspace of `T ∩ N` fixed by `kAct H` (`Q^H` in `A5Defs.lean`). -/
 theorem range_sliceFamDer {ξ₀ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ₀) (H : Fin 4) :
     (LinearMap.range (sliceFamDer ξ₀ hξ.1 H : SliceParam →ₗ[ℝ] ↥(normalC ξ₀))).map
       (normalC ξ₀).subtype = fixQ ξ₀ H := by
@@ -223,7 +224,8 @@ theorem range_sliceFamDer {ξ₀ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ₀) (H :
     sliceB_finrank_sliceParam]
   exact fun a b h => sliceFamDer_injective hξ.1 H (Subtype.val_injective h)
 
-/-- Tangent identification: the common slice germ has tangent space exactly `Q^K`. -/
+/-- Tangent identification: the common slice germ has tangent space exactly `fixQK ξ₀`,
+the subspace of `T ∩ N` fixed by `K` (`Q^K` in `A5Defs.lean`). -/
 theorem range_sliceCommonDer {ξ₀ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ₀) :
     (LinearMap.range (sliceCommonDer ξ₀ hξ.1 : (Fin 4 → ℝ) →ₗ[ℝ] ↥(normalC ξ₀))).map
       (normalC ξ₀).subtype = fixQK ξ₀ := by

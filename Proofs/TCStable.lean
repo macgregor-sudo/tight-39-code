@@ -7,9 +7,9 @@ public import Mathlib.Topology.Algebra.Ring.Real
 @[expose] public section
 
 /-!
-# A7: local constancy of the labelled frame partition 
+# A7: local constancy of the labeled frame partition 
 
-On `tightLocus` (labelled 39-point pure codes with the bound, in the product topology of the 27
+On `tightLocus` (labeled 39-point pure codes with the bound, in the product topology of the 27
 native upper coordinates) every distinct overlap is `0` or `1/3` (`tight_overlap_values`), and each
 overlap `C ↦ ⟨codePoint C i, codePoint C j⟩` is continuous (a bilinear form in the coordinates via
 `upperCoordinateEquiv`). So within distance `< 1/6` of its value it cannot jump, and the relation
@@ -59,7 +59,7 @@ theorem continuous_inner_codePoint (i j : Fin 39) :
   refine continuous_finsetSum _ fun k _ => continuous_finsetSum _ fun l _ => ?_
   fun_prop
 
-/-- Near every point of the tight locus (relative neighbourhood), the same labelled pairs have
+/-- Near every point of the tight locus (relative neighborhood), the same labeled pairs have
 zero overlap. -/
 theorem zeroRel_eventually_eq {C : CodeCoords} (hC : C ∈ tightLocus) :
     ∀ᶠ C' in 𝓝[tightLocus] C, ∀ i j, zeroRel C' i j ↔ zeroRel C i j := by
@@ -89,7 +89,7 @@ theorem zeroRel_eventually_eq {C : CodeCoords} (hC : C ∈ tightLocus) :
       · exact h
       · exfalso; linarith [hd.1, hd.2]
 
-/-- The labelled partition relation is locally constant on the tight locus. -/
+/-- The labeled partition relation is locally constant on the tight locus. -/
 theorem isLocallyConstant_zeroRel :
     IsLocallyConstant fun C : tightLocus => zeroRel C.1 := by
   rw [IsLocallyConstant.iff_eventually_eq]
@@ -99,7 +99,7 @@ theorem isLocallyConstant_zeroRel :
   funext i j
   exact propext (hC' i j)
 
-/-- Native form: every tight native code has a coordinate neighbourhood on which every tight code
+/-- Native form: every tight native code has a coordinate neighborhood on which every tight code
 has the same zero-overlap pairs. -/
 theorem zero_pairs_locally_constant (P : Fin 39 → Albert) (hpure : ∀ i, IsPure (P i))
     (hov : OverlapBound P) :

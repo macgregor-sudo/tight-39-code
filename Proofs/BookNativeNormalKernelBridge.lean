@@ -9,9 +9,10 @@ public import Mathlib.LinearAlgebra.Projection
 @[expose] public section
 
 /-!
-Actual exact-seed Book directions projected into the actual normal kernel.
-The remaining joint complement obligation is displayed explicitly below;
-this file does not assert a Book/common-tangent equivalence.
+The directions `realV u` at the configuration `P(ξ_*)`, projected to `tanN exactPhases`, the
+first-order deformations in the slice. That they and the common tangent space together give every
+element of `tanN exactPhases` in exactly one way is proved in BookNativeNormalKernelEquivalence.lean
+(`bookCommonMap_bijective`).
 -/
 set_option Elab.async false
 noncomputable section
@@ -21,7 +22,7 @@ namespace Option2.NativeStress.BookHT.NativeNormalKernelBridge
 open TangentCoordinates CKM.NativeFirstOrder CKM.NativeGroupSlice CKM.NativeFourFamily
 open NativePolynomial QuadraticCertificate.ExactCKMConfiguration
 
-/-- All twelve actual rational anchor phases are nonresonant. -/
+/-- No entry of the four phase triples at `ξ_*` has cube one. -/
 theorem exactPhases_anchor_cube_ne_one (H : Fin 4) (j : UnitaryErrorBases.Index) :
     anchorPhases exactPhases H j ^ 3 ≠ 1 := by
   rw [Ne, Complex.ext_iff]
@@ -109,7 +110,7 @@ theorem normalProjection_mem_tangent {x : Cfg} (hx : x ∈ tangentSpace exactPha
     (klin_orbitC_le exactPhases_unit (sub_normalProjection_mem_orbit x))
   simpa only [sub_sub_cancel] using h
 
-/-- Actual projected Book directions, now valued in the genuine normal kernel. -/
+/-- The projected directions, with values in the first-order deformations in the slice. -/
 def projectedBook : Blocks →L[ℝ] tanN exactPhases :=
   ((normalC exactPhases).subtypeL.comp (normalProjection.comp bookDirection)).codRestrict
     (tanN exactPhases) (fun z =>
@@ -122,7 +123,8 @@ def projectedBook : Blocks →L[ℝ] tanN exactPhases :=
 def commonInclusion : fixQK exactPhases →L[ℝ] tanN exactPhases :=
   (fixQK exactPhases).subtypeL.codRestrict (tanN exactPhases) (fun c => c.property.1.1)
 
-/-- The actual intended Book/common-tangent map; bijectivity remains to be proved. -/
+/-- The sum of a common tangent vector and a projected direction. It is bijective:
+`bookCommonMap_bijective` in BookNativeNormalKernelEquivalence.lean. -/
 def bookCommonMap : (fixQK exactPhases × Blocks) →L[ℝ] tanN exactPhases :=
   commonInclusion.coprod projectedBook
 
@@ -150,7 +152,8 @@ theorem projectedBook_mem_common_iff (z : Blocks) :
     rw [he]
     exact hc
 
-/-- Exact remaining injectivity obligation, not assumed and not an equivalence claim. -/
+/-- A criterion for injectivity of `bookCommonMap`; injectivity itself is part of
+`bookCommonMap_bijective` in BookNativeNormalKernelEquivalence.lean. -/
 theorem bookCommonMap_injective_iff_native_separation :
     Function.Injective bookCommonMap ↔
       ∀ z : Blocks, bookDirection z ∈ orbitC exactPhases ⊔ fixQK exactPhases → z = 0 := by
@@ -192,7 +195,8 @@ theorem projectedSimultaneousFamily_apply (H : Fin 4) (X : Fin 8 → ℝ) :
   change normalProjection (preDer exactPhases exactPhases_unit H (X, X, 0)) = _
   rw [preDer_apply]
 
-/-- Actual A5 raw-kernel characterization proves each family injective modulo orbit. -/
+/-- For each family the eight simultaneous-conjugation directions `(X, X, 0)` are independent modulo
+the orbit tangent space. -/
 theorem projectedSimultaneousFamily_injective (H : Fin 4) :
     Function.Injective (projectedSimultaneousFamily H) := by
   refine (injective_iff_map_eq_zero _).2 ?_

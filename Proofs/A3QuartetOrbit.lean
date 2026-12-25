@@ -5,7 +5,7 @@ public import A3QuartetSolve
 @[expose] public section
 
 /-!
-# The orbit map onto the standard quartet first-order space, and relabelling invariance
+# The orbit map onto the standard quartet first-order space, and relabeling invariance
 
 Helpers for `A3Quartet`. `phiL` reads eight real coordinates of a variation; `Xmat` builds the
 traceless anti-Hermitian matrix with those coordinates; the commutator `[Xmat c, q]` lies in the
@@ -281,9 +281,9 @@ theorem finrank_std : Module.finrank ℝ stdFO = 8 :=
   (LinearEquiv.ofBijective phiR ⟨phiR_injective, phiR_surjective⟩).finrank_eq.trans
     (Module.finrank_fin_fun ℝ)
 
-/-! ## Unitary conjugation and relabelling -/
+/-! ## Unitary conjugation and relabeling -/
 
-/-- The conjugated, relabelled variation. -/
+/-- The conjugated, relabeled variation. -/
 def conjL (g : TitsComplexMatrix) (fperm : Equiv.Perm (Fin 4)) (τ : Fin 4 → Equiv.Perm (Fin 3)) :
     Var →ₗ[ℝ] Var where
   toFun δ := fun k t => g * δ (fperm k) (τ k t) * g.conjTranspose

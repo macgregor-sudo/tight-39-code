@@ -6,8 +6,8 @@ public import BookNativeEuclideanSheetDistance
 @[expose] public section
 
 /-! The unchanged original residual controls squared distance to all four actual
-native families, on the good-phase reduced embedding and for arbitrary local
-parameter neighborhoods. No fixed-seed reproduction hypothesis remains. -/
+native families, on the reduced embedding at a good (nonresonant) phase and for arbitrary
+local parameter neighborhoods. No reproduction hypothesis at a reference phase remains. -/
 set_option Elab.async false
 noncomputable section
 namespace Option2.NativeStress.PhaseReducedFamilyBound
@@ -50,7 +50,7 @@ theorem local_euclidean_sheet_distance (V : Fin 4 → Set SliceParam)
 
 /-- Localized actual native family distance squared is controlled by the unchanged
 original residual on the genuine reduced embedding. The chosen family-parameter
-neighborhoods are retained; only the two exact native reproductions are inputs. -/
+neighborhoods are retained. -/
 theorem local_family_residual_bound
     (V : Fin 4 → Set SliceParam) (hV : ∀ H, V H ∈ 𝓝 0) :
     ∃ r C : ℝ, 0 < r ∧ 0 < C ∧

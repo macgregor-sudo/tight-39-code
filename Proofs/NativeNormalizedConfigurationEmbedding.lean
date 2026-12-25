@@ -12,7 +12,7 @@ open NativePolynomial NativePolynomial.PartialAction
 open NativePolynomial.ConfigurationResiduals
 open QuadraticCertificate.ExactCKMConfiguration
 
-/-- The linear part of literal insertion: zero at the twelve anchors. -/
+/-- The linear part of literal insertion: zero at the twelve points of the fixed quartet. -/
 def nativeCompletionInsertionLinear : (Fin 9 → Fin 3 → Fin 27 → ℝ) →L[ℝ] Configuration ℝ where
   toFun U i := if hi : i.val < 12 then 0 else
     U ⟨i.val / 3 - 4, by omega⟩ ⟨i.val % 3, by omega⟩
@@ -39,7 +39,7 @@ def nativeAnchorCoordinates : Configuration ℝ :=
 def insertNativeAnchorCoordinates (U : Fin 9 → Fin 3 → Fin 27 → ℝ) : Configuration ℝ :=
   nativeAnchorCoordinates + nativeCompletionInsertionLinear U
 
-/-- Continuous linear readout at the literal outside-point labels. -/
+/-- Continuous linear projection to the points outside the quartet, at their literal labels. -/
 def nativeCompletionReadout : Configuration ℝ →L[ℝ] (Fin 9 → Fin 3 → Fin 27 → ℝ) :=
   ContinuousLinearMap.pi fun r => ContinuousLinearMap.pi fun k =>
     ContinuousLinearMap.proj (⟨12 + 3 * r.val + k.val, by omega⟩ : Fin 39)
@@ -87,7 +87,7 @@ theorem isClosedEmbedding_insertNativeAnchorCoordinates :
   nativeCompletionReadout_insertion_leftInverse.isClosedEmbedding
     nativeCompletionReadout.continuous continuous_insertNativeAnchorCoordinates
 
-/-- Exact binding uses only the accepted anchor and completion readouts. -/
+/-- Exact binding uses only the values at the anchor points and at the completion points. -/
 theorem insertNativeAnchorCoordinates_nativeNormalizedProjectiveFamily
     (x : SpecialUnitaryCenterQuotient × (Circle × Circle)) :
     insertNativeAnchorCoordinates (nativeNormalizedProjectiveFamily x) =
@@ -134,7 +134,7 @@ def nativeConfigurationPackLinear : Configuration ℝ →L[ℝ] (Fin 1053 → �
     intro v
     exact (continuous_apply _).comp (continuous_apply _)
 
-/-- Readout via the original variableIndex, rather than a second flattening convention. -/
+/-- Projection via the original variableIndex, rather than a second flattening convention. -/
 def nativeConfigurationUnpackLinear : (Fin 1053 → ℝ) →L[ℝ] Configuration ℝ :=
   ContinuousLinearMap.pi fun i => ContinuousLinearMap.pi fun c =>
     ContinuousLinearMap.proj (variableIndex i c)

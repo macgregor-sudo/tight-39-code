@@ -5,9 +5,9 @@ public import NativePhaseBookComplexification
 
 @[expose] public section
 
-/-! Pointwise recovery and coordinate change from the actual free-coordinate kernel
-to the actual complexified raw Book kernel. CoordinateIndex retains common56 plus
-BookRealIndex24; no Dictionary relabeling, D6 or Laurent claim is made. -/
+/-! Pointwise recovery and coordinate change from the free-coordinate kernel to the complexified
+raw tangent kernel. CoordinateIndex is the 52 orbit and 4 common directions, then the 24 transverse
+real coordinates; no signed change of these, span of quadrics or Laurent claim is made. -/
 
 noncomputable section
 namespace Option2.NativeStress.PhaseBookChangeA6
@@ -82,7 +82,7 @@ end Recovery
 open PhasePivotA6 PhasePivotLocusA6 PhaseKernelA6 PhaseBookComplexificationA6
 open CKM.NativeFourFamily
 
-/-- The actual coordinate change preserves the explicit common56/real-Book24 labels. -/
+/-- The coordinate change keeps the labels of the 56 orbit and common and 24 real coordinates. -/
 theorem native_book_change (u : NativePhaseTorus) (hgood : IsGoodPhase u.1)
     (hpivot : u ∈ nativePivotLocus) :
     ∃ (B : Matrix (Fin 1053) (Fin 80) ℂ) (piv : Fin 80 → Fin 1053)

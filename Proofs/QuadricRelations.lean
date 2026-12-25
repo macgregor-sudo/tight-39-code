@@ -7,9 +7,11 @@ public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 /-!
 # A6 compact route: the degree-`d` relation space of a family of forms (single definition)
 
-Moved here unchanged from CHAINMID `SliceQuotient.lean` (feas/CHAINMID/lean, lines 26–36) so that the generic chain
-(SliceQuotient, FreeVariables, ChainMidAssembly) and the leading-monomial bound (MONO `LeadingMonomialBound`, which had a
-verbatim copy `Mono.quadricRelations`) share ONE constant `ChainMid.quadricRelations`, with a Mathlib-only import.
+Moved here unchanged from an earlier `SliceQuotient.lean` (feas/CHAINMID/lean, lines 26–36; not in
+this package), of which `LeadingMonomialBound` had a verbatim copy, `Mono.quadricRelations`.
+The generic chain (SliceQuotient, FreeVariables, ChainMidAssembly) and the leading-monomial bound
+(`LeadingMonomialBound`) share this one definition, `ChainMid.quadricRelations`. The file imports
+only Mathlib.
 -/
 
 open MvPolynomial

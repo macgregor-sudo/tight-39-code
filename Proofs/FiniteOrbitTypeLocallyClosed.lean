@@ -55,8 +55,8 @@ theorem isClosedMap_orbitQuotient : IsClosedMap (Quotient.mk (MulAction.orbitRel
   rw [MulAction.quotient_preimage_image_eq_union_mul]
   exact isClosed_iUnion_of_finite fun g => isClosedMap_smul g s hs
 
-/-- The quotient orbit type is a closed fixed-set image minus the closed image
-of points with strictly larger stabilizer. -/
+/-- The image in the quotient of the points with stabilizer exactly `H` is the closed image of
+the points fixed by `H`, minus the closed image of the points whose stabilizer has more elements. -/
 theorem quotientStratum_eq_fixed_cutout (H : Subgroup G) :
     quotientStratum (X := X) H =
       Quotient.mk (MulAction.orbitRel G X) '' fixedBySubgroup H \

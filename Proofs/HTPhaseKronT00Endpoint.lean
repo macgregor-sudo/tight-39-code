@@ -6,13 +6,13 @@ public import NativeTAnalyticBridge
 
 @[expose] public section
 
-/-! # T00 at every unit phase, in the accepted analytic form
+/-! # T00 at every unit phase, in analytic form
 
-For every `ξ` with `IsUnitPhase ξ` (resonant or not), the phased pure T00 covector `ellT00 ξ`
+For every `ξ` with `IsUnitPhase ξ` (resonant or not), the phased T00 covector `ellT00 ξ`
 (entries `constant · (ξ/ξ_base)^m`, data `covT00`) annihilates the genuine Fréchet derivative of the
-unchanged original `F` at the accepted literal configuration `pack (literalCfg ξ)`. The column premise is
+unchanged original `F` at the literal configuration `pack (literalCfg ξ)`. The column premise is
 `t00_phased_equilibrium` (one Laurent identity, kernel-checked by collection) transported by
-`phi_bridge`; the analytic step is the accepted `stressCovector_originalF_derivative_zero_of_columns`.
+`phi_bridge`; the analytic step is `stressCovector_originalF_derivative_zero_of_columns`.
 First-party. -/
 
 set_option autoImplicit false
@@ -22,7 +22,7 @@ open CompactAlbert CKM.NativeFirstOrder NativePolynomial NativeH.Equilibrium
 open QuadraticCertificate.ExactCKMConfiguration ConfigurationResidualIndices QuarticCertificate.RowBridge
 open MvPolynomial PolynomialJets AnchorSupport
 
-/-- The phased pure T00 covector as original row weights. -/
+/-- The phased T00 covector as original row weights. -/
 noncomputable def ellT00 (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) : Fin 2184 → ℂ := fun r =>
   (covT00.map fun pe => if fNumber pe.e.label = r then
     Q12.toComplex pe.e.coefficient.toQ12 * mono (Uph ξ hξ) pe.x else 0).sum

@@ -10,13 +10,13 @@ import all FourierTransport
 
 This continuation uses the original Challenge's PhaseTriple and the existing
 FourierTransport recurrence. It proves the cycle obstruction and reconstructs
-every scalar solution from its b=0 row. It does not identify these scalar
+every scalar solution from its values at b=0. It does not identify these scalar
 equations with the complete original matrix tangent space or count its dimension.
 
-Mathematical source: MASTER.md §6.4, following equations (6.6)–(6.7).
+Mathematical source: Appendix B of the paper (the Fourier recurrence).
 New proof code; no third-party implementation is copied. Imports retain the
 mathlib pin and attribution recorded in the two imported first-party modules.
-No first-party release license is assigned by this isolated prototype.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 @[expose] public section
@@ -157,7 +157,7 @@ def reconstruct (d : PhaseTriple) (a : Index → Index → ℂ) : Coordinates :=
       d.val (k + mu + 1) / d.val k * a (k + mu + 1 + mu + 1) mu := by
   simp [reconstruct]
 
-/-- No additional choices remain once the b=0 row is specified. -/
+/-- No additional choices remain once the values at b=0 are specified. -/
 theorem eq_reconstruct_of_recurrence (d : PhaseTriple) (z : Coordinates)
     (hz : SatisfiesRecurrence (phaseWeight d.val) z) :
     z = reconstruct d (z 0) := by
@@ -207,7 +207,7 @@ theorem reconstruct_satisfies_iff (d : PhaseTriple) (a : Index → Index → ℂ
         exact (sub_eq_zero.mp he).symm
       · simp [hm]
 
-/-- Existence and uniqueness for every base row, with the exact obstruction. -/
+/-- Existence and uniqueness for all values at b=0, with the exact obstruction. -/
 theorem existsUnique_recurrence_iff (d : PhaseTriple) (a : Index → Index → ℂ) :
     (∃! z : Coordinates, SatisfiesRecurrence (phaseWeight d.val) z ∧ z 0 = a) ↔
       ResonanceSupported d a := by
@@ -234,7 +234,7 @@ theorem inverse_reconstruct_pairEquations_iff (d : PhaseTriple)
     (phaseTriple_ne_zero d)) (reconstruct d a)).trans (reconstruct_satisfies_iff d a)
 
 /-- Every solution of the original scalar pair equations is this explicit
-inverse transform of its extracted base row, with exactly the resonance support. -/
+inverse transform of its values at b=0, with exactly the resonance support. -/
 theorem pairEquations_iff_reconstruction (d : PhaseTriple) (y : Coordinates) :
     (∀ b r s, pairEquation (phaseWeight d.val) y b r s = 0) ↔
       ResonanceSupported d (forward y 0) ∧

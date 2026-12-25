@@ -5,14 +5,11 @@ public import NativeIncludedQuartetReadouts
 /-!
 # Shared Fourier definitions
 
-The accepted NativeIncludedQuartetReadouts artifact already owns the complete
-UnitaryErrorBases.ThreeCycleFourier namespace. Its 215-line namespace body is
-byte-identical to the standalone first-party FourierTransport source used by
-the isolated derivative graph. This module adds no declaration or assumption.
-It selects the existing native owner for integration, avoiding a second import
-of the same declarations. 
+The declarations of the namespace UnitaryErrorBases.ThreeCycleFourier are in the
+module NativeIncludedQuartetReadouts, imported above. This module adds no
+declaration or assumption; it only gives that import a second name.
 
-Native and mathlib provenance remain in the imported accepted module. This
-first-party import facade does not copy upstream code or assign a release license.
-Original standalone source identity: native-src/FourierTransport.lean.
+Native and mathlib provenance remain in the imported module. This
+first-party module does not copy upstream code.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/

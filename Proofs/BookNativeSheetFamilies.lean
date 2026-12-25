@@ -6,7 +6,8 @@ public import A5Chart
 
 @[expose] public section
 
-/-! Actual A5 family germs reparametrized by the common tangent and unchanged Book axes. -/
+/-! Actual A5 family germs reparametrized by the common tangent and unchanged Book axes.
+Sheet `i` is the family of quartet `i`. -/
 set_option Elab.async false
 noncomputable section
 namespace Option2.NativeStress.BookHT.SheetReduction

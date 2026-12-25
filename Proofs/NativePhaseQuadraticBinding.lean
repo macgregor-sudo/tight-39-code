@@ -8,7 +8,7 @@ public import RankBridge
 
 /-!
 Actual Laurent/native quadratic binding for the phase obstruction relations. No Hilbert bound,
-annihilator, kernel basis or Book span witness is postulated as a theorem.
+annihilator, kernel basis or witness for the span of the 48 quadrics is postulated as a theorem.
 The final finite-certificate theorem exposes its polynomial identity as input.
 First-party proofs; generic coefficient-map facts are imported unchanged.
 -/
@@ -105,7 +105,7 @@ theorem native_annihilation_of_formal (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ
   simp only [map_sum, map_mul, map_zero] at h
   simpa only [← hJ, Matrix.map_apply] using h
 
-/-- A finite Laurent identity specializes into the exact native D6 span.
+/-- A finite Laurent identity specializes to membership in the span of native stress quadrics.
 No injectivity of phase evaluation is used. This DOES NOT provide the identity,
 the annihilator/kernel properties, a coordinate inverse, or a Hilbert bound. -/
 theorem native_span_of_finite_formal_identity (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ)

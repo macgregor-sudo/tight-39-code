@@ -23,7 +23,7 @@ open PolynomialJets AnchorSupport NativePolynomial.ConfigurationResiduals
 open QuadraticCertificate.ExactCKMConfiguration
 
 /-- Actual H00 equilibrium on every original column, combining the proved324
-anchor identities with accepted structural off-anchor support. -/
+anchor identities with structural off-anchor support. -/
 theorem h00_all_columns (c : Fin 1053) :
     ∑ r : Fin 2184, weightC 0 0 r * equationLinearMatrix
       (translatedRow (fun v => ((pointCoordinates v : ℝ) : ℂ))) r c = 0 := by
@@ -31,7 +31,7 @@ theorem h00_all_columns (c : Fin 1053) :
   intro p k
   simpa [anchorPoint] using h00_all_anchor_fast p k
 
-/-- All3888 actual H anchor-column cancellations, with no caller premise. -/
+/-- All 3888 cancellations of the covectors h_{ia} in the columns of quartet i. -/
 theorem all_anchor_fast (i : Fin 4) (a : Fin 3) :
     ∀ (p : Fin 12) (k : Fin 27), fastContraction (rawEntries i a) (hSpec i a)
       (Q12.lit 1 0 0 0 2) baseQ12 (variableIndex (anchorPoint i p) k) = 0 := by
@@ -50,8 +50,8 @@ theorem all_anchor_fast (i : Fin 4) (a : Fin 3) :
   · exact h31_all_anchor_fast
   · exact h32_all_anchor_fast
 
-/-- Every one of the twelve frozen H components annihilates every one of the
-1053 columns of the original2184-row linearization at the accepted native seed. -/
+/-- Every one of the twelve covectors h_{ia} annihilates every one of the 1053
+columns of the 2184-row linearization of F at the configuration P(ξ_*). -/
 theorem all_columns (i : Fin 4) (a : Fin 3) (c : Fin 1053) :
     ∑ r : Fin 2184, weightC i a r * equationLinearMatrix
       (translatedRow (fun v => ((pointCoordinates v : ℝ) : ℂ))) r c = 0 :=

@@ -5,13 +5,15 @@ public import Mathlib.Algebra.Module.Equiv.Basic
 import all FourierTransport
 
 /-!
-# Real-linear normal form for the original UEB derivative kernel
+# Real-linear normal form for the derivative kernel of the unitary error basis
 
 The existing NormalForm is unchanged. Its six real slots index (block, diagonal
-entry); its six free complex slots index (row, mode 0 or 2). The resonant slot j
+entry); its six free complex slots index
+(matrix index k, mode 0 or 2). The resonant slot j
 is the original middle-mode seed at k=j-1, preserving the proved phase shift.
 The inverse laws consume the checked matrix/Fourier parameter characterization.
-First-party proof; imported mathlib provenance unchanged. No release license assigned.
+First-party proof; imported mathlib provenance unchanged.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 @[expose] public section

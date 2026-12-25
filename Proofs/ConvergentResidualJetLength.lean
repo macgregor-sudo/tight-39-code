@@ -20,7 +20,7 @@ ring is an explicit instance argument; this file does not establish it.
 
 First-party composition, with no copied upstream proof body. The consumed
 ArtinReesJetLength.lean is an AI-assisted first-party module, whose source
-notice and attribution remain unchanged. Mathlib's length restriction and
+attribution remains unchanged. Mathlib's length restriction and
 finite-dimensional length APIs are from RingTheory/Length.lean, copyright
 2025 Andrew Yang, Apache-2.0; https://github.com/leanprover-community/mathlib4,
 commit 065356127b1dc0016f66b7283ce0ce2c4055aa55, Lean v4.35.0-rc2.

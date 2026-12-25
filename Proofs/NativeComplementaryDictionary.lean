@@ -162,7 +162,7 @@ theorem native_ordered_central_triples_overlap_iff
       (fun x => ∀ j : Fin 3, R x (nativeReverseCentralTriple V j))).trans
         ((hright (nativeCentralTriple U)).trans (native_central_triples_overlap_iff U V))
 
-/-- The all-nine criterion in the frozen Hilbert–Schmidt matrix convention. -/
+/-- The all-nine criterion in the Hilbert–Schmidt matrix convention. -/
 theorem native_ordered_central_triples_overlap_iff_hilbertSchmidt
     (U V : TitsComplexMatrix) (p q : Fin 3 → Glennie.Albert)
     (hp : p = nativeCentralTriple U ∨ p = nativeReverseCentralTriple U)

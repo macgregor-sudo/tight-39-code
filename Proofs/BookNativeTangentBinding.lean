@@ -5,9 +5,9 @@ public import BookRootFamilyDirections
 @[expose] public section
 
 /-!
-The actual supplied Book realV directions are tangent to all original F residuals
-at the actual literal Book base. Every column is first identified with native
-simultaneous conjugation, then with an actual accepted A5 family derivative.
+The directions `realV u` annihilate the derivative of `F` at the configuration
+`P(ξ_*)`. Every column is first identified with native simultaneous
+conjugation, then with a derivative of the family of its quartet.
 No tangent, rank, metric, covector cancellation or quadratic reproduction premise.
 -/ 
 set_option Elab.async false
@@ -65,7 +65,7 @@ theorem realV_eq_real_column_sum (w : Blocks) :
   simpa only [Complex.reCLM_apply, Complex.ofReal_re, Complex.mul_re, Finset.sum_apply,
     Pi.sub_apply, Pi.smul_apply, smul_eq_mul, eigenColumn] using h
 
-/-- All1053 supplied real coordinates satisfy the genuine derivative of all2184 original rows. -/
+/-- The derivative of all 2184 equations at `P(ξ_*)` vanishes on `realV w`. -/
 theorem realV_originalF_derivative_zero (w : Blocks) :
     fderiv ℝ Option2.NativeStress.originalF bookBase (realV w) = 0 := by
   rw [realV_eq_real_column_sum, map_sum]
@@ -75,7 +75,7 @@ theorem realV_originalF_derivative_zero (w : Blocks) :
     d6Column_re_originalF_derivative_zero, d6Column_im_originalF_derivative_zero]
   simp only [smul_zero, sub_self]
 
-/-- The same exact statement at the already accepted original seed. -/
+/-- The same statement at `originalSeed`, which is the same configuration. -/
 theorem realV_originalSeed_derivative_zero (w : Blocks) :
     fderiv ℝ Option2.NativeStress.originalF Option2.NativeStress.originalSeed (realV w) = 0 := by
   rw [← bookBase_eq_originalSeed]

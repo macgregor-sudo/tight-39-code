@@ -12,7 +12,7 @@ public import Mathlib.Analysis.Complex.RealDeriv
 @[expose] public section
 
 /-!
-# Analyticity and strict derivatives of the families at the base point (piece FAMAN)
+# Analyticity and strict derivatives of the families at the base point
 
 All maps are compositions of the analytic `SU(3)` chart `suExp`, the torus chart, polynomial matrix
 operations, the affine hidden-point map `U ↦ p(U)`, linear native maps and `upperCoordinates`, the
@@ -463,17 +463,17 @@ theorem faman_analyticAt_sat {u : P → Cfg} (hu : ∀ y, AnalyticAt ℝ u y) (q
   exact AnalyticAt.comp (g := fun x : CEnd × Cfg => actC x.1 x.2)
     (f := fun q : ↥derC × P => (groupChart q.1, u q.2)) hb hp
 
-/- Adapted block. Source: the group/slice package of this project (not a public repository; no
-commit pin), `geometry/native-group-slice-v1/final/GSSlice.lean`, `slice_hasStrictFDerivAt_generic`
-(lines 79–99), project CKM native group/slice (Claude/Codex team), license: project-internal, no
-SPDX identifier declared. Modifications: the affine second argument `P + ι p.2` is replaced by an
+/- Adapted block. Source: `slice_hasStrictFDerivAt_generic` in `Proofs/GSSlice.lean`
+of this package (first-party). License: Apache-2.0, as declared for this package in
+formalization.yaml. Modifications: the affine second argument `P + ι p.2` is replaced by an
 arbitrary map `u` with a (non-strict) Fréchet derivative, and the conclusion is `HasFDerivAt`.
-Thanks to the authors of the group/slice package.
+Thanks to the authors of the files `GS*.lean`.
 "If I have seen further it is by standing on the sholders of Giants." — Isaac Newton, letter to
 Robert Hooke, 1676. -/
 
-/-- Generic chain rule for `p ↦ B (g p.1) (u p.2)` at `0`, over abstract normed spaces (as GS's
-`slice_hasStrictFDerivAt_generic`, so that no instance unification on submodules happens). -/
+/-- Generic chain rule for `p ↦ B (g p.1) (u p.2)` at `0`, over abstract normed spaces (as
+`slice_hasStrictFDerivAt_generic` in `GSSlice.lean`, so that no instance unification on submodules
+happens). -/
 theorem faman_sat_generic {E₁ E₂ A V : Type*} [NormedAddCommGroup E₁]
     [NormedSpace ℝ E₁] [NormedAddCommGroup E₂] [NormedSpace ℝ E₂] [NormedAddCommGroup A]
     [NormedSpace ℝ A] [NormedAddCommGroup V] [NormedSpace ℝ V]

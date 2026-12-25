@@ -4,8 +4,8 @@ public import NativePhaseRawBook
 
 @[expose] public section
 
-/-! Actual family-range membership of raw common-plus-Book-axis directions.
-The correction is an exhibited orbit direction, without any H/T value claim. -/
+/-! Raw common-plus-axis directions, before projection to the slice, lie in the family range.
+The correction is an exhibited orbit direction, without any claim on the values of H and T. -/
 
 noncomputable section
 set_option maxRecDepth 2000

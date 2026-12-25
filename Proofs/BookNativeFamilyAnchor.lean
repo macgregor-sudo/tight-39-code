@@ -33,7 +33,7 @@ theorem preCfg_anchor_point (H : Fin 4) (g h : UnitaryErrorBases.Mat)
   rw [stdAnchored, dif_pos (anchorRelabel_symm_lt H p hp),
     stdAnchored, dif_pos (anchorRelabel_symm_lt H p hp)]
 
-/-- Every actual fixed-anchor coordinate is preserved, with no phase or tangent surrogate. -/
+/-- Every coordinate of quartet `H` is preserved, with no phase or tangent surrogate. -/
 theorem preMap_anchor_coordinate (H : Fin 4) (p : PreParam) (v : Fin 1053)
     (hv : AnchorCoordinate H v) :
     PartialAction.pack (preMap exactPhases exactPhases_unit H p) v =
@@ -45,7 +45,8 @@ theorem preMap_anchor_coordinate (H : Fin 4) (p : PreParam) (v : Fin 1053)
   exact congrFun (preCfg_anchor_point H _ _ _ (Fin.divNat (n := 27) v) hp)
     (Fin.modNat (m := 39) v)
 
-/-- The actual supplied H covector kills the full original derivative along the raw family. -/
+/-- The covector `weightC H a` of quartet `H` (`h_{ia}` at `ξ_*` in the paper, `i = H`) annihilates
+the derivative of `F` along the raw family of that quartet. -/
 theorem raw_component_annihilates (H : Fin 4) (a : Fin 3) (p : PreParam) :
     (stressCovector (NativeH.weightC H a)).comp
       (fderiv ℝ AnalyticDerivative.originalF (preMap exactPhases exactPhases_unit H p)) = 0 := by

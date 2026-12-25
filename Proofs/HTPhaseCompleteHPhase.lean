@@ -8,18 +8,18 @@ public import HTPCValReduce
 
 /-!
 # The H value at every unit phase, every quartet (first-party)
-
 `H_reproduction_phase ξ hξ z : residualHxi ξ hξ (originalF (Pxi ξ + Vxi ξ hξ z)) = BookHT.H z` for every unit `ξ`
 (resonant included), with the actual `Vxi`, the transported covectors `ellH` (HTPhaseCompleteHPack) and the
-unchanged Book model. Chain, per component `(i, a)`, `y = realCoordinates z`, `U = ξ / exactPhases`, `E = d_i(U)⁻¹`:
-1. `value_reduce` (VALUE, gauge lemma at `Pξ`): `Σ ellRaw·F(Pξ + Vξ z) = Σ ellRaw·Q(N(y)·Pξ)`; its column hypothesis is
-   `ellRaw_col` (from `ellRaw_equilibrium` through the accepted derivative `originalF_hasFDerivAt`).
-2. `quad_transport`: `Σ ellRaw·Q(w) = qH(E·w)` (row covariance + accepted anchor line identity).
-3. `anchor_root`: `qH(E·N(y)Pξ) = qH(N(χ·y)·P)`, `χ_j = U^{rootExp i j}` (E·Pξ = P on the quartet states; root property
-   `root_N`); the non-anchor states never enter (`qH_anchor_congr`).
+map `H` of the paper (`BookHT.H`). Chain, per component `(i, a)`, with `y = realCoordinates z`,
+`U = ξ / exactPhases` (`exactPhases` is the base parameter ξ_* of the paper), `E = d_i(U)⁻¹`:
+1. `value_reduce` (HTPCValReduce): `Σ ellRaw·F(Pξ + Vξ z) = Σ ellRaw·Q(N(y)·Pξ)`, by the gauge lemma
+   at `Pξ`; column hypothesis `ellRaw_col` (from `ellRaw_equilibrium` via `originalF_hasFDerivAt`).
+2. `quad_transport`: `Σ ellRaw·Q(w) = qH(E·w)` (row covariance + the line identity on quartet `i`).
+3. `anchor_root`: `qH(E·N(y)Pξ) = qH(N(χ·y)·P)`, `χ_j = U^{rootExp i j}` (E·Pξ = P on the points of
+   quartet `i`; root property `root_N`); points outside quartet `i` never enter (`qH_anchor_congr`).
 4. `base_reduce` (gauge lemma at the base, COMPLEX coefficients) and `kop_base`: `qH(N(y')P) = qH(V y')`.
-5. `hom_V_book`: `homogeneousH(V y') = Σ_{t ∈ hBook i a} c_t y'_p y'_q` for COMPLEX `y'` (accepted fixed-seed Kronecker
-   identity `component_identity` with the accepted checks `hCheck`, `hBound`).
+5. `hom_V_book`: `homogeneousH(V y') = Σ_{t ∈ hBook i a} c_t y'_p y'_q` for COMPLEX `y'`
+   (`component_identity` at ξ_*; checks `hCheck00`–`hCheck32`, `hBound00`–`hBound32`).
 6. `bookSum_weight` + kernel check `bookW`: every Book term has `rootExp p + rootExp q = cExp i a`, so the factor
    `U^{cExp}` cancels the normalisation of `ellH`.
 -/
@@ -94,7 +94,7 @@ theorem quad_transport (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (i : Fin 4) (
   rw [h1]
   exact h2
 
-/-! ## 3. Anchors and the root property -/
+/-! ## 3. The points of the quartet and the root property -/
 
 theorem invCartan_root (U : Fin 4 → ℂˣ) (i : Fin 4) (j : Fin 24) (s : Fin 27 → ℂ) :
     invCartan U i (nLin j s) = mono U (rootExp i j) • nLin j (invCartan U i s) := by
@@ -188,7 +188,7 @@ theorem qH_eq_hom (i : Fin 4) (a : Fin 3) (x : Fin 1053 → ℂ) :
     rw [← Finset.sum_mul, Pbase_colJ, zero_mul]
   rw [hl, zero_add]
 
-/-- Rows of the original Jacobian annihilate a real kernel vector (accepted derivative bridge). -/
+/-- Rows of the original Jacobian annihilate a real kernel vector (derivative bridge). -/
 theorem rows_of_kernel (ξ : Fin 4 → ℂ) (W : Fin 1053 → ℝ)
     (h : fderiv ℝ Option2.NativeStress.originalF (Pxi ξ) W = 0) (r : Fin 2184) :
     ∑ c, jacobianEntry (1/2 : ℂ) (1/3 : ℂ) r (Xc ξ) c * ((W c : ℝ) : ℂ) = 0 := by
@@ -207,7 +207,7 @@ theorem kWeight_split (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (j : Fin 24) (
   · rw [kWeight_re, colRe_native]; simp
   · rw [kWeight_im, colIm_native]; simp
 
-/-- Each complex column `K_j · literalCfg ξ` is tangent at `Pξ` (accepted `preVar_mem_original_kernel`). -/
+/-- Each complex column `K_j · literalCfg ξ` is tangent at `Pξ` (`preVar_mem_original_kernel`). -/
 theorem kWeight_tangent (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (j : Fin 24) (r : Fin 2184) :
     ∑ c, jacobianEntry (1/2 : ℂ) (1/3 : ℂ) r (Xc ξ) c * kWeight ξ j c = 0 := by
   have h1 := rows_of_kernel ξ (colRe ξ hξ j) (by rw [colRe]; exact preVar_mem_original_kernel hξ _ _) r
@@ -261,7 +261,7 @@ theorem base_reduce (i : Fin 4) (a : Fin 3) (y : Fin 24 → ℂ) :
   unfold NativeH.Reproduction.homogeneousH
   exact g
 
-/-- At the base, `K(y)·P` is the accepted Book direction `V y` (complex coefficients). -/
+/-- At the base, `K(y)·P` is the Book direction `V y` (complex coefficients). -/
 theorem kop_base (y : Fin 24 → ℂ) : opApply (Kop y) Pbase = V y := by
   funext u
   change opApply (Kop y) (Xc exactPhases) u = _
@@ -294,7 +294,7 @@ theorem hom_V_gen (i : Fin 4) (a : Fin 3)
   simp only [Int.cast_natCast] at key
   exact mul_left_cancel₀ hne key
 
-/-- **Book H with complex coefficients** from the accepted fixed-seed Kronecker checks. -/
+/-- **Book H with complex coefficients** from the Kronecker checks at the base parameter. -/
 theorem hom_V_book (i : Fin 4) (a : Fin 3) (y : Fin 24 → ℂ) :
     NativeH.Reproduction.homogeneousH i a (V y) = bookSum (HTRouteKron.hBook i a) y := by
   fin_cases i <;> fin_cases a

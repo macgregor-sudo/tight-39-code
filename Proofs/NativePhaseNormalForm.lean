@@ -72,10 +72,10 @@ theorem normal_form_homeomorph : ∃ δ : ℝ, 0 < δ ∧
     exact ⟨e,fun _ => rfl,fun _ => rfl⟩
 
 include hξ in
-/-- The native common factor is the actual accepted common tangent space. -/
+/-- The common factor has real dimension four. -/
 theorem common_finrank : Module.finrank ℝ (Common ξ) = 4 := finrank_fixQK hξ
 
-/-- Actual Book axis, with the original outer-Pi norm inherited as a submodule. -/
+/-- The axis where the other three triples vanish, with the inherited original outer-Pi norm. -/
 def axisSpace (i : Fin 4) : Submodule ℝ Blocks where
   carrier := {z | FourBlock.OnAxis i z}
   zero_mem' := by intro j hj; rfl

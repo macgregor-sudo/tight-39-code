@@ -12,16 +12,16 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 This differentiates the same implicit identity graph and
 translates it by an actual standard SU3 basepoint. Two explicit unit-circle
 exponentials feed the existing phaseOfCircles constructor, retaining all unit
-and product-one constraints. The output is exactly the frozen native ambient
-extension; outcome-zero recovery returns the original labelled family.
+and product-one constraints. The output is exactly the native ambient
+extension; outcome-zero recovery returns the original labeled family.
 No manifold atlas, quotient chart, tangent constraint, rank or injectivity is
 assumed. New conclusions are local analytic representative and differential
-statements, not a quotient-manifold immersion or full A2.
+statements, not a quotient-manifold immersion or `native_normalized_A2`.
 
-First-party composition of frozen IFT, translation, phase, native recovery and
-normalized-velocity owners. Pinned mathlib public derivative/analytic APIs are
-imported at 065356127b1dc0016f66b7283ce0ce2c4055aa55. No upstream proof body is
-copied; imported owners retain their provenance. Thanks to the contributors.
+First-party composition of the implicit function theorem, translation, phase, native recovery
+and normalized-velocity modules. Pinned mathlib public derivative/analytic APIs are imported at
+065356127b1dc0016f66b7283ce0ce2c4055aa55. No upstream proof body is copied; imported modules
+retain their provenance. Thanks to the contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac
 Newton, 1676. https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
 -/

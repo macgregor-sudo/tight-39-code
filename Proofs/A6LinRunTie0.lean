@@ -5,7 +5,7 @@ public import A6LinTie
 @[expose] public section
 
 /-!
-# Lane LIN: tie of `lRow` to `jacobianRow`, part 0 (blocks of 56 rows)
+# Tie of `lRow` to `jacobianRow`, part 0 (blocks of 56 rows)
 
 Kernel runs (`decide +kernel`) of the Boolean checks; one declaration per block keeps kernel memory small.
 First-party code.

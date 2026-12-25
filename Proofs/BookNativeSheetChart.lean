@@ -4,7 +4,8 @@ public import BookNativeSheetFamilies
 
 @[expose] public section
 
-/-! A simultaneous native sheet chart with its derivative fixed to the actual Book map. -/
+/-! A simultaneous native sheet chart with its derivative fixed to the actual Book map.
+Sheet `i` is the family of quartet `i`. -/
 set_option Elab.async false
 noncomputable section
 namespace Option2.NativeStress.BookHT.SheetReduction

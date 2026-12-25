@@ -7,8 +7,8 @@ public import Mathlib.Tactic.LinearCombination
 # Inner derivations `D_{a,b} = [L_a, L_b]` of the native product
 
 The inner operator `D_{a,b} z = a ∘ (b ∘ z) - b ∘ (a ∘ z)` of the native product is a derivation
-(Leibniz law), kills the unit and is trace-free; derivations and trace-free maps are closed under
-sums and real multiples.
+(Leibniz law), kills the unit and has trace-zero values; derivations and maps with trace-zero
+values are closed under sums and real multiples.
 
 Proof route. No literature statement is assumed. The native Jordan identity `jordan_identity` is
 polarized in its cubic argument for an abstract commutative real bilinear product; the Leibniz law
@@ -28,10 +28,6 @@ Modification: namespaces `Glennie.Compact.InnerDerivation` and `Glennie.Compact`
 `CKM.NativeDerivationTriality.Reuse.InnerDerivation` and `CKM.NativeDerivationTriality.Reuse` (with `open Glennie`), built on the
 closure's `Glennie.Albert`; `jordan_identity`, `inner_jordan_associative` resolve to their
 `CKM.NativeDerivationTriality.Reuse` ports; bodies unchanged.
-
-Second-hand copy: this file is identical to the earlier source port `RealOrbitSlice/Reuse/InnerDerivation.lean`
-(sha256 3fa9057738582b830f8f1123a54cc4b8646fbb1206e19b7489d688944bf825ca, package claude-real-orbit-slice-2026-10-24) except that the
-namespace `RealOrbitSlice.Reuse` is renamed `CKM.NativeDerivationTriality.Reuse` and module names are flattened.
 -/
 
 @[expose] public section
@@ -123,7 +119,7 @@ theorem innerDer_one (a b : Albert) : innerDer a b 1 = 0 := by
   simp only [innerDer, jordan_unit_right]
   rw [jordan_comm a b, sub_self]
 
-/-- D_{a,b} is trace-free: derived from trace associativity, not assumed. -/
+/-- D_{a,b} has trace-zero values: derived from trace associativity, not assumed. -/
 theorem trace_innerDer (a b z : Albert) : trace (innerDer a b z) = 0 := by
   have h1 := inner_jordan_associative a b z
   have h2 := inner_jordan_associative b a z
@@ -141,7 +137,7 @@ def innerDerLinear (a b : Albert) : Albert →ₗ[ℝ] Albert :=
 def IsJordanDerivation (D : Albert →ₗ[ℝ] Albert) : Prop :=
   ∀ x y, D (jordan x y) = jordan (D x) y + jordan x (D y)
 
-/-- A real-linear map with trace-free image. -/
+/-- A real-linear map all of whose values have trace zero. -/
 def TraceFree (D : Albert →ₗ[ℝ] Albert) : Prop := ∀ x, trace (D x) = 0
 
 theorem isJordanDerivation_innerDerLinear (a b : Albert) :

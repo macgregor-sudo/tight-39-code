@@ -16,8 +16,9 @@ covered.
   1053 coordinates at the literal configuration. `O(ξ) = orbitInT ξ`: the image of the actual native
   Jordan derivations under `D ↦ (i ↦ D (P_i(ξ)))`. `K` acts by A3's compensated `(R0, shift0)`,
   `(R1, shift1)`.
-* `s = diagonalFixer` (triality block), `t = commonCartan = Der(J)^K` (`cartanInS` inside `s`),
-  `s/t` the real vector-space quotient; `K` acts on derivations by conjugation with `R0`, `R1`.
+* `s = diagonalFixer` (`NativeTrialityPeirce.lean`), `t = commonCartan = Der(J)^K` (`cartanInS`
+  inside `s`), `s/t` the real vector-space quotient; `K` acts on derivations by conjugation with
+  `R0`, `R1`.
 * `τ(ξ) = adjointTorus ξ` on `Q(D₄)` (`β₁ ↦ −A³, β₂ ↦ −B³, β₃ ↦ C³, β₄ ↦ −D³`), its adjoint action
   `adTau ξ` on `s` (orthogonal lift, lift-independent), and `z_s(τ(ξ)) = zs ξ`.
 -/
@@ -62,7 +63,7 @@ theorem native_intrinsic_triality (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) :
   obtain ⟨e₄⟩ := kEquiv_std_of_finrank (sQuotAction.prod (zAction ξ hξ)) 4 _ hK hH
   exact ⟨⟨e₁.trans e₄.symm⟩, ⟨e₁⟩, ⟨e₂⟩, ⟨e₃⟩⟩
 
-/-- The native objects bound in the endpoint, at every unit phase. -/
+/-- Properties of the native objects in the main theorem of this file, at every unit phase. -/
 theorem native_intrinsic_triality_bindings (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) :
     -- the actual orbit tangent and its fixed dimensions
     orbitSpace ξ ≤ tangentSpace ξ ∧ Function.Injective (evalDer ξ) ∧
@@ -81,7 +82,7 @@ theorem native_intrinsic_triality_bindings (ξ : Fin 4 → ℂ) (hξ : IsUnitPha
     (∀ α : PosRoot, ∀ h ∈ commonCartan,
       h * (sRootY α : Module.End ℝ Albert) - (sRootY α : Module.End ℝ Albert) * h =
         -(rootEval α h • (sRootX α : Module.End ℝ Albert))) ∧
-    -- the adjoint torus: lift independence, root values, the twelve signed rows
+    -- the adjoint torus: lift independence, root values, the twelve signed table roots
     (∀ lam lam' : ℂ, lam ^ 2 = liftSq ξ → lam' ^ 2 = liftSq ξ →
       adRot (liftEig ξ lam) = adRot (liftEig ξ lam')) ∧
     (∀ α : PosRoot, adTau ξ hξ (sRootX α) =

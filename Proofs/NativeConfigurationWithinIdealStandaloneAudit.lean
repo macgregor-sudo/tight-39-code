@@ -8,7 +8,7 @@ public import NativeConfigurationPolynomialResiduals
 # All within-frame product rows in the original F ideal
 
 The three ordered pairs in each frame use the same bilinear residual identity,
-with the complementary point placed last. Two local additive equalities put
+with the third point of the frame placed last. Two local additive equalities put
 those frame sums into their canonical order. Frames and coordinates remain
 symbolic; no configuration row, product or ideal is redefined.
 

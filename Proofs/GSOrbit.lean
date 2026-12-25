@@ -6,17 +6,17 @@ public import A4Orbit
 @[expose] public section
 
 /-!
-# The labelled action on configurations, the free orbit and the normal space
+# The labeled action on configurations, the free orbit and the normal space
 
 * `Cfg = PartialAction.Configuration ℝ = Fin 39 → Fin 27 → ℝ`: the literal 39-point configuration
   space in its original 1053 real coordinates (the domain of `originalF`), i.e. `Fin 39 → J` read
   in upper coordinates (`decodeVariation`).
 * `actC A C = (i ↦ A (C i))`, a continuous bilinear map; it is a monoid action.
-* `actC_literalCfg_eq_iff`: at every unit phase the labelled stabilizer of the literal configuration
-  `P = literalCfg ξ` is trivial (the 39 literal points span `J`: A4's `span_literalPoint`).
-* `orbitMapC ξ A = actC A P`; on `derC` it is the derivative of the orbit map through the identity
-  chart (`hasStrictFDerivAt_orbit`), it is injective, and its image `orbitC ξ` is A4's
-  `orbitSpace ξ` (`orbitC_eq_orbitSpace`) of dimension 52.
+* `actC_literalCfg_eq_iff`: at every unit phase the labeled stabilizer of the literal configuration
+  `P = literalCfg ξ` is trivial (the 39 literal points span `J`: `span_literalPoint` in `A4Span`).
+* `orbitMapC ξ A = actC A P`; on `derC` it is the derivative of the orbit map through the
+  exponential chart at the identity (`hasStrictFDerivAt_orbit`), it is injective, and its image
+  `orbitC ξ` is `orbitSpace ξ` of `A4Orbit` (`orbitC_eq_orbitSpace`) of dimension 52.
 * `cfgPairing`: the finite-sum trace inner product on configurations (`Σ_i coordinatePairing`, the
   original pair-overlap pairing, `= Σ_i trace (x_i ∘ y_i)`); it is `G`-invariant and positive
   definite. `normalC ξ = (orbitC ξ)ᗮ` for it, of dimension `1053 - 52 = 1001`, and it is a
@@ -31,7 +31,7 @@ open Glennie NativePolynomial CKM.NativeDerivationTriality CKM.NativeFirstOrder
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- The literal labelled configuration space, in the original 1053 real coordinates. -/
+/-- The literal labeled configuration space, in the original 1053 real coordinates. -/
 abbrev Cfg := PartialAction.Configuration ℝ
 
 /-- The pointwise action, linear in the endomorphism. -/
@@ -46,7 +46,7 @@ def actLin : CEnd →ₗ[ℝ] Cfg →L[ℝ] Cfg where
     ext C i j
     rfl
 
-/-- The labelled action `(A • C) i = A (C i)`, as a continuous bilinear map. -/
+/-- The labeled action `(A • C) i = A (C i)`, as a continuous bilinear map. -/
 def actC : CEnd →L[ℝ] Cfg →L[ℝ] Cfg := LinearMap.toContinuousLinearMap actLin
 
 theorem actC_apply (A : CEnd) (C : Cfg) (i : Fin 39) : actC A C i = A (C i) := by
@@ -60,7 +60,7 @@ theorem actC_mul (A B : CEnd) : actC (A * B) = (actC A).comp (actC B) := by
   ext C i j
   rfl
 
-/-- The 39 literal points span the coordinate space (transport of A4's `span_literalPoint`). -/
+/-- The 39 literal points span the coordinate space (transport of `span_literalPoint`). -/
 theorem orbit_span_literalCfg (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) :
     Submodule.span ℝ (Set.range (literalCfg ξ)) = ⊤ := by
   have hr : Set.range (literalCfg ξ) =
@@ -80,7 +80,7 @@ theorem orbit_eq_of_literalCfg (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) {A B 
   ext v : 1
   exact LinearMap.congr_fun hl v
 
-/-- **Trivial labelled stabilizer** at every unit phase: a linear map fixing all 39 literal points is
+/-- **Trivial labeled stabilizer** at every unit phase: a linear map fixing all 39 literal points is
 the identity. -/
 theorem actC_literalCfg_eq_iff (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (A : CEnd) :
     actC A (literalCfg ξ) = literalCfg ξ ↔ A = 1 := by
@@ -109,7 +109,7 @@ theorem orbitMapC_injective (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) : Functi
 /-- The actual orbit tangent: the image of all native derivations. -/
 def orbitC (ξ : Fin 4 → ℂ) : Submodule ℝ Cfg := derC.map (orbitMapC ξ : CEnd →ₗ[ℝ] Cfg)
 
-/-- The orbit map composed with the coordinate reading of native endomorphisms is A4's `evalDer`. -/
+/-- The orbit map composed with the coordinate reading of native endomorphisms is `evalDer`. -/
 theorem orbit_orbitMapC_comp_coordEnd (ξ : Fin 4 → ℂ) :
     (orbitMapC ξ : CEnd →ₗ[ℝ] Cfg) ∘ₗ coordEnd.toLinearMap = CKM.NativeIntrinsicTriality.evalDer ξ := by
   refine LinearMap.ext fun g => funext fun i => ?_
@@ -125,7 +125,7 @@ theorem finrank_orbitC (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) : Module.finr
   rw [orbitC_eq_orbitSpace]
   exact CKM.NativeIntrinsicTriality.finrank_orbitSpace ξ hξ
 
-/-- The derivative of the action on `P` through the identity chart is `D ↦ (i ↦ D (P i))`. -/
+/-- The derivative of the action on `P` through the exponential chart is `D ↦ (i ↦ D (P i))`. -/
 theorem hasStrictFDerivAt_orbit (ξ : Fin 4 → ℂ) :
     HasStrictFDerivAt (fun D : derC => actC (groupChart D) (literalCfg ξ))
       ((orbitMapC ξ).comp derC.subtypeL) 0 := by

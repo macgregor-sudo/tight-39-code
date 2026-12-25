@@ -5,12 +5,12 @@ public import OriginalFAnchorSupportV3
 @[expose] public section
 
 /-!
-Literal native H input binding only. Source native_covectors.json SHA256:
-6b4aa865ec1adc3231845085a6911ff7130ec7057bf7c9a997b80639cfbde28b.
-All five integer components and source list order are retained. Positive
-denominators are part of the literal type. The transparent interpretation is
-(A + B*i + C*sqrt(3) + D*i*sqrt(3))/N in Complex, without a Q12 dependency.
-This asserts no cancellation, equilibrium, quadratic reproduction or native R.
+The covectors h_{ia} of the paper at ξ_*: i is the quartet, a = 0,1,2. The
+paper's ancillary file native-data.json holds the same coefficients, field `H_base_covectors`.
+All five integer components and the list order are retained. Positive denominators are
+part of the type. An entry means (A + B*i + C*sqrt(3) + D*i*sqrt(3))/N in Complex, without
+Q12 = ℚ(i,√3). `source row n` is equation n of F in the order of `fNumber`.
+No cancellation, equilibrium or quadratic reproduction is asserted here.
 -/
 
 noncomputable section
@@ -1385,7 +1385,7 @@ def orientedValue (s : HSpec) (c : Literal) : Complex :=
   let z := if s.conjugated then star c.toComplex else c.toComplex
   if s.negated then -z else z
 
-/-- All twelve actual sparse covectors in their prescribed H order. -/
+/-- All twelve covectors h_{ia} as sparse lists: i is the quartet and a = 0,1,2. -/
 def hEntries (i : Fin 4) (a : Fin 3) : List (Fin 2184 × Complex) :=
   (rawEntries i a).map fun e =>
     (fNumber e.label, orientedValue (hSpec i a) e.coefficient)

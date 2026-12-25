@@ -9,26 +9,27 @@ public import Mathlib.Topology.Algebra.ConstMulAction
 @[expose] public section
 
 /-!
-# The native group `G`, the frame/outcome relabelling group `Π = S₃ ≀ S₁₃`, and their actions
+# The native group `G`, the frame/outcome relabeling group `Π = S₃ ≀ S₁₃`, and their actions
 
+`G` is the automorphism group of the algebra, written `F₄` in the paper.
 
 * `autGroup`: the actual native automorphism set `autC` (all bijective real-linear maps of the 27
   upper coordinates preserving the original product `prodC`, i.e. `Glennie.jordan`) as a subgroup of
   the units of `CEnd`. Its carrier is exactly `autC` (`mem_autGroup_iff`, `autGroupEquiv`); it is a
   topological group (subspace topology of the units) and compact (`isCompact_autC`).
 * `framePerm`: the permutations of the 39 actual labels that map frames to frames, where frame `f`
-  is the label block `{framePointIndex f a | a : Fin 3} = {p | p / 3 = f}`. Its elements are exactly
-  the accepted `NativeFrameRelabelling.pointPerm σ τ` (`mem_framePerm_iff`): an arbitrary
+  is the label set `{framePointIndex f a | a : Fin 3} = {p | p / 3 = f}`. Its elements are exactly
+  `NativeFrameRelabelling.pointPerm σ τ` (`mem_framePerm_iff`): an arbitrary
   permutation `σ` of the thirteen frames together with an independent outcome permutation `τ f` in
   each frame. So `framePerm ≅ S₃ ≀ S₁₃`, acting through the literal `Fin 39` label equivalence.
 * Actions on `Cfg = Fin 39 → Fin 27 → ℝ`, left actions:
   `g • C = actC g C` (pointwise, `(g • C) i = g (C i)`), and `e • C = C ∘ e⁻¹`
-  (`(e • C) i = C (e.symm i)`; the accepted pullback is `relabel σ τ C = (pointPerm σ τ)⁻¹ • C`).
+  (`(e • C) i = C (e.symm i)`; the pullback is `relabel σ τ C = (pointPerm σ τ)⁻¹ • C`).
   The two actions commute (`permAct_actC`). On the product group `Big = autGroup × framePerm`,
   `(g, e) • C = g • (e • C)`; composition is componentwise, `((g, e) * (g', e')) • C =
   (g, e) • ((g', e') • C)`.
 * Both actions preserve and reflect the original zero set `zeroSet = {C | originalF C = 0}`:
-  `G` by the accepted `originalF_actC_eq_zero_iff`, `Π` by the accepted
+  `G` by `originalF_actC_eq_zero_iff`, `Π` by
   `NativeFrameRelabelling.all_original_F_iff` (no abstract replacement of the equations).
 -/
 
@@ -113,7 +114,7 @@ instance : CompactSpace autGroup := by
   rw [Set.image_univ, range_autVal]
   exact isCompact_autC
 
-/-! ## The frame/outcome relabelling group -/
+/-! ## The frame/outcome relabeling group -/
 
 /-- Frame-preserving permutations of the 39 actual labels (frame of `p` is `p / 3`). -/
 def framePerm : Subgroup (Equiv.Perm (Fin 39)) where
@@ -132,7 +133,7 @@ theorem mem_framePerm_iff' (e : Equiv.Perm (Fin 39)) :
     e ∈ framePerm ↔ ∀ p q : Fin 39, (e p).val / 3 = (e q).val / 3 ↔ p.val / 3 = q.val / 3 :=
   Iff.rfl
 
-/-- **`Π = S₃ ≀ S₁₃`:** the frame-preserving permutations are exactly the accepted relabellings
+/-- **`Π = S₃ ≀ S₁₃`:** the frame-preserving permutations are exactly the relabelings
 `pointPerm σ τ` (frame permutation `σ`, outcome permutation `τ f` inside each frame). -/
 theorem mem_framePerm_iff (e : Equiv.Perm (Fin 39)) :
     e ∈ framePerm ↔ ∃ (σ : Equiv.Perm (Fin 13)) (τ : Fin 13 → Equiv.Perm (Fin 3)),
@@ -212,7 +213,7 @@ theorem permAct_one (C : Cfg) : permAct 1 C = C := rfl
 theorem permAct_mul (e e' : Equiv.Perm (Fin 39)) (C : Cfg) :
     permAct (e * e') C = permAct e (permAct e' C) := rfl
 
-/-- The accepted pullback relabelling is the inverse label action. -/
+/-- The pullback relabeling is the inverse label action. -/
 theorem relabel_eq_permAct (σ : Equiv.Perm (Fin 13)) (τ : Fin 13 → Equiv.Perm (Fin 3)) (C : Cfg) :
     NativeFrameRelabelling.relabel σ τ C = permAct (NativeFrameRelabelling.pointPerm σ τ)⁻¹ C := rfl
 

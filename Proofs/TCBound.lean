@@ -14,8 +14,9 @@ attributed there to Kabatiansky–Levenshtein and Delsarte–Goethals–Seidel),
 projective plane with the degree-2 certificate `f(t) = t(t - 1/3)`; CKM does not print `N ≤ 39`
 or this Gram-trace argument, which is written out here directly in native terms.
 
-MASTER §6.11. With `H = centeredGram P` (diagonal `2/3`, off-diagonal `⟨P i, P j⟩ - 1/3 ∈ [-1/3, 0]`
-by `overlap_nonneg` and the bound): `gram_trace_sq_le` gives `(2N/3)² ≤ 26 Σ H²`;
+The argument is that of Section 3 of the paper. With `H = centeredGram P` (diagonal `2/3`,
+off-diagonal `⟨P i, P j⟩ - 1/3 ∈ [-1/3, 0]` by `overlap_nonneg` and the bound): `gram_trace_sq_le`
+gives `(2N/3)² ≤ 26 Σ H²`;
 `Σ H² = 4N/9 + Σ_{i≠j} H²` and `h² ≤ -h/3` on `[-1/3, 0]` give
 `Σ H² = 2N/3 - (1/3) 1ᵀH1 + Σ_{i≠j} (H² + H/3) ≤ 2N/3 - (1/3) 1ᵀH1`, and
 `1ᵀH1 = ⟨Σ centered, Σ centered⟩ ≥ 0`. Hence `N ≤ 39` (trivial for `N = 0`). At `N = 39` all

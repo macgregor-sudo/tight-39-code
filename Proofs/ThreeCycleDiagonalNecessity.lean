@@ -9,7 +9,8 @@ import all FourierTransport
 An imaginary three-vector with zero sum and one nonzero Fourier mode zero
 vanishes: conjugation kills the opposite mode and Fourier inversion finishes.
 This is applied to diagonal differences of actual trivialized kernel vectors.
-First-party proof; imported mathlib provenance unchanged. No release license assigned.
+First-party proof; imported mathlib provenance unchanged.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 @[expose] public section

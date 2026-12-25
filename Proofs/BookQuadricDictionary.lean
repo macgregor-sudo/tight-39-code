@@ -6,9 +6,8 @@ public import NativeHWeights
 @[expose] public section
 
 /-!
-The literal quads.json trinomials interpreted in characteristic zero, and
-their dictionary on the real form specified by realstruct.json. The JSON's
-prime metadata is not used. This proves no native covector cancellation,
+The 48 trinomials `terms`, interpreted in characteristic zero, and their
+dictionary on the real form given by `coordinateBar`. This proves no native covector cancellation,
 quadratic reproduction through the native eigenbasis V, or metric binding.
 -/
 
@@ -22,7 +21,7 @@ open MvPolynomial
 /-- `(first variable, second variable, integer coefficient)`, exactly as supplied. -/
 abbrev Term := Fin 24 × Fin 24 × ℤ
 
-/-- All48 ordered rows of quads.json; each coefficient is the literal integer ±1. -/
+/-- The 48 ordered trinomials; each coefficient is the integer ±1. -/
 def terms : Fin 48 → Fin 3 → Term :=
   ![![(7,16,1),(9,23,1),(14,18,-1)],
     ![(8,15,1),(10,22,1),(12,20,1)],
@@ -80,7 +79,7 @@ def termPolynomial (t : Term) : MvPolynomial (Fin 24) ℂ :=
 def quadric (j : Fin 48) : MvPolynomial (Fin 24) ℂ :=
   termPolynomial (terms j 0) + termPolynomial (terms j 1) + termPolynomial (terms j 2)
 
-/-- The24 involution targets in realstruct.json; each multiplier there is -1. -/
+/-- The involution of the 24 coordinates; each multiplier is -1. -/
 def coordinateBar : Fin 24 → Fin 24 :=
   ![3,5,4,0,2,1,15,17,16,21,23,22,18,20,19,6,8,7,12,14,13,9,11,10]
 
@@ -171,7 +170,7 @@ theorem realCoordinates_conjugate_quadric (z : Blocks) (j : Fin 48) :
       ((quadricBar j).2 : ℂ) * eval (realCoordinates z) (quadric (quadricBar j).1) :=
   conjugate_eval_quadric (realCoordinates z) (realCoordinates_bar z) j
 
-/-- Reuse the already accepted native H selector/sign/conjugation convention. -/
+/-- Reuse the native H selector/sign/conjugation convention. -/
 def selectedH (y : Fin 24 → ℂ) (i : Fin 4) (a : Fin 3) : ℂ :=
   let s := NativeH.hSpec i a
   let q := eval y (quadric s.quadricIndex)
@@ -193,7 +192,7 @@ theorem selectedT_eq_Book (z : Blocks) (i : Fin 4) (a : Fin 3) :
   fin_cases i <;> fin_cases a <;>
     simp [tIndex, quadric, termPolynomial, terms, realCoordinates, T_apply, TValue] <;> ring
 
-/-- All48 numbered rows occur among the24 representatives and their proved partners. -/
+/-- All 48 numbered rows occur among the 24 representatives and their proved partners. -/
 theorem representatives_cover (j : Fin 48) :
     ∃ (i : Fin 4) (a : Fin 3),
       j = (NativeH.hSpec i a).quadricIndex ∨

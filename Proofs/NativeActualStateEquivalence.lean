@@ -2,14 +2,14 @@
 # Actual canonical-quartet native states and special-unitary matrices
 
 The domain uses the twelve actual original labels, native idempotency and
-native Jordan trace readouts. Trace one is derived. The accepted native point
+native Jordan trace readouts. Trace one is derived. The native point
 dictionary supplies the scaled hidden coordinate, constructor and both inverse
 identities; this module packages them after proving exact label coverage.
 
-These are first-party compositions of accepted classical compact Albert and
+These are first-party compositions of classical compact Albert and
 second-Tits results, not a new classification or copied proof implementation.
 Inherited native source attribution and complete license notices remain in the
-imported declaration owners. Thanks to those authors and the Lean and mathlib
+imported declaration modules. Thanks to those authors and the Lean and mathlib
 contributors. “If I have seen further it is by standing on the sholders of
 Giants.” — Isaac Newton, letter to Robert Hooke, 1676.
 Quotation source: https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
@@ -40,7 +40,7 @@ def ActualQuartetState (x : Glennie.Albert) : Prop :=
 
 abbrev State := {x : Glennie.Albert // ActualQuartetState x}
 
-/-- The explicit matrix equations, with the accepted adjoint convention. -/
+/-- The explicit matrix equations, with the adjoint convention. -/
 abbrev SpecialUnitaryMatrix :=
   {U : TitsComplexMatrix // U * U.conjTranspose = 1 ∧ U.det = 1}
 
@@ -80,7 +80,7 @@ private theorem phase_fin_representative (s : PhaseIndex) :
   · exact ⟨1, rfl⟩
   · exact ⟨2, rfl⟩
 
-/-- Actual first-twelve readouts are exactly the accepted literal quartet
+/-- Actual first-twelve readouts are exactly the literal quartet
 readouts, including every phase and the original grouped outcome order. -/
 theorem actualQuartetReadouts_iff_literal (x : Glennie.Albert) :
     ActualQuartetReadouts x ↔
@@ -120,7 +120,7 @@ theorem trace_one_of_actualQuartetReadouts (x : Glennie.Albert)
     (hx : ActualQuartetReadouts x) : Glennie.trace x = 1 :=
   native_trace_eq_one_of_visible_third x (visible_third_of_actualQuartetReadouts x hx)
 
-/-- The accepted native constructor satisfies the actual domain predicate. -/
+/-- The native constructor satisfies the actual domain predicate. -/
 theorem nativeComplementaryPoint_actualQuartetState (U : TitsComplexMatrix)
     (hU : U * U.conjTranspose = 1 ∧ U.det = 1) :
     ActualQuartetState (nativeComplementaryPoint U) :=
@@ -136,7 +136,7 @@ def stateToSpecialUnitary (x : State) : SpecialUnitaryMatrix :=
 def specialUnitaryToState (U : SpecialUnitaryMatrix) : State :=
   ⟨nativeComplementaryPoint U.val, nativeComplementaryPoint_actualQuartetState U.val U.property⟩
 
-/-- The inverse laws are the accepted native coordinate identities. -/
+/-- The inverse laws are the native coordinate identities. -/
 def stateEquivSpecialUnitary : State ≃ SpecialUnitaryMatrix where
   toFun := stateToSpecialUnitary
   invFun := specialUnitaryToState

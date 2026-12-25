@@ -6,7 +6,7 @@ public import A3PhaseTriples
 @[expose] public section
 
 /-!
-# The adjoint torus `τ(ξ)`, the twelve signed root rows and the centralizer `z_s(τ)`
+# The adjoint torus `τ(ξ)`, the twelve signed table roots and the centralizer `z_s(τ)`
 
 * `betaWeight`: `β₁ = ε₄ − ε₂, β₂ = ε₁ + ε₂, β₃ = ε₁ − ε₃, β₄ = ε₃ − ε₄`, a `ℤ`-basis of the
   even-coordinate-sum lattice `Q(D₄)` (`rootLattice`).
@@ -16,9 +16,10 @@ public import A3PhaseTriples
   `(λ, −B³/λ, λ/C³, −λ/(C³D³))`, `λ² = −(ABCD)³`; its conjugation action does not depend on `λ`.
   `adTau ξ` is the resulting Lie automorphism of the actual `s` (through `psi`). On the root plane of `α`
   it rotates by `adjointTorus ξ α` and it fixes `t`.
-* MASTER §6.6 table (lines 749–760): twelve roots `rowRoot H j` in four labelled hexagons, each the
-  cube of its signed normalized phase `anchorPhases ξ H j` (A3's table, verbatim), with root characters
-  `kChar H`; the hexagons are disjoint and exhaust the 24 roots.
+* The table `rowRoot`: twelve
+  signed roots `rowRoot H j` in four labeled hexagons, each with root
+  value the cube of the entry `anchorPhases ξ H j` of the phase triple `d_H`, and with root
+  characters `kChar H`; the hexagons are disjoint and exhaust the 24 roots.
 * `zs ξ = z_s(τ(ξ))`, the fixed space of `adTau ξ` on `s`, is `K`-invariant and
   `≃_K ℝ⁴_triv ⊕ ⨁_H V_H^(r_H)` with `r_H` A3's cube-one count — at every unit phase, resonances included.
 -/
@@ -259,7 +260,7 @@ theorem adTau_comm_g1 (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (D : diagonalF
   rw [psi_adTau, psi_sAction_g1, psi_sAction_g1, psi_adTau]
   exact LinearMap.congr_fun (adRot_comm _ _) _
 
-/-! ## The twelve signed rows (MASTER §6.6 table) -/
+/-! ## The twelve signed table roots -/
 
 /-- Table roots: `rowRoot H j = (α, neg)` is the root `−α` if `neg`, else `α`. -/
 def rowRoot : Fin 4 → Fin 3 → PosRoot × Bool :=
@@ -276,7 +277,7 @@ def rowRoot : Fin 4 → Fin 3 → PosRoot × Bool :=
 def rowWeight (H : Fin 4) (j : Fin 3) : Fin 4 → ℤ :=
   if (rowRoot H j).2 then -(rowRoot H j).1.weight else (rowRoot H j).1.weight
 
-/-- MASTER's `β`-coordinates of the table roots, row by row. -/
+/-- The `β`-coordinates of the table roots, row by row. -/
 def rowBeta : Fin 4 → Fin 3 → Fin 4 → ℤ :=
   ![![![1, 1, -1, 0], ![-1, 0, 0, -1], ![0, -1, 1, 1]],
     ![![1, 0, 1, 1], ![0, 1, -1, 0], ![-1, -1, 0, -1]],
@@ -289,7 +290,7 @@ theorem rowWeight_beta (H : Fin 4) (j : Fin 3) : ∑ i, rowBeta H j i • betaWe
 theorem betaCoord_rowWeight (H : Fin 4) (j : Fin 3) : betaCoord (rowWeight H j) = rowBeta H j := by
   revert H j; decide
 
-/-- Each labelled triple sums to zero, has squared length two and pairwise inner products `−1`. -/
+/-- Each labeled triple sums to zero, has squared length two and pairwise inner products `−1`. -/
 theorem rowWeight_triple (H : Fin 4) :
     (∑ j, rowWeight H j = 0) ∧ (∀ j, ∑ q, rowWeight H j q * rowWeight H j q = 2) ∧
       ∀ j j', j ≠ j' → ∑ q, rowWeight H j q * rowWeight H j' q = -1 := by
@@ -301,13 +302,14 @@ def weightChar (w : Fin 4 → ℤ) : ZMod 3 × ZMod 3 := ∑ q, w q • peirceCh
 theorem rowWeight_char (H : Fin 4) (j : Fin 3) : weightChar (rowWeight H j) = kChar H := by
   revert H j; decide
 
-/-- **Root value of each table row: the cube of its signed normalized phase.** -/
+/-- **Root value of each table root: the cube of the entry `j` of the phase triple `d_H`.** -/
 theorem adjointTorus_rowWeight (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (H : Fin 4) (j : Fin 3) :
     adjointTorus ξ (rowWeight H j) = anchorPhases ξ H j ^ 3 := by
   rw [adjointTorus, betaCoord_rowWeight]
   fin_cases H <;> fin_cases j <;> simp [rowBeta, Fin.prod_univ_four, betaValue, anchorPhases] <;> ring
 
-/-- The labelled hexagon of `H` (its three positive roots; adjoining negatives gives six). -/
+/-- The labeled hexagon of `H`, stored by its three positive roots; adjoining their negatives gives
+all six. -/
 def hexagon (H : Fin 4) : Set PosRoot := {α | ∃ j, (rowRoot H j).1 = α}
 
 theorem mem_hexagon_iff_char (H : Fin 4) (α : PosRoot) :
@@ -547,7 +549,8 @@ theorem rootXY_indep (α : PosRoot) {a b : ℝ} (h : a • rootX α + b • root
     fin_cases i <;> rfl
   exact LinearIndependent.pair_iff.mp hli a b h
 
-/-- **Actual centralizer binding**: a root plane centralizes `τ` exactly when its root value is one. -/
+/-- **Root planes in the centralizer**: a root plane centralizes `τ` exactly when its root value is
+one. -/
 theorem rootPlane_le_zs_iff (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (α : PosRoot) :
     (sRootX α ∈ zs ξ hξ ∧ sRootY α ∈ zs ξ hξ) ↔ adjointTorus ξ α.weight = 1 := by
   constructor

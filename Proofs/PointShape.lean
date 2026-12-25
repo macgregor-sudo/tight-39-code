@@ -6,18 +6,18 @@ public import Mathlib.Data.ZMod.Defs
 public import Mathlib.Tactic.FinCases
 
 /-!
-# Ring-generic shape of the accepted 39-point CKM configuration
+# The 39-point configuration `P(ξ_*)` by formulas over any commutative ring
 
 Every formula here is over an arbitrary commutative ring `R`, takes the
-scalar inputs as a small record `Consts R` (one third, the three cube-root
-characters, the four rational phases, each split into real/imaginary parts),
+scalar inputs as a small record `Consts R` (one third, the three cube roots of unity,
+the four coordinates of `ξ_*` = `exactPhases`, each split into real/imaginary parts),
 and mirrors the native definitions `nativePoint`, `nativeFamilyPoint`,
 `nativeOuterProductThird`, `Glennie.octMul` and `upperCoordinates` literally
 (same branch structure, same index arithmetic, same coordinate order).
 
-Instantiated at `R = ℝ` it equals the native point's coordinates
+Instantiated at `R = ℝ` it gives the coordinates of `nativePoint`
 (PointStructure.lean); instantiated at an exact computable ring it computes
-the point's literal table, and ring homs commute with it (`shape_map`).
+the table of literals, and ring homs commute with it (`shape_map`).
 
 First-party composition, no borrowed text.
 -/
@@ -77,7 +77,7 @@ def zvec (re im : R) : Fin 8 → R := ![re, im, 0, 0, 0, 0, 0, 0]
 /-- Coordinates of `nativeOctonionBasis b`. -/
 def basisVec (b : Fin 8) : Fin 8 → R := fun j => if j = b then 1 else 0
 
-/-- Scalar inputs: 1/3, characters ω^r (re, im) and the four phases (re, im). -/
+/-- Scalar inputs: 1/3, the cube roots of unity ω^r and the coordinates of `ξ_*` (each re, im). -/
 structure Consts (R : Type*) where
   third : R
   cre : ZMod 3 → R

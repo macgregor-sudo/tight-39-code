@@ -4,7 +4,7 @@ public import NativePhaseSheetChart
 
 @[expose] public section
 
-/-! Range elimination in the native good-phase simultaneous sheet chart.
+/-! Range elimination in the simultaneous chart of the four families at a good (nonresonant) phase.
 All statements retain actual inverse-function domains; no exhaustion is assumed. -/
 set_option Elab.async false
 noncomputable section

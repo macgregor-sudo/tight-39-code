@@ -6,15 +6,15 @@ public import A5SU3
 @[expose] public section
 
 /-!
-# The original equations on the raw families (piece ANCHF)
+# The original equations on the raw families
 
-No accepted theorem covers `stdAnchored q W` for a general unitary error basis `W`; it is proved
-here directly from accepted ingredients (as A3's `literalCfg_originalEquations`): hidden frames
+No earlier theorem covers `stdAnchored q W` for a general unitary error basis `W`; it is proved
+here directly from earlier lemmas (as A3's `literalCfg_originalEquations`): hidden frames
 `native_central_triples_are_frames`, hidden-hidden overlaps `nativeComplementaryPoint_overlap`
-with UEB orthogonality, quartet-hidden overlaps `native_trace_jordan_includeHermitianMatrix`, and the
-quartet's own equations (a unitary conjugate of the standard complete quartet in `H₃(ℂ)`, through
-`native_tits_product_pair` at `B = D = 0`). Frame-preserving relabelling permutes the 2184 rows.
-Pullback by the native transport and saturation by `G` use `originalF_actC`.
+with the orthogonality of `W`, quartet-hidden overlaps `native_trace_jordan_includeHermitianMatrix`,
+and the quartet's own equations (a unitary conjugate of the standard complete quartet in `H₃(ℂ)`,
+through `native_tits_product_pair` at `B = D = 0`). Frame-preserving relabeling permutes the 2184
+rows. Pullback by the native transport and saturation by `G` use `originalF_actC`.
 -/
 
 noncomputable section
@@ -53,15 +53,14 @@ theorem isUnitaryErrorBasis_hidFamily {ξ₀ : Fin 4 → ℂ} (hξ₀ : IsUnitPh
       mul_one]
     exact gauge_det hξ₀ H
 
-/-! ## The standard anchored form: helpers -/
+/-! ## The standard anchored configuration: helpers -/
 
 /-- The native unit in Tits matrix-pair coordinates.
 
-Adapted from the private lemma `native_pair_unit` (lines 128–138) of the accepted first-party
-closure source `NativeExactCKMSharedPhaseFrames.lean`
-(`option2-lean-sprint-20261025/operator/selection-original-f-regularity-chain-v2-r1/returned-original-f-regularity-v2-r2`,
-namespace `QuadraticCertificate.ExactCKMSharedFrames`; native-model project, no release license
-assigned; it builds on compact-albert-recognition
+Adapted from the private lemma `native_pair_unit` of
+`Proofs/NativeExactCKMSharedPhaseFrames.lean`, first-party source
+(namespace `QuadraticCertificate.ExactCKMSharedFrames`; native-model project; License: Apache-2.0,
+as declared for this package in formalization.yaml; it builds on compact-albert-recognition
 `https://github.com/macgregor-sudo/compact-albert-recognition` at commit
 `40d3b344180d9ddb78aaa2876873377c1e631515`, SPDX-License-Identifier: Apache-2.0).
 Modification: renamed and re-declared privately here (the original is private). Thanks to the
@@ -112,7 +111,7 @@ private theorem anchf_jordan_conj (u : TitsComplexMatrix) (hu : uᴴ * u = 1)
     anchf_conj_mul u hu]
   simp only [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_add, Matrix.add_mul]
 
-/-- The native trace pairing of two included matrices is `Re tr (a b)`. -/
+/-- The native trace form of two included matrices is `Re tr (a b)`. -/
 private theorem anchf_trace_incl (a b : {x : TitsComplexMatrix // x.IsHermitian}) :
     Glennie.trace (Glennie.jordan (includeHermitianMatrix a) (includeHermitianMatrix b)) =
       (a.val * b.val).trace.re := by
@@ -321,12 +320,13 @@ private theorem anchf_originalEquations_std (u : TitsComplexMatrix) (hu : u * u�
 
 end anchf_std
 
-/-- **Original equations on the standard anchored form.** For a unitary conjugate `q` of the
-standard complete quartet and any unitary error basis `W`, the 39 points `stdAnchored q W` satisfy
-all original equations: field by field as A3's `literalCfg_originalEquations` (frames from
-`native_central_triples_are_frames` and the conjugated quartet, quartet pairs from the seed,
-quartet–hidden pairs from `native_trace_jordan_includeHermitianMatrix`, hidden–hidden pairs from
-`nativeComplementaryPoint_overlap` and the UEB orthogonality `tr (W_pᴴ W_q) = 0`). -/
+/-- **Original equations on the standard anchored configuration.** For a unitary conjugate `q` of
+the standard complete quartet and any unitary error basis `W`, the 39 points `stdAnchored q W`
+satisfy all original equations: field by field as A3's `literalCfg_originalEquations` (frames from
+`native_central_triples_are_frames` and the conjugated quartet, quartet pairs from
+`seed_originalEquations`, quartet–hidden pairs from `native_trace_jordan_includeHermitianMatrix`,
+hidden–hidden pairs from `nativeComplementaryPoint_overlap` and the orthogonality
+`tr (W_pᴴ W_q) = 0`). -/
 theorem originalEquations_stdAnchored (u : TitsComplexMatrix) (hu : u * uᴴ = 1)
     (q : Fin 4 → Fin 3 → {a : TitsComplexMatrix // a.IsHermitian})
     (hq : ∀ k t, (q k t).val = u * (stdQuartet k t).val * uᴴ)
@@ -335,7 +335,7 @@ theorem originalEquations_stdAnchored (u : TitsComplexMatrix) (hu : u * uᴴ = 1
       (fun i => NativePolynomial.upperCoordinates (stdAnchored q W i)) :=
   anchf_originalEquations_std u hu q hq W hW
 
-/-! ## Relabelling -/
+/-! ## Relabeling -/
 
 private theorem anchf_pairing_comm (x y : Fin 27 → ℝ) :
     NativePolynomial.CoordinateMaps.coordinatePairing x y =
@@ -423,7 +423,7 @@ private theorem anchf_originalEquations_relabel (fperm : Equiv.Perm (Fin 13))
 
 end anchf_rel
 
-/-- **Frame-preserving relabelling preserves the original equations**: idempotency and trace rows
+/-- **Frame-preserving relabeling preserves the original equations**: idempotency and trace rows
 are permuted, each frame sum is a frame sum (reordered by `τ f`), and pairs keep the same-frame
 relation. -/
 theorem originalEquations_pointRelabel (fperm : Equiv.Perm (Fin 13)) (τ : Fin 13 → Equiv.Perm (Fin 3))
@@ -452,9 +452,9 @@ private theorem anchf_Ψinv_mem (H : Fin 4) : coordEnd (anchorΨinv H) ∈ autC 
   · exact LinearMap.congr_fun (anchorΨ_comp_anchorΨinv H) x
   · exact LinearMap.congr_fun (anchorΨinv_comp_anchorΨ H) x
 
-/-- The raw family satisfies all original equations: the relabelled standard anchored form
-(`originalEquations_stdAnchored`, `originalEquations_pointRelabel`) pulled back by the native
-automorphism `anchorΨinv H` (`originalF_actC_eq_zero_iff`). -/
+/-- The raw family satisfies all original equations: the relabeled standard anchored
+configuration (`originalEquations_stdAnchored`, `originalEquations_pointRelabel`) pulled back by the
+native automorphism `anchorΨinv H` (`originalF_actC_eq_zero_iff`). -/
 theorem originalF_preCfg {ξ₀ : Fin 4 → ℂ} (hξ₀ : IsUnitPhase ξ₀) (H : Fin 4) {g h : Mat}
     (hg : g ∈ Matrix.specialUnitaryGroup Index ℂ) (hh : h ∈ Matrix.specialUnitaryGroup Index ℂ)
     (d : PhaseTriple) :

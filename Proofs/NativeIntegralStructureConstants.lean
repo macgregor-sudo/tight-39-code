@@ -7,7 +7,7 @@ public import NativeOctonionBasisProducts
 /-!
 # Sparse integer native numerator: the first whole-output block
 
-The complete integer tensor N is defined once below in the frozen upper order.
+The complete integer tensor N is defined once below in the upper order.
 This module proves N=2T for the ordered 01×12 block and its reverse, for
 all octonion input indices and all 27 outputs. Other native blocks and the
 global doubled-idempotency correspondence are not asserted here.
@@ -21,7 +21,8 @@ Imported model: compact-albert-recognition,
 https://github.com/macgregor-sudo/compact-albert-recognition, commit
 40d3b344180d9ddb78aaa2876873377c1e631515. Existing upstream rights/notices and
 the exact prior extraction are recorded in THIRD_PARTY_NOTICES.md#native-albert-code.
-No upstream proof body is copied here and no outbound license is chosen.
+No upstream proof body is copied here.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 The tensor/evaluation adapter is first-party NativePolynomialEvaluationStaged;
 its imported Mathlib APIs are at 065356127b1dc0016f66b7283ce0ce2c4055aa55.
 Thanks to the native-model, Lean and mathlib contributors.
@@ -36,7 +37,7 @@ namespace NativePolynomial.IntegralStructureConstants
 def diagonalCoordinateIndex (r : Fin 3) : Fin 27 :=
   ⟨r.val, lt_trans r.isLt (by decide)⟩
 
-/-- Physical slots0,1,2 mean01,02,12; the index is ordinary, not modular. -/
+/-- Stored slots 0,1,2 mean 01,02,12; the index is ordinary, not modular. -/
 def upperCoordinateIndex (s : Fin 3) (a : Fin 8) : Fin 27 :=
   ⟨3 + 8 * s.val + a.val, by
     have hs : 8 * s.val ≤ 16 := Nat.mul_le_mul_left 8 (Nat.le_of_lt_succ s.isLt)
@@ -96,8 +97,8 @@ def mixedUpperNumerator (s : Fin 3) (a b : Fin 8) (factor : ℤ)
   integerCoordinate (upperCoordinateIndex s (octonionBasisProductTable a b).1)
     (factor * (octonionBasisProductTable a b).2) k
 
-/-- All physical upper-slot cases. Reverse inputs retain physical octonion
-order, including the conjugated physical01/12 component. -/
+/-- All stored upper-slot cases. Reverse inputs retain the stored octonion
+order, including the conjugated stored 01/12 component. -/
 def upperUpperNumerator (s t : Fin 3) (a b : Fin 8) (k : Fin 27) : ℤ :=
   if s = t then
     if a = b then
@@ -146,7 +147,7 @@ theorem nativeCoordinateBasis_upper (s : Fin 3) (a : Fin 8) :
   fin_cases s <;> fin_cases a <;> rfl
 
 /-- All 64 products in this slot family, derived from the actual native
-Jordan coordinate formulas and the passed actual octonion table theorem. -/
+Jordan coordinate formulas and the actual octonion table theorem. -/
 theorem jordan_upper01_upper12 (a b : Fin 8) :
     Glennie.jordan (nativeCoordinateBasis (upperCoordinateIndex 0 a))
         (nativeCoordinateBasis (upperCoordinateIndex 2 b)) =
@@ -187,7 +188,7 @@ theorem numerator_eq_two_structureConstant_upper01_upper12
   by_cases h : k = upperCoordinateIndex 1 (octonionBasisProductTable a b).1 <;>
     simp [integerCoordinate, h, eq_comm] <;> ring
 
-/-- Reversing inputs uses the same physical table(a,b), not table(b,a). -/
+/-- Reversing inputs uses the same stored table(a,b), not table(b,a). -/
 theorem numerator_eq_two_structureConstant_upper12_upper01
     (a b : Fin 8) (k : Fin 27) :
     (numerator (upperCoordinateIndex 2 b) (upperCoordinateIndex 0 a) k : ℝ) =

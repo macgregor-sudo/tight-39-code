@@ -11,7 +11,7 @@ A finite-dimensional real `K`-representation whose `K`-fixed space has dimension
 `H`-fixed spaces have dimensions `m + 2 n_H` is `K`-equivariantly isomorphic to the standard model
 `ℝ^m_triv ⊕ ⨁_H V_H^(n_H)`.
 
-Intended route: the averaging projections `P_K = (1/9) Σ g0^i g1^j` and `P_H = (1/3)(1 + h + h²)`
+Proof: the averaging projections `P_K = (1/9) Σ g0^i g1^j` and `P_H = (1/3)(1 + h + h²)`
 (`h = gen H`) are commuting equivariant idempotents; `V = V^K ⊕ ⨁_H W_H` with
 `W_H = range (P_H - P_K)`. On `W_H` an element `k ∉ H` satisfies `k² + k + 1 = 0`, so
 `J = (2k + 1)/√3` is an equivariant complex structure; a complex basis of `(W_H, J)` gives `n_H`
@@ -111,7 +111,8 @@ def genE (a b : R) : Fin 4 → R
   | 2 => a ^ 2 * b ^ 2
   | 3 => a ^ 2 * b
 
-/-- An element outside each subgroup, with character value `1`. -/
+/-- An element outside each subgroup, on which the character `kChar H` takes the value `ω`
+(exponent `1`). -/
 def kE (a b : R) : Fin 4 → R
   | 0 => b ^ 2
   | 1 => a

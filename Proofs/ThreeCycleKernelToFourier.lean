@@ -6,11 +6,12 @@ public import ThreeCycleMatrixTrivialization
 # Original derivative-kernel to actual scalar Fourier equations
 
 This module consumes the literal fderiv kernel at monomialFamily d. It derives
-the Gram and ordered-pair equations from the accepted derivative formula,
+the Gram and ordered-pair equations from the derivative formula,
 then uses the proved invertible matrix trivialization and trace support.
-No replacement residual, support restriction, UEB hypothesis or scalar bridge
-is assumed. The determinant and within-block converse are separate conclusions.
-First-party proof; no upstream implementation copied or release license assigned.
+No replacement residual, support restriction, unitary-error-basis hypothesis
+or scalar bridge is assumed. The determinant and within-block converse are separate conclusions.
+First-party proof; no upstream implementation copied.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 @[expose] public section
@@ -73,7 +74,7 @@ theorem pairEquations_of_mem_firstOrder (d : PhaseTriple) (V : Family)
       rw [fromCoordinates_toCoordinates]
       exact (gram_pair_of_mem_firstOrder _ V hV).2 _ _ hpq
 
-/-- A direct consumer of the accepted scalar reconstruction, now fed by the
+/-- A direct consumer of the scalar reconstruction, now fed by the
 actual original derivative kernel instead of an assumed scalar solution. -/
 theorem offDiagonal_reconstruction_of_mem_firstOrder (d : PhaseTriple) (V : Family)
     (hV : V ∈ firstOrderSpace (monomialFamily d)) :

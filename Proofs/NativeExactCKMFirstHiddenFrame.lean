@@ -6,19 +6,20 @@ public import NativeComplementaryConstruction
 /-!
 # The first whole raw hidden CKM frame is a reverse central triple
 
-This binder retains original frame4/points12,13,14. The native Tits sign
+This identity between points and matrices keeps frame4/points12,13,14. The native Tits sign
 convention sends raw outcomes0,1,2 to matrix scalars1,omega²,omega. The
-accepted native special-unitary construction then supplies trace1,
+native special-unitary construction then supplies trace1,
 idempotency, all ordered orthogonal pairs and sum1 at once. No original
 point formula is modified and no general raw-to-monomial gauge is asserted.
 
-First-party native equality and accepted theorem composition; no proof copied.
+First-party native equality and theorem composition; no proof copied.
 Inherited Apache-2.0 provenance: compact-albert-recognition,
 https://github.com/macgregor-sudo/compact-albert-recognition,
 commit40d3b344180d9ddb78aaa2876873377c1e631515; mathlib,
 https://github.com/leanprover-community/mathlib4,
 commit065356127b1dc0016f66b7283ce0ce2c4055aa55. Thanks to the original
-CKM, native-model, Lean and Mathlib contributors. No release license assigned.
+CKM, native-model, Lean and Mathlib contributors.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke,1676.
 -/
@@ -31,7 +32,7 @@ open NativePolynomial.ConfigurationResiduals
 open UnitaryErrorBases.ComplexQuartet
 open ExactCKMConfiguration
 
-/-- The exact raw q1,s0 outcome-zero hidden matrix; determinant is positive1. -/
+/-- The matrix U of point 12 (frame 4, outcome 0); its determinant is 1. -/
 def firstHiddenUnitary : TitsComplexMatrix :=
   !![0, 0, 1; 0, -1, 0; 1, 0, 0]
 
@@ -149,8 +150,8 @@ private theorem firstHidden_case_two :
       Complex.mul_re, Complex.mul_im, Complex.div_re, Complex.div_im,
       Complex.normSq_apply] <;> nlinarith [hs]
 
-/-- Actual native identity of the three labelled points; raw1 is omega²,
-raw2 is omega, so the accepted REVERSE central order is essential. -/
+/-- Actual native identity of the three labeled points; raw1 is omega²,
+raw2 is omega, so the REVERSE central order is essential. -/
 theorem firstHiddenFamily_eq_reverseCentral :
     (fun t : Fin 3 => nativeFamilyPoint 1 0 (t.val : PhaseIndex)) =
       nativeReverseCentralTriple firstHiddenUnitary := by
@@ -174,7 +175,7 @@ theorem nativePoint_frame4_eq_family :
   funext t
   fin_cases t <;> rfl
 
-/-- Actual shared configuration frame4 satisfies all four native Frame fields. -/
+/-- Frame 4 of the configuration satisfies all four native Frame fields. -/
 theorem nativePoint_frame4 :
     Glennie.Frame (fun t : Fin 3 => nativePoint (framePointIndex 4 t)) := by
   rw [nativePoint_frame4_eq_family]

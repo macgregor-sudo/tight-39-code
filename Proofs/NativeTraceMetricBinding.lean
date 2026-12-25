@@ -78,7 +78,7 @@ theorem isometry_big_action (g : Big) :
   @Isometry.of_dist_eq Cfg Cfg traceMetricSpace.toPseudoMetricSpace
     traceMetricSpace.toPseudoMetricSpace _ (traceDistance_big_action g)
 
-/-- Actual compensated group action, with the explicit trace metric. -/
+/-- The group of automorphisms combined with relabelings acts by isometries of the trace metric. -/
 theorem bigIsIsometricSMul :
     @IsIsometricSMul Big Cfg traceMetricSpace.toPseudoEMetricSpace _ :=
   @IsIsometricSMul.mk Big Cfg traceMetricSpace.toPseudoEMetricSpace _ isometry_big_action

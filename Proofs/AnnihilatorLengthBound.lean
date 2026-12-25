@@ -8,7 +8,7 @@ For a commutative Noetherian ring `R`, a finite `R`-module `M` and an ideal `m`,
 `length R/(ann M + m^(N+1)) ≤ r * length M/m^(N+c+1) M`.
 
 Argument: choose generators `s : Fin r → M`; the map `φ : R → M^r`, `a ↦ (a • s i)_i`, has
-kernel `ann M`, so `R/ann M ≅ range φ ⊆ M^r`.  The pilot's Artin–Rees length comparison
+kernel `ann M`, so `R/ann M ≅ range φ ⊆ M^r`.  The Artin–Rees length comparison
 (`ShiftedJetLength.exists_length_quotient_smul_le`) bounds the length of
 `range φ / m^(N+1) range φ` by that of `M^r / m^(N+c+1) M^r = (M/m^(N+c+1) M)^r`.
 -/

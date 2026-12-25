@@ -14,7 +14,7 @@ splitting. The target is the actual Hermitian part of Mat together with a real
 determinant-imaginary coordinate, expressed by exact raw-matrix identities.
 No rank, surjectivity, tangent representation or local-chart premise is assumed.
 This is a regular-level-set ingredient, not an implicit-function or manifold result.
-First-party composition of the accepted determinant owner and pinned mathlib APIs;
+First-party composition of UEBDeterminantDerivative and pinned mathlib APIs;
 no upstream proof body copied. Thanks to the Lean and mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac
 Newton, 1676. https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
@@ -73,7 +73,7 @@ theorem constraintMap_hasFDerivAt_one :
   rw [heq] at hdet
   exact gram_hasFDerivAt_one.prodMk (Complex.imCLM.hasFDerivAt.comp (1 : Mat) hdet)
 
-/-- The ambient real derivative has precisely the usual traceless skew-Hermitian kernel. -/
+/-- The ambient real derivative has precisely the usual traceless anti-Hermitian kernel. -/
 theorem constraintDifferential_kernel (A : Mat) :
     constraintDifferential A = 0 ↔ A.conjTranspose = -A ∧ Matrix.trace A = 0 := by
   rw [constraintDifferential_apply, Prod.mk_eq_zero]
@@ -131,7 +131,7 @@ theorem constraintDifferential_range :
     exact ⟨constraintNormal p.1 p.2, constraintDifferential_normal p.1 hp p.2⟩
 
 /-- Subtracting the explicit normal component leaves exactly a traceless
-skew-Hermitian matrix, giving the actual tangent/normal splitting. -/
+anti-Hermitian matrix, giving the actual tangent/normal splitting. -/
 theorem constraintNormal_remainder (A : Mat) :
     let T := A - constraintNormal (constraintDifferential A).1 (constraintDifferential A).2
     T.conjTranspose = -T ∧ Matrix.trace T = 0 := by

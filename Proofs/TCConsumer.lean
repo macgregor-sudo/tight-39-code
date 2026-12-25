@@ -10,25 +10,25 @@ public import TCSharp
 /-!
 # A7 tight codes: consumer
 
-The exact native endpoints, on the accepted compact `Glennie.Albert` (`Glennie.jordan`,
+The exact native endpoints, on the compact `Glennie.Albert` (`Glennie.jordan`,
 `Glennie.trace` with `trace 1 = 3`, `Glennie.inner x y = trace (jordan x y)`, unit `1`,
 `Glennie.Frame`). A pure point is exactly `jordan p p = p ∧ trace p = 1`. The only hypotheses below
 are purity and the distinct-pair overlap bound; nonnegative overlaps, Gram positivity and rank, row
-sums, the partition premises and frame unit sums are all derived.
+sums, the partition premises and frame sums are all derived.
 
 1. Code bound: any family of native pure points with distinct overlaps `≤ 1/3` has `≤ 39` members
-   (the empty family included); the bound is attained by the accepted literal code.
+   (the empty family included); the bound is attained by the literal code.
 2. Equality case and converse: for 39 pure points, the bound holds iff they split into thirteen actual
    native frames with cross-frame overlaps `1/3`; distinct points have zero overlap iff same frame.
 3. Native chordal metric `ρ(p, q) = sqrt (⟨p - q, p - q⟩ / 2) = sqrt (1 - ⟨p, q⟩)`; overlap `≤ 1/3`
    iff `ρ ≥ sqrt (2/3)`.
-4. Local stability: in the product topology of the 27 native upper coordinates, the labelled relation
+4. Local stability: in the product topology of the 27 native upper coordinates, the labeled relation
    `i = j ∨ ⟨P i, P j⟩ = 0` is locally constant on the tight locus.
 
 Not claimed here: good-phase accumulation, stabilizers or quotient dimension, the contradiction
-with Cohn–Kumar–Minton Conjecture 8.4 (arXiv:1308.3188v4, p. 50), A5 charts, A6 exhaustion, the
-full A7 endpoint. Attributions are in the module docstrings (CKM §2.1 p. 5 metric, Prop. 2.5 p. 8
-bound, Thm 8.3 p. 49 construction; McCrimmon Thms 8.1.2/8.1.4 Peirce).
+with Cohn–Kumar–Minton Conjecture 8.4 (arXiv:1308.3188v4, p. 50), A5 charts, complex local algebra
+(A6), real exhaustion (R), the full A7 endpoint. Attributions are in the module docstrings (CKM §2.1
+p. 5 metric, Prop. 2.5 p. 8 bound, Thm 8.3 p. 49 construction; McCrimmon Thms 8.1.2/8.1.4 Peirce).
 -/
 
 noncomputable section
@@ -47,7 +47,7 @@ example {N : ℕ} (P : Fin N → Albert) :
 /-- The chordal distance is built from the native pairing. -/
 example (p q : Albert) : chordalDist p q = Real.sqrt (inner (p - q) (p - q) / 2) := rfl
 
-/-- The coordinates are the accepted native upper coordinates. -/
+/-- The coordinates are the native upper coordinates. -/
 example (P : Fin 39 → Albert) (i : Fin 39) :
     codeCoords P i = NativePolynomial.upperCoordinates (P i) := rfl
 
@@ -101,7 +101,7 @@ theorem code_bound_distance {N : ℕ} (P : Fin N → Albert) (hpure : ∀ i, IsP
     (hd : ∀ i j, i ≠ j → Real.sqrt (2 / 3) ≤ chordalDist (P i) (P j)) : N ≤ 39 :=
   card_le_39_of_chordalDist P hpure hd
 
-/-! ## 4. Local stability of the labelled partition -/
+/-! ## 4. Local stability of the labeled partition -/
 
 theorem partition_locally_constant :
     IsLocallyConstant fun C : tightLocus => fun i j : Fin 39 =>

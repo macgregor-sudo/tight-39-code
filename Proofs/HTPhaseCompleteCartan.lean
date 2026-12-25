@@ -8,21 +8,21 @@ public import HTPhaseKronBridge4
 /-!
 # F4 Cartan automorphisms `d_i(u)` for the H transport (first-party)
 
-The diagonal Tits-pair action `TitsS.pairAct ι h (diag g) (diag k)` (accepted A4 tree, `AutS.lean`,
+The diagonal Tits-pair action `TitsS.pairAct ι h (diag g) (diag k)` (`AutS.lean`,
 `pairAct_isAut`: product, unit, trace and pairing preserved whenever `det g = det k = 1`) is, in
 native coordinates, a plane-rotation map `rotForm`: the diagonal is scaled by `det g`, and on native
 plane `j` (coordinates `3+2j, 4+2j`) the line `x - i y` is multiplied by `chiA j` and `x + i y` by
 `chiB j`, explicit products of the diagonal entries (`pairAct_diag`, a ring identity).
 
 The Cartan lift of quartet `i` is the choice of diagonal Laurent monomials in the phase units
-`U = ξ/ξ_base`:
-* `i = 0, 1`: `g = k = 1` (windows 0 and 1 do not move at literal phases);
+`U = ξ/ξ_base`, with `ξ_base` the base parameter ξ_* of the paper (`exactPhases`):
+* `i = 0, 1`: `g = k = 1` (lobes 0 and 1 do not depend on the phase);
 * `i = 2`: `g = diag(u0 u1, u1⁻¹, u0⁻¹)`, `k = 1`;
 * `i = 3`: `g = 1`, `k = diag(u3, (u2 u3)⁻¹, u2)`.
-On the planes of window `i` its characters equal the literal phase characters `planeExp`; on the
-other planes they differ (that is why it is NOT a global transport of the literal configuration).
-The anchor-matching statement proved here is exactly what the H transport uses: `d_i(U) · P_k =
-Φ(U)_k` for the twelve states `k` of quartet `i` (frame 0 and window `i`) only.
+On the planes belonging to quartet `i` its characters equal the literal phase characters `planeExp`;
+on other planes they can differ (that is why it is NOT a global transport of the literal
+configuration). The matching statement proved here is exactly what the H transport uses:
+`d_i(U) · P_k = Φ(U)_k` for the twelve points `k` of quartet `i` (frame 0 and lobe `i`) only.
 -/
 
 set_option autoImplicit false
@@ -137,7 +137,7 @@ def gExp (i : Fin 4) : Fin 3 → Ex :=
 def kExp (i : Fin 4) : Fin 3 → Ex :=
   if i = 3 then ![(0, 0, 0, 1), (0, 0, -1, -1), (0, 0, 1, 0)] else fun _ => (0, 0, 0, 0)
 
-/-- Resulting exponent of the `x - i y` line of native plane `j` (computed, py/tits_torus.py). -/
+/-- Resulting exponent of the `x - i y` line of native plane `j` (`cartanFun_eq_rot`). -/
 def dExp (i : Fin 4) (j : ℕ) : Ex :=
   if i = 2 then
     match j with
@@ -165,7 +165,7 @@ noncomputable def gDiag (i : Fin 4) : M3 ℂ :=
 noncomputable def kDiag (i : Fin 4) : M3 ℂ :=
   diagonal ![mono U (kExp i 0), mono U (kExp i 1), mono U (kExp i 2)]
 
-/-- `d_i(U)` as a native coordinate map: the accepted diagonal Tits-pair action. -/
+/-- `d_i(U)` as a native coordinate map: the diagonal Tits-pair action. -/
 noncomputable def cartanFun (i : Fin 4) : (Fin 27 → ℂ) → (Fin 27 → ℂ) :=
   pairAct Q12.toComplex (1 / 2 : ℂ) (gDiag U i) (kDiag U i)
 
@@ -190,7 +190,7 @@ theorem det_kDiag (i : Fin 4) : (kDiag U i).det = 1 := by
   fin_cases i <;> decide
 
 /-- **(a) `d_i(U)` is a native automorphism**: product (h = 1/2), unit, trace, pairing preserved,
-for every unit tuple `U` (accepted `TitsS.pairAct_isAut`). -/
+for every unit tuple `U` (`TitsS.pairAct_isAut`). -/
 theorem cartan_isAut (i : Fin 4) : IsAut (1 / 2 : ℂ) (cartanFun U i) :=
   pairAct_isAut Q12.toComplex (1 / 2 : ℂ) (by norm_num) (det_gDiag U i) (det_kDiag U i)
 
@@ -252,16 +252,16 @@ theorem cartanFun_comp_inv (i : Fin 4) (x : Fin 27 → ℂ) :
 
 end Lift
 
-/-! ## Anchor matching (b) -/
+/-! ## Matching on the points of a quartet (b) -/
 
-/-- The base state `k` (original `baseQ12`, = literal configuration at `exactPhases`). -/
+/-- Point `k` at the base parameter (`baseQ12`, = literal configuration at `exactPhases`). -/
 noncomputable def bvec (k : ℕ) : Fin 27 → ℂ := fun c => Q12.toComplex (bq (27 * k + c.val))
 
 theorem xn_bvec (k c : ℕ) (hc : c < 27) : xn (bvec k) c = Q12.toComplex (bq (27 * k + c)) := by
   simp [xn, hc, bvec]
 
-/-- The literal Laurent configuration is the LITERAL plane rotation `g(U)` of the base, statewise
-(all 39 states; this map is not an automorphism). -/
+/-- The literal Laurent configuration is, point by point, the plane rotation of the base with
+characters `planeExp` (all 39 points; this map is not an automorphism). -/
 theorem phiR_rot (U : Fin 4 → ℂˣ) (v : Fin 1053) :
     PhiR Q12.toComplex U v =
       rotForm 1 (fun j => mono U (litExp j)) (fun j => mono U (Ex.neg (litExp j)))
@@ -300,12 +300,12 @@ theorem phiR_rot (U : Fin 4 → ℂˣ) (v : Fin 1053) :
         have hB : 27 * (v.val / 27) + 3 + 2 * ((v.val % 27 - 3) / 2) + 1 = v.val := by omega
         rw [hB, hA, toComplex_half, Q12.toComplex_I, hsplit]; ring
 
-/-- States of quartet `i`: frame 0 and the three frames of window `i` (`AnchorCoordinate` frames). -/
+/-- Points of quartet `i`: frame 0 and the three frames of lobe `i` (`AnchorCoordinate` frames). -/
 def quartetState (i : Fin 4) (k : ℕ) : Bool :=
   decide (k / 3 = 0 ∨ (1 + 3 * i.val ≤ k / 3 ∧ k / 3 ≤ 3 + 3 * i.val))
 
-/-- The finite certificate behind anchor matching: on every quartet-`i` state, every plane either has
-equal `d_i` and literal exponents, or zero base coordinates. -/
+/-- The finite certificate behind the matching: on every point of quartet `i`, every plane either
+has equal `d_i` and literal exponents, or zero base coordinates. -/
 noncomputable def anchorOK (i : Fin 4) : Bool :=
   (List.range 39).all fun k => !quartetState i k ||
     (List.range 12).all fun j => decide (dExp i j = litExp j) ||
@@ -314,8 +314,9 @@ noncomputable def anchorOK (i : Fin 4) : Bool :=
 theorem anchorOK_true (i : Fin 4) : anchorOK i = true := by
   fin_cases i <;> decide +kernel
 
-/-- **(b) anchor matching.** For every unit tuple `U` and every state `k` of quartet `i`:
-`d_i(U) · P_k = Φ(U)_k`. (False off the quartet for `i = 2, 3`: py/run_H.out.) -/
+/-- **(b) Matching on quartet `i`.** For every unit tuple `U` and every point `k` of quartet `i`:
+`d_i(U) · P_k = Φ(U)_k`. (Off the quartet it fails for general `U` at some points for every `i`; not
+proved here. For `i = 2, 3` this was seen by computer algebra outside Lean.) -/
 theorem cartan_anchor_match (U : Fin 4 → ℂˣ) (i : Fin 4) (k : ℕ) (hk : k < 39)
     (hq : quartetState i k = true) (c : Fin 27) :
     cartanFun U i (bvec k) c = PhiR Q12.toComplex U ⟨27 * k + c.val, by omega⟩ := by
@@ -339,7 +340,7 @@ theorem cartan_anchor_match (U : Fin 4 → ℂˣ) (i : Fin 4) (k : ℕ) (hk : k 
         exact ⟨rfl, rfl⟩)
   rw [hr]
 
-/-- Anchor matching in the direction used by the transport: `d_i(U)⁻¹ · Φ(U)_k = P_k`. -/
+/-- The matching in the direction used by the transport: `d_i(U)⁻¹ · Φ(U)_k = P_k`. -/
 theorem cartan_inv_anchor (U : Fin 4 → ℂˣ) (i : Fin 4) (k : ℕ) (hk : k < 39)
     (hq : quartetState i k = true) :
     cartanFun (Uinv U) i (fun c => PhiR Q12.toComplex U ⟨27 * k + c.val, by omega⟩) = bvec k := by

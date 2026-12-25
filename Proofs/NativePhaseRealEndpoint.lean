@@ -4,7 +4,7 @@ public import NativePhaseSharpExponent
 
 @[expose] public section
 
-/-! Coherent real endpoint on every good phase: original-equation exhaustion,
+/-! Coherent real endpoint at every good (nonresonant) phase: original-equation exhaustion,
 whole-orbit neighborhood residual bounds, and sharp ambient exponent, all for
 the same actual localized four-family saturation. -/
 set_option Elab.async false

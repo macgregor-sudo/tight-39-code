@@ -6,10 +6,7 @@ public import TitsForm
 @[expose] public section
 
 /-!
-The computational formulas reuse the existing complexified Tits owner.
-This local compatibility companion uses the imported TitsForm legacy module
-format; its accepted source/object is unchanged. No submission-format closure
-is inferred from this ordinary local composition.
+The computational formulas reuse the complexified Tits formulas of `TitsForm`.
 -/
 
 set_option Elab.async false

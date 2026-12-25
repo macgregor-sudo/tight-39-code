@@ -5,7 +5,7 @@ public import KfixStdMain
 @[expose] public section
 
 /-!
-# KFIX helper: the anchor-0 relabelling of the literal family
+# The relabeling that puts the literal family in standard form at quartet 0
 
 Negating the outcomes of the nine hidden frames turns `literalPoint ξ` into
 `stdAnchored stdQuartet (kfW ξ)`, the shift of `R0` into `stdShift` and the shift of `R1` into
@@ -25,11 +25,11 @@ local notation "χ" => UnitaryErrorBases.ThreeCycleFourier.character
 /-- Index reinterpretation `Fin 3 = ZMod 3`. -/
 def kfToZ (a : Fin 3) : PhaseIndex := a
 
-/-- Outcome relabelling: identity on frames 0–3, negation on frames 4–12. -/
+/-- Outcome relabeling: identity on frames 0–3, negation on frames 4–12. -/
 def kfTau (f : Fin 13) : Equiv.Perm (Fin 3) :=
   if f.val < 4 then Equiv.refl _ else Equiv.neg (Fin 3)
 
-/-- The anchor-0 point relabelling. -/
+/-- The relabeling of the 39 points for quartet 0. -/
 def kfPi : Equiv.Perm (Fin 39) := pointRelabel (Equiv.refl _) kfTau
 
 theorem kfPi_apply (f : Fin 13) (a : Fin 3) :
@@ -57,7 +57,7 @@ theorem kf_hiddenFrame_eq (l : UnitaryErrorBases.Label) :
   rw [show ZMod.val l.2 = (kfToFin l.2).val from rfl]
   omega
 
-/-- The relabelled literal family is the standard anchored configuration, at every unit phase. -/
+/-- The relabeled literal family is the standard anchored configuration, at every unit phase. -/
 theorem kf_literal_std (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (i : Fin 39) :
     literalPoint ξ (kfPi i) = stdAnchored stdQuartet (kfW ξ) i := by
   obtain ⟨f, a, rfl⟩ := kf_index_split i
@@ -74,7 +74,7 @@ theorem kf_literal_std (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (i : Fin 39) 
       _ = nativeComplementaryPoint (χ (kfToZ a) • hiddenMatrix ξ (kfToFin l.1) l.2 0) := by rw [h2]
       _ = _ := rfl
 
-/-- The relabelling transports the jointly fixed first-order spaces. -/
+/-- The relabeling transports the jointly fixed first-order spaces. -/
 theorem kf_finrank_literal_eq (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) :
     Module.finrank ℝ ↥(fixedSpace (compensated R0 (outcomeShift shift0)) ⊓
       fixedSpace (compensated R1 (outcomeShift shift1)) ⊓ firstOrderSystem (literalPoint ξ)) =

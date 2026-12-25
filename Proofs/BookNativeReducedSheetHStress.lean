@@ -4,8 +4,9 @@ public import BookNativeSheetHStress
 
 @[expose] public section
 
-/-! Exact annihilation on the reduced sheet, with the neighborhood and fixed stress direction
-quantifiers needed by the supported-stress criterion. Positivity remains a separate obligation. -/
+/-! Exact annihilation on the reduced sheet (sheet `i` is the family of quartet `i`), with the
+neighborhood and fixed stress direction quantifiers needed by the supported-stress criterion.
+Positivity remains a separate obligation. -/
 set_option Elab.async false
 noncomputable section
 namespace Option2.NativeStress.BookHT.SheetHStress

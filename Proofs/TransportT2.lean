@@ -5,7 +5,9 @@ public import TransportData
 
 @[expose] public section
 
-/-! Transport T2 (with coordinate permutation `T2_perm` and signs `T2_sign`) is a structure automorphism: kernel `decide` per output. -/
+/-! The signed coordinate permutation T2 (permutation `T2_perm`, signs `T2_sign`) preserves the
+product, the unit and the trace (`T2_isAut`). The Lean kernel checks each output coordinate by
+`decide`. -/
 
 namespace TitsS.Transport
 
@@ -52,7 +54,7 @@ theorem T2_isAut {S : Type*} [CommRing S] (h : S) :
     IsAut h (sgnPerm T2p T2s : (Fin 27 → S) → (Fin 27 → S)) :=
   sgnPerm_isAut h T2_structureAut T2_numOK
 
-/-! The inverse transport (data lists `T2_inv_perm`, `T2_inv_sign`). -/
+/-! The inverse permutation (data lists `T2_inv_perm`, `T2_inv_sign`). -/
 
 def T2si : Fin 27 → ℤ := sgnOfList T2_inv_sign
 

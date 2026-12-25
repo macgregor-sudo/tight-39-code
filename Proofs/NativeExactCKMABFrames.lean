@@ -3,21 +3,20 @@ module
 public import NativeExactCKMThreeHiddenFrames
 
 /-!
-# The three raw A/B CKM frames from one generic e4/e6 matrix binder
+# The three raw A/B CKM frames from one matrix identity in ℓ = e4 and n = e6
 
 Only original within-frames7,8,9 are concluded. The explicit matrix for raw
 frame s has rows[AB character(s),0,0],[0,0,-star(B character(s))],
 [0,star A,0]. The lower-column swap and explicit minus cancel in its
 determinant. Raw t again retains the REVERSE central order0,2,1.
 
-The small e4/e6 native readout adapts the first-party staged pattern also
-validated in the numeric owner's private ell_n_readout; that separate overlap
-source is neither imported nor modified, and no cross-row result is concluded.
-Accepted q1 scalar phase multiplication is reused. No third-party proof copied.
+The small e4/e6 coordinate formula is first-party; no cross-row result is concluded.
+The q1 scalar phase multiplication is reused. No third-party proof copied.
 Inherited native/mathlib Apache-2.0 pins: compact-albert-recognition at
 40d3b344180d9ddb78aaa2876873377c1e631515 and mathlib at
 065356127b1dc0016f66b7283ce0ce2c4055aa55. Thanks to their contributors and
-the original CKM construction. No release license assigned.
+the original CKM construction.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke,1676.
 -/
@@ -34,7 +33,7 @@ open ExactCKMConfiguration
 def ellNMatrix (z w : ℂ) : TitsComplexMatrix :=
   !![z*w, 0, 0; 0, 0, -star w; 0, star z, 0]
 
-/-- Actual raw A/B frame matrix, without a determinant gauge adjustment. -/
+/-- Actual raw A/B frame matrix, without a determinant normalization. -/
 def qTwoUnitary (s : PhaseIndex) : TitsComplexMatrix :=
   ellNMatrix (exactPhases 0)
     (exactPhases 1 * UnitaryErrorBases.ThreeCycleFourier.character s)
@@ -160,7 +159,7 @@ theorem qTwoUnitary_specialUnitary (s : PhaseIndex) :
   exact ellNMatrix_specialUnitary _ _ phase_A_unit
     (unit_product _ _ phase_B_unit (character_unit s))
 
-/-- Scalar phase product already carried by the accepted q1 matrix identity. -/
+/-- Scalar phase product already carried by the q1 matrix identity. -/
 private theorem character_product_sum (s t : PhaseIndex) :
     UnitaryErrorBases.ThreeCycleFourier.character t *
       UnitaryErrorBases.ThreeCycleFourier.character (s+t) =
@@ -264,7 +263,7 @@ theorem nativePoint_qTwo_frame_eq_family (s : Fin 3) :
   funext t
   fin_cases s <;> fin_cases t <;> rfl
 
-/-- Whole actual shared configuration frames7,8,9; no cross-row claim. -/
+/-- Frames 7, 8, 9 of the configuration; no cross-row claim. -/
 theorem nativePoint_qTwo_frames (s : Fin 3) :
     Glennie.Frame (fun t : Fin 3 => nativePoint (framePointIndex (qTwoFrameLabel s) t)) := by
   rw [nativePoint_qTwo_frame_eq_family]

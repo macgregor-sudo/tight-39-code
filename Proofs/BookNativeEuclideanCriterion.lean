@@ -59,7 +59,7 @@ theorem fE_fderiv_zero : fderiv ℝ fE 0 = 0 := by
   rw [fderiv_comp 0 hf euclideanCoordinates.differentiableAt]
   simp only [map_zero, sheetResidual_derivative_zero.fderiv, ContinuousLinearMap.zero_comp]
 
-/-- Exact half-Hessian identity using the already-proved second linear chain rule. -/
+/-- The quadratic part of `fE` is `reducedQuadratic`, by the second linear chain rule. -/
 theorem transverseQuadraticPart_fE (x : BookOrthogonal.E) :
     SupportedStress.transverseQuadraticPart fE x =
       ReducedQuadratic.reducedQuadratic (toBlocks x) := by
@@ -71,7 +71,8 @@ theorem transverseQuadraticPart_fE (x : BookOrthogonal.E) :
   rw [h]
   rfl
 
-/-- Pull back the genuine native sheet germ to each actual orthogonal W axis. -/
+/-- Near zero, `fE` vanishes where the transverse coordinate lies in `W H`: these points
+represent the family of quartet `H`. -/
 theorem fE_axis_zero_near (H : Fin 4) :
     ∀ᶠ p : EuclideanModel in 𝓝 0, p.2 ∈ W H → fE p = 0 := by
   have hc : Continuous (fun p : EuclideanModel => (p.1, toBlocks p.2 H)) :=

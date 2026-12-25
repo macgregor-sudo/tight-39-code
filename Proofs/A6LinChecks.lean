@@ -7,7 +7,7 @@ public import A6LinLUData
 @[expose] public section
 
 /-!
-# Lane LIN: the Boolean certificate checks (definitions + soundness; kernel runs are in `A6LinRun*`)
+# The Boolean certificate checks (definitions + soundness; kernel runs are in `A6LinRun*`)
 
 * validity of the packed data (key ranges, residues, LU triangularity, `colPos ∘ colSel = id`);
 * `d1Check s` : `w_s · L_p ≡ 0` (all 1053 slots), `d3Check r` : `(L_p · B)_r ≡ 0` (all 80 slots),
@@ -23,7 +23,7 @@ open A6Compact A6Compact.LinEngine
 /-- Slot width of every packed check. -/
 abbrev W : ℕ := 64
 
-/-- The prime, as a plain numeral for the checks. -/
+/-- The prime, as a plain numeral for the checks (`P` here is not the 39-point configuration). -/
 abbrev P : ℕ := 1048573
 
 /-! ## Validity of the data -/

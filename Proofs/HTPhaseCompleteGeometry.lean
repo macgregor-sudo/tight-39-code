@@ -51,7 +51,8 @@ theorem sliceRep_hasStrictFDerivAt_normalProjXi' (ξ : Fin 4 → ℂ) (hξ : IsU
     HasStrictFDerivAt (sliceRep ξ hξ) (normalProjXi ξ hξ) (literalCfg ξ) :=
   sliceRep_hasStrictFDerivAt_normalProjXi ξ hξ
 
-/-- (b1) the GoodPhase equivalence onto `tanN ξ`, with the ambient formula preserved. -/
+/-- (b1) at a good phase (nonresonant, in the paper), the equivalence onto `tanN ξ`, with the
+ambient formula preserved. -/
 theorem phase_normal_kernel_equiv {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ) :
     ∃ e : (fixQK ξ × BookHT.Blocks) ≃L[ℝ] tanN ξ, ∀ (c : fixQK ξ) (z : BookHT.Blocks),
       (e (c, z) : Cfg) = (c : Cfg) + (normalProjXi ξ hξ.1 (unpackNative (Vxi ξ hξ.1 z)) : Cfg) :=
@@ -78,7 +79,7 @@ theorem common_slice_binding {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ) :
       (ψ θ : Cfg) = ((sliceCommonDer ξ hξ.1 θ : normalC ξ) : Cfg) :=
   ⟨commonParamEquiv hξ, fun θ => commonParamEquiv_apply hξ θ⟩
 
-/-- (b0') fixed-seed agreement. -/
+/-- (b0') agreement at the base parameter ξ_* (`exactPhases`). -/
 theorem normalProjXi_exactPhases' :
     normalProjXi exactPhases exactPhases_unit = normalProjection :=
   normalProjXi_exactPhases

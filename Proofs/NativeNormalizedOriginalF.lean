@@ -8,13 +8,13 @@ public import NativeActualPointPartialPreservation
 /-!
 Literal original-F binding of the existing normalized projective construction.
 The first twelve points are the original nativePoint values; the remaining
-points keep the fixed forward labels 12+3*r+k. The accepted original-equation
+points keep the fixed forward labels 12+3*r+k. The original-equation
 bridge supplies all 2184 residual rows without a new finite certificate.
 No validity hypothesis, coordinate formula, quotient, or analytic immersion is
 added. Dependencies and this composition retain their recorded evidence levels.
 
-First-party composition of the named native owners; no upstream proof copied.
-Imported provenance/notices remain with their owners. Thanks to the contributors.
+First-party composition of the named native modules; no upstream proof copied.
+Imported provenance/notices remain with their modules. Thanks to the contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, 1676.
 https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
@@ -29,7 +29,7 @@ open NativePolynomial NativePolynomial.CoordinateMaps
 open NativePolynomial.ConfigurationResiduals NativePolynomial.PartialAction
 open QuadraticCertificate QuadraticCertificate.ExactCKMConfiguration
 
-/-- The actual 39 native points, with the original twelve anchors unchanged. -/
+/-- The actual 39 native points, with the twelve points of the fixed quartet unchanged. -/
 def nativeNormalizedProjectivePoint
     (x : SpecialUnitaryCenterQuotient × (Circle × Circle)) (i : Fin 39) : Glennie.Albert :=
   if hi : i.val < 12 then nativePoint i else
@@ -71,7 +71,7 @@ theorem nativeNormalizedProjectivePoint_completion
   simp only [nativeNormalizedProjectivePoint, dite_eq_right hi]
   rw [hr, hk]
 
-/-- The remaining 27 coordinate values are precisely the frozen native family. -/
+/-- The remaining 27 coordinate values are precisely the native family. -/
 theorem nativeNormalizedProjectiveConfiguration_completion
     (x : SpecialUnitaryCenterQuotient × (Circle × Circle)) (r : Fin 9) (k : Fin 3) :
     nativeNormalizedProjectiveConfiguration x ⟨12 + 3 * r.val + k.val, by omega⟩ =
@@ -130,7 +130,7 @@ private theorem point_trace
     omega
   simpa only [hi] using (nativeNormalizedProjectivePoint_frames x f).trace_one k
 
-/-- The literal four branches of original F, derived with no solution premise. -/
+/-- The four kinds of equation of the system F, derived with no solution premise. -/
 theorem nativeNormalizedProjectiveConfiguration_originalEquations
     (x : SpecialUnitaryCenterQuotient × (Circle × Circle)) :
     OriginalEquations (1 / 2 : ℝ) (1 / 3 : ℝ)
@@ -194,7 +194,7 @@ theorem nativeNormalizedProjectiveConfiguration_originalEquations
         change i.val / 3 - 4 = j.val / 3 - 4 at hv
         omega
 
-/-- Every original numbered polynomial, using exactly the accepted row numbering. -/
+/-- Every original numbered polynomial, using exactly the row numbering of `fRow`. -/
 theorem nativeNormalizedProjectiveConfiguration_all_original_F
     (x : SpecialUnitaryCenterQuotient × (Circle × Circle)) (r : Fin 2184) :
     MvPolynomial.eval (pack (nativeNormalizedProjectiveConfiguration x))

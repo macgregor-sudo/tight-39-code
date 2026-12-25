@@ -5,7 +5,7 @@ public import HTKronExactness
 @[expose] public section
 
 /-!
-# Kernel checks of the side conditions (ENGINE, first-party)
+# Kernel checks of the side conditions (first-party)
 
 Strict sortedness of the 24 original eigencolumns, the Sidon property of the Golomb marks, and the
 coefficient bound `2 (BE + BB) < 2^width` for all 24 components, each by `decide +kernel` on the

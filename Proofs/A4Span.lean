@@ -5,7 +5,7 @@ public import A3Family
 @[expose] public section
 
 /-!
-# The 39 literal projectors span the native Albert algebra at every unit phase
+# The 39 literal points span the native Albert algebra at every unit phase
 
 Each of the thirteen literal frames is a native Jordan frame (A3's `literal_frame`), and points of
 distinct frames have trace overlap `1/3` (A3's `literalCfg_originalEquations`, cross-frame rows,
@@ -162,7 +162,7 @@ private theorem testVec_mem_span (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (i 
 private theorem finrank_albert : Module.finrank ℝ Glennie.Albert = 27 := by
   rw [LinearEquiv.finrank_eq upperCoordinateEquiv, Module.finrank_fin_fun]
 
-/-- The 39 literal projectors span the Albert algebra, at every unit phase. -/
+/-- The 39 literal points span the Albert algebra, at every unit phase. -/
 theorem span_literalPoint (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) :
     Submodule.span ℝ (Set.range (literalPoint ξ)) = ⊤ := by
   have : FiniteDimensional ℝ Glennie.Albert :=

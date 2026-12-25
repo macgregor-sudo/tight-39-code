@@ -11,11 +11,11 @@ The scalar product rule is proved by finite monomial expansion. It retains
 the base point and both product orders. This is a first-party elementary
 proof, with no numerical data or novelty claim. The existing affineTwo
 definition and mathlib monomial API are imported rather than redefined.
-Mathlib065356127b1dc0016f66b7283ce0ce2c4055aa55; Lean4.35.0-rc2. Retained
+Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55; Lean 4.35.0-rc2. Retained
 Apache-2.0 provenance is in ../THIRD_PARTY_NOTICES.md#native-albert-code and imports.
 Thanks to the Lean and mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac
-Newton, letter to Robert Hooke,1676.
+Newton, letter to Robert Hooke, 1676.
 Quotation source: https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
 -/
 

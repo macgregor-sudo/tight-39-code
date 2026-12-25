@@ -3,7 +3,8 @@ module
 public import BookConjugationQ12
 public import NativeIncludedQuartetReadouts
 
-/-! The Q12 hidden-coordinate formula has the actual native real form. -/
+/-! The coordinate formula for a component `B` over `Q12`, the field `ℚ(i, √3)`, has the native
+real form. -/
 
 @[expose] public section
 set_option Elab.async false

@@ -12,7 +12,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 Local nonlinear elimination on the actual native normal slice. The derivative
 kernel and range come from the actual 2184 original rows. This constructs a
 local C² chart and retains the full original residual as the reduced map.
-It neither identifies the A5 sheets in these coordinates nor proves exhaustion.
+It neither identifies the four families in these coordinates nor proves exhaustion.
 -/
 set_option Elab.async false
 noncomputable section

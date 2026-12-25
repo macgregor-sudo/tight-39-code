@@ -14,17 +14,17 @@ needed by the coordinate inverse is proved directly; no new scalar structure
 on a Hermitian subtype, Albert carrier or native operation is introduced.
 
 This first endpoint proves real linearity, matrix-pair identities, fixed-unit
-and inverse laws, fixation of the included complex anchors, and agreement on
-the visible scalar slice. Product covariance, native pairing isometry and the
+and inverse laws, fixation of the included Hermitian matrices (a,0), and agreement
+where a is a scalar matrix. Product covariance, native pairing isometry and the
 actual original point-label binding remain separate subsequent obligations.
 
 New first-party elementary matrix/linear-algebra proofs; no upstream proof body
 is copied. The imported portable NativeIncludedQuartetReadouts source already
 owns the native carrier and Tits interfaces; standalone wrappers must not be
 co-imported because they redeclare its extracted source. Inherited provenance
-and Apache-2.0 notices remain in NativePartialAction's unchanged import closure.
+and Apache-2.0 notices remain in NativePartialAction's import closure, unchanged outside comments.
 Mathlib is pinned at 065356127b1dc0016f66b7283ce0ce2c4055aa55.
-The native right-hidden action was inspected to check the row convention; it
+The native right action on B was inspected to check the row convention; it
 is a different global automorphism, not the partial map defined here.
 Thanks to the native-model, Lean and mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac
@@ -36,7 +36,7 @@ noncomputable section
 
 namespace CompactAlbert
 
-/-- Left multiplication of the hidden row block in the existing coordinates. -/
+/-- Left multiplication of the second matrix component B in the existing coordinates. -/
 def titsPartialLeft (V : TitsComplexMatrix) : TitsCoordinates →ₗ[ℝ] TitsCoordinates where
   toFun q := (q.1, q.2.1, V * q.2.2)
   map_add' q r := by
@@ -82,7 +82,7 @@ theorem leftConjugate_isHermitian (V a : TitsComplexMatrix) (ha : a.IsHermitian)
   exact (Matrix.mul_assoc _ _ _).symm
 
 /-- Lift the conjugating matrix pair through the existing Hermitian coordinate
-inverse. Its visible Hermitian proof is established, not a constructor premise. -/
+inverse. That its first component is Hermitian is proved, not a constructor premise. -/
 def nativeFullLeftValue (V : TitsComplexMatrix) (x : Glennie.Albert) : Glennie.Albert :=
   fromTitsCoordinates (fromHermitianPair
     (⟨V * (nativeTitsMatrixPair x).1 * V.conjTranspose,
@@ -159,15 +159,15 @@ theorem nativeFullLeft_unit (V : TitsComplexMatrix)
   simp only [nativeFullLeft_pair, nativeTitsMatrixPair_unit, Matrix.mul_zero,
     Matrix.mul_one, hV]
 
-/-- Every included Hermitian visible matrix is fixed by the partial map. -/
+/-- Every included Hermitian matrix (a,0) is fixed by the partial map. -/
 theorem nativePartialLeft_include (V : TitsComplexMatrix)
     (a : {a : TitsComplexMatrix // a.IsHermitian}) :
     nativePartialLeft V (includeHermitianMatrix a) = includeHermitianMatrix a := by
   apply nativeTitsMatrixPair_injective
   simp only [nativePartialLeft_pair, includeHermitianMatrix_pair, Matrix.mul_zero]
 
-/-- Agreement holds on the actual native visible-scalar slice. The real
-canonical nonanchor slice is the specialization c=1/3. -/
+/-- Agreement holds where the first component a is the scalar matrix c•1.
+The points outside the fixed quartet have c=1/3. -/
 theorem nativePartialLeft_eq_full_of_visible_scalar (V : TitsComplexMatrix)
     (hV : V * V.conjTranspose = (1 : TitsComplexMatrix))
     (x : Glennie.Albert) (c : ℂ)

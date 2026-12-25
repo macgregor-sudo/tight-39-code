@@ -5,11 +5,12 @@ public import KfixHidden
 @[expose] public section
 
 /-!
-# KFIX helper: the `R1`-fixed part of the unrestricted first-order space of the hidden family
+# The `R1`-fixed part of the unrestricted first-order space of the hidden family
 
-`kfFixH ξ` is the subspace of `firstOrderSpace (kfW ξ)` fixed by `V ↦ ω^{l.1} • g V hᴴ`. Writing
-`V_l = W_l M_l`, fixedness forces `M_l = h M_l hᴴ`, hence `M_l` diagonal; the pair equations then make
-`M_l` depend only on the group `l.1`, leaving `3 × 2 = 6` real parameters at every unit phase.
+`kfFixH` is the space of families `V` fixed by `V ↦ ω^{l.1} • g V hᴴ`; its intersection with
+`firstOrderSpace (kfW ξ)` is `kfS6 ξ` (KfixSixDim). Writing `V_l = W_l M_l`, fixedness forces
+`M_l = h M_l hᴴ`, hence `M_l` diagonal; on the intersection the pair equations then make `M_l`
+depend only on the group `l.1`, leaving `3 × 2 = 6` real parameters at every unit phase.
 -/
 
 noncomputable section
@@ -129,7 +130,7 @@ theorem kfW_right_unitary (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (l : Unita
 
 /-! ## The fixed subspace -/
 
-/-- Hidden `R1`-fixedness in the anchor-0 elimination coordinates. -/
+/-- Hidden `R1`-fixedness in the elimination coordinates of quartet 0. -/
 def kfFixH : Submodule ℝ UnitaryErrorBases.Family where
   carrier := {V | ∀ l, kfT (V l) = ω ^ (l.1).val • (kfG * kfT (V l) * kfH.conjTranspose)}
   add_mem' := by

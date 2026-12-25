@@ -5,7 +5,7 @@ public import KfixStd
 @[expose] public section
 
 /-!
-# KFIX helper: the jointly fixed space of the standard anchor-0 configuration has dimension eight
+# The jointly fixed space of the standard configuration at quartet 0 has dimension eight
 -/
 
 noncomputable section

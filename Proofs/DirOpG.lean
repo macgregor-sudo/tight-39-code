@@ -6,10 +6,10 @@ public import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 
 @[expose] public section
 
-/-! Ring-generic transcription of the accepted Q12 sheet operator (`q12SheetTransport ∘ q12RootCoordinates
+/-! Ring-generic transcription of the Q12 sheet operator (`q12SheetTransport ∘ q12RootCoordinates
 ∘ q12SheetInverse`, BookSheetConjugation/BookConjugationQ12), with the half `h` and the unit `I` as parameters.
-Proved: equality with the accepted Q12 operator (`q12Op_eq_opG`), homogeneity in `h`, and naturality under ring
-homomorphisms. This lets the JSON comparison run over the Gaussian integers (fast kernel `Int` arithmetic)
+Proved: equality with the Q12 operator (`q12Op_eq_opG`), homogeneity in `h`, and naturality under ring
+homomorphisms. This lets the comparison with the table run over the Gaussian integers (fast kernel `Int` arithmetic)
 instead of `Q12` rationals. First-party. -/
 
 set_option Elab.async false
@@ -116,7 +116,7 @@ theorem opG_map (I : R) (b : Fin 24) (x : Fin 27 → R) (k : Fin 27) :
 
 end Generic
 
-/-- The accepted Lean Q12 sheet operator of D6 column `b`. -/
+/-- The Lean Q12 sheet operator of column `b` of `d6Entries`; its sheet is `b / 6`. -/
 def q12Op (b : Fin 24) (x : Fin 27 → Q12) : Fin 27 → Q12 :=
   q12SheetTransport (d6Sheet b)
     (q12RootCoordinates (rootPair ⟨b.val % 6, Nat.mod_lt _ (by decide)⟩).1

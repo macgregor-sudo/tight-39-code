@@ -12,13 +12,14 @@ public import GSCoord
   `Glennie.jordan` (no unit, trace or metric condition imposed), and `autCEquiv` with the native
   type `{f : Albert ≃ₗ[ℝ] Albert // f preserves jordan}`.
 * Unit, trace and trace-pairing preservation are derived (`autC_unit`, `autC_trace`,
-  `autC_pairing`): trace from the accepted `Glennie.trace_preserved_of_jordan_equiv`.
+  `autC_pairing`): trace from `Glennie.trace_preserved_of_jordan_equiv`.
 * `autC_eq_closed`: `G` is the set of product- and pairing-preserving maps (pairing preservation
   forces injectivity, hence bijectivity); this is a finite system of closed polynomial equations.
 * `isCompact_autC`: `G` is closed and bounded in `CEnd`: the pairing has weights `1` and `2`, so
-  `‖a‖² ≤ coordinatePairing a a ≤ 51 ‖a‖²` (sup norm) and `‖A‖` is bounded on `G`.
-* The identity chart `groupChart = expChart prodC` and its local properties (dimension 52,
-  tangent `derC`, full group near the identity, analytic inverse), specialized from `GSAutChart`.
+  `‖a‖² ≤ coordinatePairing a a ≤ 54 ‖a‖²` (sup norm) and `‖A‖` is bounded on `G`.
+* The exponential chart at the identity, `groupChart = expChart prodC`, and its local properties
+  (dimension 52, tangent `derC`, full group near the identity, analytic inverse), specialized from
+  `GSAutChart`.
 -/
 
 noncomputable section
@@ -60,8 +61,8 @@ theorem mem_autC_iff (A : CEnd) :
       group_jordan_from] at h'
     simpa using congrArg upperCoordinates h'
 
-/-- The same group, as A3's native automorphisms (product and trace preserving) that are bijective;
-the trace condition is a consequence, not an extra restriction. -/
+/-- The same group, as the bijective native automorphisms (`IsNativeAut` in `A3Interfaces`: product
+and trace preserving); the trace condition is a consequence, not an extra restriction. -/
 theorem mem_autC_iff_isNativeAut (A : CEnd) :
     A ∈ autC ↔ Function.Bijective (coordEnd.symm A) ∧ CKM.NativeFirstOrder.IsNativeAut (coordEnd.symm A) := by
   rw [mem_autC_iff]
@@ -94,7 +95,7 @@ def autCEquiv : autC ≃ {f : Albert ≃ₗ[ℝ] Albert // ∀ x y, f (jordan x 
 theorem autCEquiv_apply (A : autC) (x : Albert) : (autCEquiv A).1 x = coordEnd.symm A.1 x := by
   rfl
 
-/-- The native unit in upper coordinates (same statement and proof as the accepted
+/-- The native unit in upper coordinates (same statement and proof as
 `upperCoordinates_unit_eq_coordinateUnit` of `NativeExactCKMFrameValueRows`, which is not in this
 import closure). -/
 private theorem group_upper_unit :
@@ -231,9 +232,10 @@ theorem isCompact_autC : IsCompact autC := by
   have h2 := group_pairing_le a
   refine abs_le.2 ⟨?_, ?_⟩ <;> nlinarith
 
-/-! ## The identity chart -/
+/-! ## The exponential chart at the identity -/
 
-/-- The identity chart of `G`: `D ↦ exp D` on the 52-dimensional native derivations. -/
+/-- The exponential chart of `G` at the identity: `D ↦ exp D` on the 52-dimensional native
+derivations. -/
 abbrev groupChart : derC → CEnd := expChart prodC
 
 theorem groupChart_mem_autC (D : derC) : groupChart D ∈ autC := expChart_mem_autOf prodC D

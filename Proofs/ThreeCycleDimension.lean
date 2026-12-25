@@ -10,7 +10,8 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 The dimension is transported through the existing, unchanged real-linear
 NormalForm. Exactly two resonances are excluded by the actual product-one
 PhaseTriple condition, not by genericity or an additional phase hypothesis.
-First-party proof; imported mathlib provenance unchanged. No release license assigned.
+First-party proof; imported mathlib provenance unchanged.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 @[expose] public section

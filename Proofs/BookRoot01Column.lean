@@ -2,7 +2,7 @@ module
 
 public import BookRoot01FirstQuartet
 
-/-! Exact full1053-coordinate comparison for D6 sheet0/E01. -/
+/-! Exact comparison in all 1053 coordinates for the direction column `E01` of quartet 0. -/
 
 @[expose] public section
 set_option Elab.async false

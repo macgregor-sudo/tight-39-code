@@ -5,12 +5,13 @@ public import A3Family
 
 @[expose] public section
 
-/-! # L1: the phased configuration `Φ(u)` IS the accepted literal family `literalCfg ξ`
+/-! # The phased configuration `Φ(u)` is the literal family `literalCfg ξ`
 
-For every unit phase `ξ`, with `u_a = ξ_a / ξ_base,a` (`ξ_base = exactPhases`, the Book base),
-`PhiR Q12.toComplex u = pack (literalCfg ξ)` coordinatewise. The proof reads the accepted
-`literalPoint`/`literalFamilyPoint` (A3), the accepted base bridge `point_bridge` (PointQ12Bridge) and
-the accepted `literalPoint_low`/`literalPoint_eq_family`/`literalPoint_exactPhases` (A3Family).
+For every unit phase `ξ`, with `u_a = ξ_a / ξ_base,a` (`ξ_base = exactPhases`, the base
+parameter ξ_* of the paper),
+`PhiR Q12.toComplex u = pack (literalCfg ξ)` coordinatewise. The proof reads
+`literalPoint`/`literalFamilyPoint` (A3), the base bridge `point_bridge` (PointQ12Bridge) and
+`literalPoint_low`/`literalPoint_eq_family`/`literalPoint_exactPhases` (A3Family).
 First-party; no upstream implementation copied. -/
 
 set_option autoImplicit false
@@ -60,7 +61,7 @@ theorem coords_g3 (γ δ : ℂ) :
       Glennie.octNormSq, complexOctonion, g3, Quaternion.normSq_def', Complex.normSq_apply,
       Complex.mul_re, Complex.mul_im] <;> ring
 
-/-- Points `21..29` are family group 2 (window 2), points `30..38` group 3 (window 3). -/
+/-- Points `21..29` are frames 7–9 (lobe 2), points `30..38` are frames 10–12 (lobe 3). -/
 theorem point_g2 (ξ : Fin 4 → ℂ) (p : ℕ) (h1 : 21 ≤ p) (h2 : p < 30) :
     upperCoordinates (literalPoint ξ ⟨p, by omega⟩) =
       g2 (ξ 0 * character (((p - 21) % 3 : ℕ) : PhaseIndex))

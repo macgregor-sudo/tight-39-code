@@ -7,8 +7,8 @@ public import BookNativeReducedQuadraticTransfer
 
 @[expose] public section
 
-/-! Exact H/T contractions of the actual reduced half-Hessian at every good
-phase. Nonlinear acceleration and orbit corrections are removed by stationary
+/-! Exact contractions of the reduced half-Hessian to the maps H and T at every good
+(nonresonant) phase. Nonlinear acceleration and orbit corrections are removed by stationary
 native stresses, never by identifying the nonlinear map with its tangent. -/
 set_option Elab.async false
 set_option maxRecDepth 8192
@@ -129,7 +129,7 @@ theorem T_reduced (z : Blocks) : residualTxi ξ hξ.1 (reducedQuadratic hξ z) =
     (packed_annihilation_to_native _ (residual_equilibrium ξ hξ.1).1)
     (T_reproduction_phase ξ hξ.1) z
 
-/-- Exact cone of the full reduced quadratic; both actual H/T contractions are discharged. -/
+/-- Exact cone of the full reduced quadratic; the contractions to H and T are both proved. -/
 theorem reducedQuadratic_zero_cone (z : Blocks) :
     reducedQuadratic hξ z = 0 ↔ ∃ i : Fin 4, FourBlock.OnAxis i z := by
   constructor

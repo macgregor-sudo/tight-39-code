@@ -6,11 +6,11 @@ public import QuadricRelations
 @[expose] public section
 
 /-!
-# A6 compact route — statement D7 (lane STEP67), fixed by INTEG
+# A6 compact route: the statement `StmtD7`
 
-Mathlib-light closure (base `MonoSound` + `QuadricRelations` only). Lane STEP67 proves `step67_bound : StmtD7`
-(namespace `A6Compact`), importing this file (never `A6Interface`). `ChainMid.quadricRelations` is the ONE definition
-(MONO's former copy `Mono.quadricRelations` is gone from the base; `MonoSound.finrank_le_card` is stated with it).
+Few imports (`MonoSound` and `QuadricRelations` only). `A6Step67Main.lean` proves
+`step67_bound : StmtD7` (namespace `A6Compact`). `ChainMid.quadricRelations` is the one definition
+of the relation spaces, and `Mono.finrank_le_card_of_leadCerts` is stated with it.
 -/
 
 open MvPolynomial Module

@@ -12,13 +12,13 @@ set_option backward.proofsInPublic true
 Definitions only, on the unchanged compact `Glennie.Albert`, `Glennie.jordan`, `Glennie.trace`
 (unnormalized, `trace 1 = 3`), `Glennie.inner x y = trace (jordan x y)` and `Glennie.Frame`.
 
-A labelled configuration is `P : Fin 39 → Albert`; an explicit label equivalence
+A labeled configuration is `P : Fin 39 → Albert`; an explicit label equivalence
 `e : Fin 39 ≃ Fin 13 × Fin 3` gives the frame array `framesOf e P h a = P (e.symm (h, a))`.
 The indexed energy `E39` sums over the 741 unordered **index** pairs `i < j`; it is not a sum over a
 set of distinct values, and no injectivity of `P` is assumed anywhere in its definition.
 
 The thirteen-frame energy, the cross overlaps and the squared cross residual are the existing
-source-admitted declarations of `NativeThirteenFrameOverlapLoss` (namespace
+declarations of `NativeThirteenFrameOverlapLoss` (namespace
 `SupportedStress.NativeFrames`), reused unchanged.
 -/
 
@@ -31,7 +31,7 @@ open Glennie SupportedStress.NativeFrames
 /-- Unordered index pairs of `Fin 39`, represented by their increasing order. -/
 abbrev Pair39 := {ij : Fin 39 × Fin 39 // ij.1 < ij.2}
 
-/-- The indexed pair energy of a labelled 39-point configuration. -/
+/-- The indexed pair energy (the README's loss) of a labeled 39-point configuration. -/
 def E39 (φ : ℝ → ℝ) (P : Fin 39 → Albert) : ℝ :=
   ∑ ij : Pair39, φ (inner (P ij.val.1) (P ij.val.2))
 

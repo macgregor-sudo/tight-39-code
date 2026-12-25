@@ -10,9 +10,10 @@ set_option Elab.async false
 @[expose] public section
 
 /-!
-The actual supplied D6 lists avoid their original four anchor frames. Their
-accepted eigenvector permutation and real-form map therefore send a Book axis
-to zero on that axis's literal AnchorCoordinate set. The resulting affine
+The 24 sparse direction columns `d6Entries`, six for each quartet, vanish at the
+coordinates of their own quartet `i` (`AnchorCoordinate i`). The permutation
+`eigenIndex` and the real form therefore send a vector `u` whose only nonzero
+triple is `u_i` to zero at those coordinates. The resulting affine
 agreement holds at every packed real base, without claiming tangent membership,
 solution validity, a metric comparison or native stress cancellation.
 -/
@@ -24,7 +25,7 @@ namespace Option2.NativeStress.BookHT.TangentCoordinates
 open scoped BigOperators ComplexConjugate
 open Dictionary AnchorSupport
 
-/-- All 24 original D6 columns avoid the corresponding native anchor set. -/
+/-- Each of the 24 direction columns avoids the coordinates of its quartet. -/
 theorem d6Entries_avoid_anchor (b : Fin 24) :
     EntriesAvoidAnchor (d6Sheet b) (d6Entries b) := by
   revert b
@@ -42,14 +43,14 @@ theorem d6Column_anchor_zero (b : Fin 24) (v : Fin 1053)
     (hv : AnchorCoordinate (d6Sheet b) v) : d6Column b v = 0 :=
   sparseValue_eq_zero_of_avoids (d6Sheet b) (d6Entries b) (d6Entries_avoid_anchor b) v hv
 
-/-- The actual Book ordering uses only the six D6 columns of its chosen sheet. -/
+/-- A vector supported on the triple `u_i` uses only the six direction columns of quartet `i`. -/
 theorem realCoordinates_single_of_sheet_ne (i : Fin 4) (u : Triple) (j : Fin 24)
     (h : d6Sheet (eigenIndex j) ≠ i) : realCoordinates (Pi.single i u) j = 0 := by
   revert h i j
   simp only [Fin.forall_fin_succ, Fin.forall_fin_zero]
   simp [d6Sheet, eigenIndex, realCoordinates]
 
-/-- Every native anchor coordinate vanishes on the corresponding actual Book axis. -/
+/-- `realV u` vanishes at every coordinate of quartet `i` when `u` is supported on `u_i`. -/
 theorem realV_axis_anchor_zero (i : Fin 4) (u : Triple) (v : Fin 1053)
     (hv : AnchorCoordinate i v) : realV (Pi.single i u) v = 0 := by
   have hc : (realV (Pi.single i u) v : ℂ) = 0 := by

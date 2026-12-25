@@ -6,11 +6,11 @@ public import A3ElimMain
 @[expose] public section
 
 /-!
-# Fixed-space elimination in the standard anchored picture
+# Fixed-space elimination for the standard anchored configuration
 
 For the standard anchored configuration of an idempotent Hermitian quartet `q` and a unitary error basis
 `W`, the `R0`-fixed native first-order variations are exactly parametrized, through `elimForward`, by the
-quartet first-order space times the accepted unrestricted matrix first-order space of `W`.
+quartet first-order space times the unrestricted matrix first-order space of `W`.
 -/
 
 noncomputable section

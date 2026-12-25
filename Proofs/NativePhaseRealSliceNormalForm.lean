@@ -17,7 +17,7 @@ open Filter
 open scoped Topology
 
 /-- The actual complex branch restricted to its real parameters is the
-same centered A5 raw family, with the explicit 62-coordinate reindexing. -/
+same centered raw family (before projection to the slice), in the 62 reindexed coordinates. -/
 theorem branch_real_parameters (H : Fin 4) (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ)
     (x : Fin 62 → ℝ) :
     branch H ξ hξ (fun k => (x k : ℂ)) =

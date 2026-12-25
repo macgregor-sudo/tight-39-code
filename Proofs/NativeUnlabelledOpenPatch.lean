@@ -5,19 +5,19 @@ public import ULCode
 @[expose] public section
 
 /-!
-# Native open patches in the finite unlabelled quotient
+# Open patches in the finite quotient of the zero set in the slice
 
-This proves the finite-action descent step of MASTER §6.12 directly for the
-actual compensated stabilizer and actual equation-zero slice. A point whose
-stabilizer fixes a slice neighborhood pointwise has arbitrarily small open
-patches embedding into the finite quotient. No freeness, normality, group
+This proves the finite-action descent step for the stabilizer `stab ξ` (automorphisms
+combined with the relabeling that undoes them) and the zero set in the slice, `sliceGerm`.
+A point whose stabilizer fixes a neighborhood in this zero set pointwise has arbitrarily small
+open patches embedding into the finite quotient. No freeness, normality, group
 order, dimension preservation, or real-zero exhaustion is assumed or claimed.
 The hypothesis about a pointwise-fixed neighborhood remains a geometric
 obligation for the dense smooth-sheet application. The finite separation and
 quotient openness are proved here, rather than included as assumptions.
 
 Uses mathlib's quotient-topology and Hausdorff separation APIs, imported
-through the accepted native slice package; no upstream implementation copied.
+through the native slice package; no upstream implementation copied.
 
 -/
 
@@ -29,7 +29,7 @@ open scoped Topology
 
 variable {ξ : Fin 4 → ℂ} {W : Set Cfg}
 
-/-- The actual stabilizer action restricted to an invariant native slice. -/
+/-- The stabilizer action on the zero set in the slice, inside an invariant neighborhood `W`. -/
 def patchSliceAct
     (hW : ∀ γ ∈ stab ξ, ∀ C : Cfg, γ • C ∈ W ↔ C ∈ W)
     (γ : stab ξ) (s : sliceGerm ξ W) : sliceGerm ξ W :=
@@ -43,7 +43,7 @@ theorem continuous_patchSliceAct
   exact (((continuous_const_smul γ.1).comp
     (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _).subtype_mk _
 
-/-- Quotient openness holds on every invariant slice neighborhood. -/
+/-- The quotient map of the zero set in the slice is open, for every invariant `W`. -/
 theorem isOpenMap_sliceQuotMk
     (hW : ∀ γ ∈ stab ξ, ∀ C : Cfg, γ • C ∈ W ↔ C ∈ W) :
     IsOpenMap (Quotient.mk (stabSetoid ξ W)) := by
@@ -121,8 +121,8 @@ theorem exists_open_sliceQuot_patch (hξ : IsUnitPhase ξ)
   · exact Subtype.ext ((hfix ⟨γ,hγ⟩ hgp s.1 (hUV s.2)).symm.trans hast)
   · exact (hsep ⟨γ,hγ⟩ hgp s.1 s.2 t.1 t.2 hast).elim
 
-/-- Composing with the accepted native slice chart gives a patch in the
-actual unlabelled orbit space, not an auxiliary abstract group quotient. -/
+/-- Composing with the open embedding `sliceQuotMap` (hypothesis `hemb`) gives a patch in the
+quotient of the whole zero set of F by automorphisms and relabelings. -/
 theorem exists_open_unlabelled_patch (hξ : IsUnitPhase ξ)
     (hW : ∀ γ ∈ stab ξ, ∀ C : Cfg, γ • C ∈ W ↔ C ∈ W)
     (hemb : Topology.IsOpenEmbedding (sliceQuotMap ξ W))
@@ -135,8 +135,8 @@ theorem exists_open_unlabelled_patch (hξ : IsUnitPhase ξ)
   obtain ⟨U, hU, hp, hUV, hpatch⟩ := exists_open_sliceQuot_patch hξ hW p hV hfix
   exact ⟨U,hU,hp,hUV, hemb.comp hpatch⟩
 
-/-- The resulting patch is open in the actual optimal-code moduli space
-and homeomorphic to the native slice patch. Its image contains the code of
+/-- The resulting patch is open in the unlabeled space (`CodeModuli`) and homeomorphic to the
+patch in the zero set in the slice. Its image contains the code of
 `p`. No dimension statement is hidden in the definition of the patch. -/
 theorem exists_open_code_patch_homeomorph (hξ : IsUnitPhase ξ)
     (hW : ∀ γ ∈ stab ξ, ∀ C : Cfg, γ • C ∈ W ↔ C ∈ W)

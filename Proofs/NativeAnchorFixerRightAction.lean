@@ -8,12 +8,12 @@ public import NativeAnchorHermitianCommutant
 @[expose] public section
 
 /-!
-Actual native first-twelve-anchor fixers act by right multiplication on the
-hidden matrix sector. Trace, complement preservation, visible-input fixing and
-Hermitian-left commutation are derived, not public premises.
+Actual native first-twelve-anchor fixers act by right multiplication on the hidden
+component B. Trace, preservation of the orthogonal complement, visible-input fixing
+and Hermitian-left commutation are derived, not public premises.
 The trace, mixed-product, complement and commutant identities supply the action formula.
 This endpoint does not assert unitarity, determinant or full gauge topology.
-First-party composition of these exact native owners and pinned Mathlib APIs.
+First-party composition of these exact native modules and pinned Mathlib APIs.
 Thanks to their contributors. “If I have seen further it is by standing on the
 sholders of Giants.” — Isaac Newton, 1676.
 https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018

@@ -5,15 +5,15 @@ public import GPCode
 @[expose] public section
 
 noncomputable section
-/- Inline Mathlib-only finite matrix definitions; no restricted variations. -/
+/- The definitions for 3 by 3 matrices are in PairingDefinitions.lean. -/
 open scoped BigOperators Matrix.Norms.Elementwise
 noncomputable section
 namespace Option2StatementA3Matrix
 end Option2StatementA3Matrix
 
-/- Exact finite A5 anchor data extracted from selected A3/A5 sources.
-No phase assumptions are discarded: these formulas are defined at every phase;
-unit/good hypotheses remain in the native endpoint statements. -/
+/- The data of the four quartets are defined in PairingDefinitions.lean, at every parameter.
+Hypotheses on the parameter (coordinates of modulus one, nonresonance) stand in the
+theorems that need them. The data were extracted from selected A3/A5 sources. -/
 namespace Option2StatementA5Anchor
 open Glennie NativePolynomial CompactAlbert
 open UnitaryErrorBases.ComplexQuartet
@@ -32,9 +32,9 @@ end Anchor3
 
 end Option2StatementA5Anchor
 
-/- Exact quartet and anchored point constructors; requires A5AnchorDefinitions
- and the checked A3MatrixDefinitions. The Hermitian construction proofs are
- included rather than assumed. -/
+/- The points of the four quartets and the configurations containing quartet `H`
+ (`preCfg`) are defined in PairingDefinitions.lean, with the proofs that the
+ matrices used are Hermitian. -/
 namespace Option2StatementA5Anchor
 open Glennie NativePolynomial CompactAlbert
 open UnitaryErrorBases.ComplexQuartet

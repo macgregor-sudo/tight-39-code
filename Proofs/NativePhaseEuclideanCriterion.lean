@@ -7,8 +7,8 @@ public import SupportedStressCriterionV3
 
 @[expose] public section
 
-/-! The supported-stress criterion on the actual good-phase reduced residual.
-The Euclidean representation is used only for orthogonal Book blocks; the
+/-! The supported-stress criterion on the reduced residual at a good (nonresonant) phase.
+The Euclidean representation is used only for the four orthogonal coordinate triples; the
 original residual, nonlinear embedding and phase-dependent neighborhoods remain. -/
 set_option Elab.async false
 set_option maxRecDepth 8192
@@ -189,8 +189,8 @@ theorem criterion_field (i : Fin 4) (w : W i) (U : Set (EuclideanModel ξ))
     rw [EuclideanHStress.toBlocks_axis i p.2]
     exact ha (axisCoordinates i p) hp.2 (0,toBlocks n)
 
-/-- Local reduced bound and exact zero set, with no H/T, stress, cone or
-positivity hypothesis. Constants and neighborhoods may depend on the good phase. -/
+/-- Local reduced bound and exact zero set, with no hypothesis on the maps H and T,
+stress, cone or positivity. Constants and neighborhoods may depend on the good phase. -/
 theorem local_reduced_bound : ∃ r M : ℝ, 0 < r ∧ 0 < M ∧
     ∀ (c : Common ξ) (u : E), ‖c‖ < r → ‖u‖ < r →
       (coordinates (c,u),(0 : normalRange ξ)) ∈ (reducedPH hξ).source ∧

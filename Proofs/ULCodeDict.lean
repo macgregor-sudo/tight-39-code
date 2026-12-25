@@ -6,20 +6,20 @@ public import TCConsumer
 @[expose] public section
 
 /-!
-# The code-space dictionary 
+# The code-space dictionary
 
 The tight-code dictionary uses `TCConsumer` and `CodeFramePartition`.
 
-`tightLocus ⊆ Fin 39 → Fin 27 → ℝ` (accepted native upper coordinates, product topology): labelled
+`tightLocus ⊆ Fin 39 → Fin 27 → ℝ` (native upper coordinates, product topology): labeled
 39-point configurations whose points `codePoint C i = upperCoordinateEquiv.symm (C i)` are native
 pure points (`jordan p p = p`, `trace p = 1`) with distinct-pair overlap `inner (P i) (P j) ≤ 1/3`.
 
 * `mem_zeroSet_iff_frames`: the original zero configurations are exactly the configurations of
-  thirteen labelled native frames (`Glennie.Frame` on each label block `framePointIndex f ·`) with
-  cross-frame overlap `1/3`.
+  thirteen labeled native frames (`Glennie.Frame` on the labels `framePointIndex f ·` of each
+  frame `f`) with cross-frame overlap `1/3`.
 * derived, not assumed: `zeroSet ⊆ tightLocus`, distinctness of the 39 points, uniqueness of the frame
-  partition, and on `zeroSet` the zero-overlap relation is the literal block relation.
-* `CodeGroup = G × S₃₉` (`G` the native group pointwise, `S₃₉` all point relabellings
+  partition, and on `zeroSet` the partition relation `zeroRel` is `i / 3 = j / 3` (same frame).
+* `CodeGroup = G × S₃₉` (`G` the native group pointwise, `S₃₉` all point relabelings
   `e • C = C ∘ e⁻¹`) preserves `tightLocus`; `codeSetoid` is its orbit relation.
 -/
 
@@ -40,7 +40,7 @@ theorem codePoint_eq (C : Cfg) (i : Fin 39) : codePoint C i = fromUpperCoordinat
 private theorem uld_C_eq (C : Cfg) (i : Fin 39) : C i = upperCoordinates (codePoint C i) := by
   rw [codePoint_eq, upperCoordinates_fromUpperCoordinates]
 
-/-- Idempotency row block is native idempotency. -/
+/-- The idempotency equations of a point are native idempotency. -/
 private theorem uld_idem_iff (C : Cfg) (i : Fin 39) :
     CoordinateMaps.coordinateProduct (1 / 2 : ℝ) (C i) (C i) = C i ↔
       jordan (codePoint C i) (codePoint C i) = codePoint C i := by
@@ -52,20 +52,20 @@ private theorem uld_idem_iff (C : Cfg) (i : Fin 39) :
     rw [h]
 
 /-- Coordinate trace is native trace of the reconstructed point (same statement and proof as the
-private `group_coordTrace` of the accepted `GSGroup`). -/
+private `group_coordTrace` of `GSGroup`). -/
 private theorem uld_trace (v : Fin 27 → ℝ) :
     CoordinateMaps.coordinateTrace v = trace (fromUpperCoordinates v) := by
   rw [CoordinateMaps.coordinateTrace_apply]
   rfl
 
-/-- Pair rows are native trace pairings. -/
+/-- The overlap of two points in coordinates is their native trace pairing. -/
 private theorem uld_pairing (C : Cfg) (i j : Fin 39) :
     CoordinateMaps.coordinatePairing (C i) (C j) = inner (codePoint C i) (codePoint C j) := by
   rw [uld_C_eq C i, uld_C_eq C j,
     CoordinateMaps.coordinatePairing_upperCoordinates_eq_native_trace]
   rfl
 
-/-- Frame-sum row block is the native unit sum. -/
+/-- The frame-sum equations of a frame say that its three points sum to the unit. -/
 private theorem uld_sum_iff (C : Cfg) (f : Fin 13) :
     ∑ a : Fin 3, C (ConfigurationResiduals.framePointIndex f a) =
         (CoordinateMaps.coordinateUnit : Fin 27 → ℝ) ↔
@@ -123,7 +123,7 @@ private theorem uld_inner_frame {p : Fin 3 → Albert} (hp : Frame p) {a b : Fin
   rw [hp.orthogonal a b hab]
   simp [trace]
 
-/-- Labelled frames give pure points. -/
+/-- Labeled frames give pure points. -/
 private theorem uld_pure_of_frames (C : Cfg)
     (hfr : ∀ f : Fin 13, Frame fun a => codePoint C (ConfigurationResiduals.framePointIndex f a))
     (i : Fin 39) : IsPure (codePoint C i) := by
@@ -137,7 +137,7 @@ private theorem uld_pure_of_frames (C : Cfg)
     simp only [hi] at this
     exact this
 
-/-- Distinct labels in one literal block have zero overlap, given labelled frames. -/
+/-- Distinct labels in one frame (`i / 3 = j / 3`) have zero overlap, given labeled frames. -/
 private theorem uld_same_frame (C : Cfg)
     (hfr : ∀ f : Fin 13, Frame fun a => codePoint C (ConfigurationResiduals.framePointIndex f a))
     {i j : Fin 39} (hij : i ≠ j) (h : i.val / 3 = j.val / 3) :
@@ -157,7 +157,7 @@ private theorem uld_same_frame (C : Cfg)
   simp only [hi, hj] at this
   exact this
 
-/-- Same block of a frame decomposition: zero overlap. -/
+/-- Distinct points in the same frame of a frame decomposition have zero overlap. -/
 private theorem uld_same_block {C : Cfg} (e : Fin 39 ≃ Fin 13 × Fin 3)
     (he : ∀ h, Frame fun a => codePoint C (e.symm (h, a))) {i j : Fin 39} (hij : i ≠ j)
     (hb : (e i).1 = (e j).1) : inner (codePoint C i) (codePoint C j) = 0 := by
@@ -168,8 +168,8 @@ private theorem uld_same_block {C : Cfg} (e : Fin 39 ≃ Fin 13 × Fin 3)
   simp only [hi, hj] at h0
   exact h0
 
-/-- A point outside block `h` of a frame decomposition of a tight code has overlap `1/3` with
-every point of the block: the three overlaps lie in `{0, 1/3}` and sum to `trace = 1`. -/
+/-- A point outside frame `h` of a frame decomposition of a tight code has overlap `1/3` with
+every point of that frame: the three overlaps lie in `{0, 1/3}` and sum to `trace = 1`. -/
 private theorem uld_cross_block {C : Cfg} (hC : C ∈ tightLocus) (e : Fin 39 ≃ Fin 13 × Fin 3)
     (he : ∀ h, Frame fun a => codePoint C (e.symm (h, a))) (h : Fin 13) {j : Fin 39}
     (hj : (e j).1 ≠ h) (a : Fin 3) :
@@ -235,7 +235,7 @@ private theorem uld_inner_aut {A : CEnd} (hA : A ∈ autC) (x y : Albert) :
 
 /-! ## The dictionary -/
 
-/-- **Original zero configurations are thirteen labelled native frames with cross overlap `1/3`.** -/
+/-- **Original zero configurations are thirteen labeled native frames with cross overlap `1/3`.** -/
 theorem mem_zeroSet_iff_frames (C : Cfg) :
     C ∈ zeroSet ↔
       (∀ f : Fin 13, Frame fun a => codePoint C (ConfigurationResiduals.framePointIndex f a)) ∧
@@ -317,7 +317,7 @@ theorem tightLocus_injective {C : Cfg} (hC : C ∈ tightLocus) : Function.Inject
   rw [hij, inner_self_of_pure (hC.1 j)] at h
   norm_num at h
 
-/-- Derived uniqueness: any two frame decompositions of a tight code have the same blocks. -/
+/-- Derived uniqueness: any two frame decompositions of a tight code have the same frames. -/
 theorem frame_partition_unique {C : Cfg} (hC : C ∈ tightLocus) (e e' : Fin 39 ≃ Fin 13 × Fin 3)
     (he : ∀ h, Frame fun a => codePoint C (e.symm (h, a)))
     (he' : ∀ h, Frame fun a => codePoint C (e'.symm (h, a))) :
@@ -367,7 +367,7 @@ theorem codeAct_mem_tightLocus_iff (γ : CodeGroup) (C : Cfg) :
       rw [codeAct, hpt, hpt, uld_inner_aut hA]
       exact hov i' j' fun h => hij (by rw [h])
 
-/-- The unlabelled code relation. -/
+/-- The unlabeled code relation. -/
 def codeSetoid : Setoid tightLocus where
   r C C' := ∃ γ : CodeGroup, codeAct γ C = C'
   iseqv := by

@@ -48,8 +48,8 @@ theorem native_phase_shifted_upper_bound (u : NativePhaseTorus)
   exact ⟨c, fun N => (hc N).trans
     (native_phase_analytic_jet_length_bound u hgood hpivot (N+c))⟩
 
-/-- On the actual good-phase pivot locus, removing the four actual branch
-kernels leaves a colon quotient of Krull dimension at most 61. The top-colon
+/-- At good (nonresonant) phases where the selected minor is nonzero, removing the four actual
+branch kernels leaves a colon quotient of Krull dimension at most 61. The top-colon
 case is handled by its zero quotient; properness is not an assumption. -/
 theorem native_phase_colon_krullDim_le_sixty_one (u : NativePhaseTorus)
     (hgood : IsGoodPhase u.1) (hpivot : u ∈ nativePivotLocus) :

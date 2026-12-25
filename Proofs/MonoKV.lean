@@ -4,7 +4,7 @@ module
 
 @[expose] public section
 /-!
-# MONO kernel checker v2 (core Lean only; soundness in `MonoSound.lean`)
+# Kernel checker for leading monomials (core Lean only; soundness in `MonoSound.lean`)
 
 Data for one leading exponent: `kμ` (its key), `n` (row count), `N` (packed rows, 64-bit slots
 `w = s + 2^6·(v1 + 2^5·(v2 + 2^5·v3)) + 2^21·c`, variable code 31 = absent): the rows mean `c · x_{v1} x_{v2} x_{v3} · t_s`.

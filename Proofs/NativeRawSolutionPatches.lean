@@ -5,9 +5,9 @@ public import NativeUnlabelledDensePatches
 
 @[expose] public section
 
-/-! Genuine whole-solution open patches, accumulating at the native seed.
-Their labelled quotient images are open and are covered by the actual selected
-raw family. This closes the distinction between family-open and solution-open;
+/-! Genuine whole-solution open patches, accumulating at the base configuration at the
+phase. Their labeled quotient images are open and are covered by the actual selected raw family
+(before projection to the slice). This closes the distinction between family-open and solution-open;
 it does not yet identify those quotient patches with Euclidean ten-space.
  -/
 
@@ -66,7 +66,7 @@ theorem rawPoint_mem_zeroSet (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (H : Fi
   rw [nativeRealBranch_complex]
   exact fun r => branch_original_rows H ξ hξ r _
 
-/-- The labelled orbit quotient map is open on the entire native zero set. -/
+/-- The labeled orbit quotient map is open on the entire native zero set. -/
 theorem isOpenMap_labelledOrbitMk : IsOpenMap (Quotient.mk orbitSetoid) := by
   intro U hU
   apply (isQuotientMap_quotient_mk' (s := orbitSetoid)).isOpen_preimage.1
@@ -98,8 +98,8 @@ theorem isOpenMap_labelledOrbitMk : IsOpenMap (Quotient.mk orbitSetoid) := by
   exact hU.preimage (((continuous_const_smul ((g,1) : Big)).comp
     continuous_subtype_val).subtype_mk _)
 
-/-- Every ambient neighborhood of the good seed contains a nonempty open
-piece of the WHOLE original solution set contained in the actual raw family. -/
+/-- Every ambient neighborhood of the configuration `P(u)` contains a nonempty
+open piece of the WHOLE original solution set contained in the actual raw family. -/
 theorem native_open_solution_patches (u : NativePhaseTorus)
     (hgood : IsGoodPhase u.1) (hpivot : u ∈ nativePivotLocus) (H : Fin 4)
     {N : Set Cfg} (hN : N ∈ 𝓝 (literalCfg u.1)) :
@@ -154,7 +154,7 @@ theorem native_open_solution_patches (u : NativePhaseTorus)
       PartialAction.pack (rawPoint u.1 hgood.1 H a) - PartialAction.pack (literalCfg u.1) := ha
   exact (sub_left_injective he).symm
 
-/-- Genuine open labelled quotient patches accumulate at the native orbit;
+/-- Genuine open labeled quotient patches accumulate at the native orbit;
 every point in each patch is represented by the selected actual raw family. -/
 theorem native_open_labelled_quotient_patches (u : NativePhaseTorus)
     (hgood : IsGoodPhase u.1) (hpivot : u ∈ nativePivotLocus) (H : Fin 4)

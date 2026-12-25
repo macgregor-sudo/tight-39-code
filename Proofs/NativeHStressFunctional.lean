@@ -7,10 +7,10 @@ public import BookHTDifferential
 @[expose] public section
 
 /-!
-The twelve literal original-row covectors, packaged in the Book target with
+The twelve covectors h_{ia} at P(ξ_*), packaged as a map to the target of H, with
 its existing complex Euclidean block norms and outer Pi norm. Each component
-reuses the accepted continuous REAL-linear stressCovector. This does not
-identify its quadratic reproduction with Book H or assert native equilibrium.
+reuses the continuous REAL-linear stressCovector. This file does not prove
+that it reproduces the quadratic model H (`BookHT.H`), nor the equilibrium identities.
 The derivative transfer retains the exact remaining equilibrium and anchor
 matching premises and uses the actual originalF on all 39 by 27 coordinates.
 -/
@@ -32,7 +32,7 @@ theorem residualContraction_apply (q : RealResiduals) (i : Fin 4) (a : Fin 3) :
     residualContraction q i a = ∑ r : Fin 2184, weightC i a r * (q r : ℂ) :=
   stressCovector_apply (weightC i a) q
 
-/-- The accepted sparse-list formula retains its exact signs and conjugations. -/
+/-- The sparse-list formula retains its exact signs and conjugations. -/
 theorem residualContraction_apply_sparse (q : RealResiduals) (i : Fin 4) (a : Fin 3) :
     residualContraction q i a =
       ((hEntries i a).map fun e => e.2 * (q e.1 : ℂ)).sum := by

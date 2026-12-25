@@ -14,7 +14,7 @@ The native result uses the same fixed index maps, central constructors and all
 upper coordinates. Neither arbitrary matrices nor arbitrary phases are asserted
 to form valid states. Quotient analytic charts and immersion remain separate.
 First-party composition of existing definitions and pinned mathlib analytic
-APIs; no upstream proof copied. Imported owners retain their attribution.
+APIs; no upstream proof copied. Imported modules retain their attribution.
 Thanks to the contributors. “If I have seen further it is by standing on the
 sholders of Giants.” — Isaac Newton, 1676.
 https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
@@ -150,7 +150,7 @@ theorem nativeNormalizedFamilyExtension_eq (Q : Mat) (d : PhaseTriple) :
     nativeNormalizedFamilyExtension (Q, d.val) =
       centralArrayCoordinates (fun _ => false) (nativeThreeCycleArray Q d) := rfl
 
-/-- Exact representative binding to the frozen standard-quotient native family. -/
+/-- Exact representative binding to the standard-quotient native family. -/
 theorem nativeNormalizedFamilyExtension_mk (Q : StandardSpecialUnitary) (z : Circle × Circle) :
     nativeNormalizedFamilyExtension (Q.val, (phaseOfCircles z).val) =
       nativeNormalizedProjectiveFamily (QuotientGroup.mk Q, z) := rfl

@@ -17,7 +17,7 @@ open BookHT HTPhaseComplete NativePolynomial Matrix
 open scoped BigOperators
 
 /-- Actual original-row contracted quadratic, pulled back along the actual
-complexification of the raw Common56/BookReal24 native tangent matrix. -/
+complexification of the raw tangent matrix (52 orbit, 4 common, 24 transverse columns). -/
 def pulledbackQuadric {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ) (w : Fin 2184 → ℂ) : A6Polynomial :=
   ChainMid.linSubst (nativeComplexMatrix hξ) (equationAnnihilatorQuadric (nativeRows ξ) w)
 
@@ -69,7 +69,7 @@ private theorem realModel_sum {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ)
 
 set_option maxRecDepth 2000 in
 /-- The full natural stress hypothesis removes actual common directions.
-No desired polynomial/coefficient identity or H/T value is assumed. -/
+No desired polynomial/coefficient identity or value of the maps H and T is assumed. -/
 theorem realEval_pulledback_book_only {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ)
     (w : Fin 2184 → ℂ)
     (hann : (stressCovector w).comp (fderiv ℝ AnalyticDerivative.originalF (literalCfg ξ)) = 0)
@@ -85,7 +85,7 @@ theorem realEval_pulledback_book_only {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ
     (stressHessian_book_only hξ (stressCovector w) hann
       ((commonRealEquiv hξ).symm c).1 ((commonRealEquiv hξ).symm c).2 (bookRealEquiv.symm z))
 
-/-- Actual COMPLEX polynomial common56 deletion, from the unchanged original
+/-- Deletion of the 56 orbit and common variables in the complex polynomial, from the original
 rows and actual raw matrix; the only stress premise is full derivative annihilation. -/
 theorem pulledbackQuadric_deleteCommon {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ)
     (w : Fin 2184 → ℂ)

@@ -4,19 +4,20 @@ public import NativeExactCKMAllG
 public import NativeConfigurationIdealEquality
 
 /-!
-# The original F polynomials at the literal CKM point
+# The original F polynomials at the configuration P(ξ_*)
 
 Every original G generator vanishes by `ExactCKMAllG.all_gRow_eval_zero`.
-The accepted equality of the literal F and G polynomial ideals, at exactly
+The equality of the literal F and G polynomial ideals, at exactly
 `h = 1/2` and `t = 1/3`, transfers that common zero to every original F
 generator. No F coefficient, point coordinate, or row-numbering convention
 is replaced, and no geometric conclusion is inferred here.
 
-This is first-party composition of accepted project theorems. Imported
-native/model and mathlib notices remain with their source owners. Thanks to
+This is first-party composition of project theorems. Imported
+native/model and mathlib notices remain with their source modules. Thanks to
 the CKM construction and Lean contributors. “If I have seen further it is
 by standing on the sholders of Giants.” — Isaac Newton, letter to Robert
-Hooke, 1676. No release license is selected here.
+Hooke, 1676.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 @[expose] public section
@@ -28,8 +29,8 @@ open NativePolynomial.ConfigurationResiduals
 open QuadraticCertificate.ExactCKMConfiguration
 open MvPolynomial
 
-/-- Every one of the 2,184 originally numbered F polynomials vanishes at the
-same literal CKM configuration, with the original coefficients. -/
+/-- Every one of the 2,184 originally numbered F polynomials vanishes at the configuration
+P(ξ_*), ξ_* the rational base parameter (`exactPhases`), with the original coefficients. -/
 theorem all_fRow_eval_zero (r : Fin 2184) :
     MvPolynomial.eval pointCoordinates
       (fRow (1/2 : ℝ) (1/3 : ℝ) r) = 0 := by
@@ -42,7 +43,7 @@ theorem all_fRow_eval_zero (r : Fin 2184) :
   exact hker (fRow_mem_gSpan (1/2 : ℝ) (1/3 : ℝ)
     (by norm_num) (by norm_num) r)
 
-/-- Identical original F evaluations reject the changed value one. -/
+/-- In particular the value is not 1 (a sanity check). -/
 theorem all_fRow_changed_value_control (r : Fin 2184) :
     MvPolynomial.eval pointCoordinates
       (fRow (1/2 : ℝ) (1/3 : ℝ) r) ≠ 1 := by

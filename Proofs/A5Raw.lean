@@ -6,16 +6,17 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 @[expose] public section
 
 /-!
-# The raw simultaneous chart, raw germs and descent to the slice (piece RAW)
+# The raw simultaneous chart, raw germs and descent to the slice
 
-Near `P` the group/slice chart `slicePH : derC × N → Cfg` is an analytic product chart, and the raw
-families are `G`-saturated: `rawMap62 H` (and the full seventy-parameter `rawMap H`, whose extra
-right-gauge directions are absorbed by `nativeRightMultiply`) has the same germ as
-`slicePH (derC-small × M_H)`. Composing `slicePH` with `id × Φ_slice` and the linear identification
-`derC × ℝ⁴ ≃ ℝ⁵⁶` (`finrank_derC = 52`) gives the raw chart `ℝ⁵⁶ × (ℝ⁶)⁴ × ℝ⁹⁷³ → Cfg`. The slice
-family germ is the raw family germ intersected with the slice, and every raw family point near `P` is
-`G`-related to a point of the slice germ (the labelled quotient statement, through the group/slice
-package's open embedding `sliceToOrbit`).
+"Raw" means before projection to the slice. Near `P` the group/slice chart
+`slicePH : derC × N → Cfg` is an analytic product chart, and the raw families are `G`-saturated:
+`rawMap62 H` (and the full seventy-parameter `rawMap H`, whose extra right-gauge directions are
+absorbed by `nativeRightMultiply`) has the same germ as `slicePH (derC-small × M_H)`. Composing
+`slicePH` with `id × Φ_slice` and the linear identification `derC × ℝ⁴ ≃ ℝ⁵⁶` (`finrank_derC = 52`)
+gives the raw chart `ℝ⁵⁶ × (ℝ⁶)⁴ × ℝ⁹⁷³ → Cfg`. The slice family germ is the raw family germ
+intersected with the slice, and every raw family point near `P` is `G`-related to a point of the
+slice germ (the labeled quotient statement, through the group/slice package's open embedding
+`sliceToOrbit`).
 -/
 
 noncomputable section
@@ -337,7 +338,8 @@ private theorem raw_comb_zero (ξ₀ : Fin 4 → ℂ) :
 
 /-! ## The right gauge is absorbed by the group -/
 
-/-- The accepted right action fixes the quartet points and acts on the hidden points as `hW` says. -/
+/-- The right action `nativeRightMultiply` fixes the quartet points and acts on the others as `hW`
+says. -/
 private theorem raw_nRM_stdAnchored (q : Fin 4 → Fin 3 → {a : TitsComplexMatrix // a.IsHermitian})
     (W W' : Family) (Z : TitsComplexMatrix)
     (hW : ∀ (k : ℕ) (l : Label), nativeRightMultiply Z (nativeComplementaryPoint
@@ -350,7 +352,7 @@ private theorem raw_nRM_stdAnchored (q : Fin 4 → Fin 3 → {a : TitsComplexMat
   · exact nativeRightMultiply_includeHermitianMatrix _ _
   · exact hW _ _
 
-/-- Right multiplication by `hᴴ` moves the hidden matrices of `h₁ = 1` to those of `h`. -/
+/-- Right multiplication by `hᴴ` moves the components `B` for `h₁ = 1` to those for `h`. -/
 private theorem raw_hid_right (ξ₀ : Fin 4 → ℂ) (H : Fin 4) (g : Mat) (h₁ h : TitsComplexMatrix)
     (hh₁ : h₁ = 1) (d : PhaseTriple) (k : ℕ) (l : Label) :
     nativeRightMultiply hᴴ (nativeComplementaryPoint
@@ -647,7 +649,7 @@ theorem sliceCommon_germ_eq_raw_inter_slice {ξ₀ : Fin 4 → ℂ} (hξ : IsGoo
   obtain ⟨Φs, -, -, -, -, hcom, -, -⟩ := exists_slice_chart hξ
   exact raw_germ_slice hξ.1 (raw_comb_cont hξ.1) (raw_comb_zero ξ₀) hcom
 
-/-- Labelled quotient: the raw family descends to its slice germ (inside the group/slice package's
+/-- Labeled quotient: the raw family descends to its slice germ (inside the group/slice package's
 open embedding of slice germs into the orbit space). -/
 theorem rawFamily_descends {ξ₀ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ₀) (H : Fin 4) :
     ∃ W : Set Cfg, IsOpen W ∧ literalCfg ξ₀ ∈ W ∧ Topology.IsOpenEmbedding (sliceToOrbit ξ₀ W) ∧

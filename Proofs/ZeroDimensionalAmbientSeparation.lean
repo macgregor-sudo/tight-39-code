@@ -3,7 +3,7 @@ public import ClosedStratumSeparation
 
 /-! Ambient partitions avoiding an arbitrary zero-dimensional subspace. The
 subspace need not be closed, and the resulting open sets need not have disjoint
-closures. This is the separation input for the successor dimension argument. -/
+closures. This is the separation input for the induction step for small inductive dimension. -/
 @[expose] public section
 noncomputable section
 namespace SmallInductiveClosedSum

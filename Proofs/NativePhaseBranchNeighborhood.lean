@@ -5,7 +5,7 @@ public import NativePhaseSheetMultiplier
 @[expose] public section
 
 /-!
-# Pointwise native complex sheet isolation
+# Pointwise isolation of each complex sheet, the germ of one of the four families
 
 The original polynomial residual ideal is used without radicalization.
 Analytic germ identities are transferred to an actual neighborhood, with a

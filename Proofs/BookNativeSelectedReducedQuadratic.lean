@@ -6,7 +6,9 @@ public import NativeTEquilibriumEndpoint
 
 @[expose] public section
 
-/-! Literal H/T row covectors, actual equilibrium, and an exact reproduction-only assembly boundary. -/
+/-! The covectors `h` and `t`; their equilibrium identities (each annihilates the derivative of `F`
+at `P(ξ_*)`); and the zero set of the quadratic part, assuming only the two reproduction identities
+`h(F(P + Vu)) = H(u)` and `t(F(P + Vu)) = T(u)`. -/
 set_option Elab.async false
 set_option maxRecDepth 8192
 noncomputable section

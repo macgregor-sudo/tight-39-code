@@ -7,9 +7,9 @@ public import NativeExactCKMHiddenCross
 @[expose] public section
 
 /-!
-Every original G cross equation at the unchanged raw CKM point.
-An increasing original frame pair is either shared/shared, shared/hidden,
-or hidden/hidden, where shared labels are0..3 and hidden labels are4..12.
+Every original G cross equation at the configuration P(ξ_*) (`exactPhases`).
+Of the two frames of an increasing pair, both, one or neither lies in quartet 0,
+where quartet 0 consists of frames 0–3 and the other nine frames are 4–12.
 The existing equation theorems cover54,324,324 rows respectively. This
 module only joins those cases, retaining the exact original pair and all
 outcome labels, coefficients, point coordinates and row numbering.
@@ -18,13 +18,14 @@ There is no new native/phase calculation and no supplied equation premise.
 All702 cross rows are concluded; the other GLabel families and the full
 3159-row solution remain separate. First-party theorem composition only,
 with no copied proof body or novelty claim. Inherited native/mathlib
-Apache-2.0 provenance remains in the imported owners, including
+Apache-2.0 provenance remains in the imported modules, including
 https://github.com/macgregor-sudo/compact-albert-recognition at
 40d3b344180d9ddb78aaa2876873377c1e631515; mathlib
 065356127b1dc0016f66b7283ce0ce2c4055aa55, Lean4.35.0-rc2.
 Thanks to their contributors and the original CKM construction.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac
-Newton, letter to Robert Hooke,1676. No release license is selected here.
+Newton, letter to Robert Hooke,1676.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 noncomputable section
@@ -66,7 +67,7 @@ theorem all_cross_value_zero (fg : Pair 13) (a b : Fin 3) :
   rw [gRow_eval] at h
   exact h
 
-/-- The same original polynomial evaluation rejects the changed value1. -/
+/-- In particular the value is not 1 (a sanity check). -/
 theorem all_cross_changed_value_control (fg : Pair 13) (a b : Fin 3) :
     MvPolynomial.eval pointCoordinates
       (NativePolynomial.ConfigurationResiduals.gRow (1/2 : ℝ) (1/3 : ℝ)

@@ -1,8 +1,9 @@
 /-
-First-party isolated Noetherian transfer prototype, 2026-10-23.
-No outgoing project license is selected here. The sole Noetherian input is the
-source-proved SCV finite-coordinate theorem imported below, including its actual
-analytic Weierstrass proof closure. No unproved instance or comparison axiom.
+First-party transfer of Noetherianity.
+License: Apache-2.0, as declared for this package in formalization.yaml.
+The sole Noetherian input is the
+finite-coordinate theorem of Proofs/SeveralComplexVariables (SCV) imported below, including its
+actual analytic Weierstrass proof closure. No unproved instance or comparison axiom.
 -/
 module
 
@@ -15,7 +16,7 @@ namespace ConvergentGermSCVBridge
 
 open ConvergentResidualJets
 
-/-- Noetherianity of the unchanged accepted analytic-representative germ ring. -/
+/-- Noetherianity of the unchanged analytic-representative germ ring. -/
 theorem germRing_isNoetherianRing (n : ℕ) : IsNoetherianRing (GermRing n) := by
   letI : IsNoetherianRing
       (SeveralComplexVariables.AnalyticGerm ℂ (0 : Fin n → ℂ)) :=

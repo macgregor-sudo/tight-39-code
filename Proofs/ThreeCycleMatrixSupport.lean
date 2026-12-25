@@ -10,9 +10,11 @@ import all FourierTransport
 The matrices here are the original shift, clock and phaseMatrix. In particular,
 shift sends e_j to e_(j+1). The trace-support identity holds for arbitrary
 matrices; no restriction on the ambient variation or its support is assumed.
-Mathematical source: MASTER.md §6.4, equations (6.5)–(6.6).
+Mathematical source: Appendix B of the paper, the equations for the oriented
+pairs (b, b+1).
 Original first-party proofs, importing the existing pinned mathlib APIs.
-No upstream implementation is copied and no release license is assigned.
+No upstream implementation is copied.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 @[expose] public section
@@ -61,7 +63,7 @@ lemma mul_weightedShift_apply (M : Mat) (u : Index → ℂ) (i j : Index) :
 def offDiagonalCoordinates (M : Family) : ThreeCycleFourier.Coordinates :=
   fun a b k => M (a, b) k (k + 1)
 
-/-- The exact trace support giving equation (6.6), for every matrix family.
+/-- The exact trace support giving `pairEquation`, for every matrix family.
 Neither anti-Hermiticity nor vanishing diagonal entries are needed here. -/
 theorem cyclic_pair_trace (u : Index → Index → ℂ) (M : Family)
     (b a a' : Index) :

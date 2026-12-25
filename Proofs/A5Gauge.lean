@@ -5,7 +5,7 @@ public import A5Defs
 @[expose] public section
 
 /-!
-# Per-anchor gauge data at every phase (piece GAUGE)
+# Per-anchor gauge data at every phase
 
 Assembles A3's four bindings into the uniform A5 form: the binding transport and its inverse, the
 conjugation and shift compatibility, the full `form` with the hidden matrices written through
@@ -22,7 +22,7 @@ open scoped Matrix Topology
 
 namespace CKM.NativeFourFamily
 
-/-! ## Helpers (piece GAUGE) -/
+/-! ## Helpers -/
 
 private theorem gauge_isNativeAut_id :
     IsNativeAut (LinearMap.id : Glennie.Albert →ₗ[ℝ] Glennie.Albert) :=
@@ -94,7 +94,8 @@ theorem anchorRelabel_shift (H : Fin 4) (i : Fin 39) :
   | 2 => exact Anchor2.anchor2_shift_compat i
   | 3 => exact Anchor3.shift_compat3 i
 
-/-- The hidden family at `g = h = 1` and the anchor's phase triple is A3's hidden family. -/
+/-- Anchor 0: the hidden family at `g = h = 1` and the anchor's phase triple is A3's hidden family.
+The next three lemmas are the same statement for anchors 1, 2 and 3. -/
 private theorem gauge_hid0 {ξ : Fin 4 → ℂ} (hξ : IsUnitPhase ξ) :
     hidFamily ξ 0 1 1 (anchorTriple ξ hξ 0) = Anchor0.anchor0W ξ := by
   funext l

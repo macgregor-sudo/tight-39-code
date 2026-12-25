@@ -5,12 +5,12 @@ public import TitsProduct
 @[expose] public section
 
 /-!
-# Points of the configuration in Tits form (brief C3)
+# Points of the configuration in Tits form
 
-Non-anchor points `pt ι h t U Ut = Λ (t•1, t•U, t•Ut)` for a complexified
-special-unitary pair `UPair U Ut` (`U * Utᵀ = 1`, `adj U = Utᵀ`), anchors
-`anc ι h a = Λ (a, 0, 0)`.  Idempotency, trace, within-frame products, central
-sums and pairings, all over a generic ring with `2h = 1`, `3t = 1`.
+Points outside the quartet: `pt ι h t U Ut = Λ (t•1, t•U, t•Ut)` for a complexified
+special-unitary pair `UPair U Ut` (`U * Utᵀ = 1`, `adj U = Utᵀ`). Points of the quartet:
+`anc ι h a = Λ (a, 0, 0)`. Here `Λ` is `titsToNative`, from Tits triples to the 27 coordinates.
+Idempotency, trace, products in a frame, frame sums, pairings; any ring with `2h = 1`, `3t = 1`.
 -/
 
 namespace TitsS
@@ -93,18 +93,18 @@ theorem one : UPair (1 : M3 S) 1 := by
 
 end UPair
 
-/-! ### Tits triples of points and anchors -/
+/-! ### Tits triples of points outside and in the quartet -/
 
-/-- Tits triple of a non-anchor point. -/
+/-- Tits triple of a point outside the quartet. -/
 def ptTits (t : S) (U Ut : M3 S) : Tits S := (t • (1 : M3 S), t • U, t • Ut)
 
-/-- Native coordinates of a non-anchor point. -/
+/-- Native coordinates of a point outside the quartet. -/
 def pt (h t : S) (U Ut : M3 S) : Fin 27 → S := titsToNative ι h (ptTits t U Ut)
 
-/-- Tits triple of an anchor. -/
+/-- Tits triple of a point of the quartet. -/
 def ancTits (a : M3 S) : Tits S := (a, 0, 0)
 
-/-- Native coordinates of an anchor. -/
+/-- Native coordinates of a point of the quartet. -/
 def anc (h : S) (a : M3 S) : Fin 27 → S := titsToNative ι h (ancTits a)
 
 section TitsLevel

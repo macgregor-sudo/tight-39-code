@@ -12,8 +12,8 @@ open PolynomialJets NativePolynomial NativePolynomial.ConfigurationResiduals Qua
 open QuarticCertificate.PipelineNaturality
 open CKM.NativeFirstOrder QuadraticCertificate.ExactCKMConfiguration
 
-/-- The actual third constant, mapped from Q12 only to a target ring admitting
-such a map. No map from Q12 to the finite residue field is used. -/
+/-- The actual third constant, mapped from Q12, the field ℚ(i, √3), only to a target
+ring admitting such a map. No map from Q12 to the finite residue field is used. -/
 def thirdQ12 : Q12 := Q12.lit 1 0 0 0 3
 
 /-- The generic finite phase Jacobian of every original translated row. -/
@@ -41,7 +41,7 @@ theorem nativeJ_apply (ξ : Fin 4 → ℂ) (r : Fin 2184) (c : Fin 1053) :
 theorem toComplex_third : Q12.toComplex thirdQ12 = 1/3 := by
   simp [thirdQ12, Q12.toComplex_lit]
 
-/-- The frozen phi_bridge binds ALL2184 rows and ALL1053 columns at every unit
+/-- The phi_bridge binds ALL2184 rows and ALL1053 columns at every unit
 phase to the actual literal native configuration. -/
 theorem J_native (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) :
     J Q12.toComplex (Uph ξ hξ) = nativeJ ξ := by
@@ -56,7 +56,7 @@ theorem referencePoint_complex :
     (fun v : Fin 1053 => Q12.toComplex (baseQ12 v)) = FourSheets.PointBridge.P :=
   pIntegralToComplex_pointPIntegral
 
-/-- Explicit native reference binding, not an assumed equality of seed points. -/
+/-- Explicit native reference binding, not an assumed equality of base points. -/
 theorem nativeReferencePoint : FourSheets.PointBridge.P =
     (fun v => ((PartialAction.pack (literalCfg exactPhases) v : ℝ) : ℂ)) := by
   funext v

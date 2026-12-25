@@ -20,13 +20,15 @@ public import BookHTQuartic
 @[expose] public section
 
 /-!
-# H/T reproduction by one Kronecker evaluation per component (first-party consumer)
+# H/T reproduction by one Kronecker evaluation per component (first-party)
 
-Both target identities for every `z`, `i`, `a`, from the 24 kernel evaluations, the 24 bound
-checks, column sortedness and the Sidon property, through the accepted bridges
-`native_H_quadratic_variation` / `native_T_quadratic_variation`. The source-prepared consumers in
-`BookNativeHTTransfer` are proved there from the old reproduction family (they take no
-hypotheses), so their five statements are restated here from the new identities.
+The contractions of `originalF (bookBase + realV z)` with the covectors at the base parameter are
+the maps `H` and `T` of the paper (`BookHT.H`, `BookHT.T`), for every `z`, `i`, `a`. The proof uses
+the 24 kernel evaluations, the 24 bound checks, column sortedness and the Sidon property of the
+integer marks used as exponents (a sum of two marks determines the pair, `gol_sidon`), through the
+bridges `native_H_quadratic_variation` and `native_T_quadratic_variation`.
+The five statements at the end are restated from the earlier file `BookNativeHTTransfer` (not in
+this package), which proved them from an older reproduction family.
 -/
 
 set_option autoImplicit false

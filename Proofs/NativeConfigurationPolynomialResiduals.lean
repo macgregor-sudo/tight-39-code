@@ -24,8 +24,9 @@ polynomial evaluation agrees with the native Jordan product. Mathlib APIs are pi
 The actual native source is imported through the integer N chain from
 https://github.com/macgregor-sudo/compact-albert-recognition, commit
 40d3b344180d9ddb78aaa2876873377c1e631515. Existing Apache-2.0 notices and
-extraction provenance remain at THIRD_PARTY_NOTICES.md#native-albert-code. No outbound
-license choice or new Albert carrier is introduced.
+extraction provenance remain at THIRD_PARTY_NOTICES.md#native-albert-code.
+No new Albert carrier is introduced.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 Thanks to the native-model, Lean and mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac Newton, letter to Robert Hooke, 1676.
 Quotation source: https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
@@ -58,7 +59,8 @@ def framePointIndex (f : Fin 13) (a : Fin 3) : Fin 39 :=
 theorem framePointIndex_val (f : Fin 13) (a : Fin 3) :
     (framePointIndex f a).val = 3 * f.val + a.val := rfl
 
-/-- Complete original F residuals in the canonical typed order. -/
+/-- The 2184 equations F of the paper: idempotency (1053), traces (39), frame sums (351) and
+the overlaps of all 741 pairs of points, in the order of their labels. -/
 def fResidual (h t : R) : FLabel → MvPolynomial (Fin 1053) R
   | .inl (i, k) => idempotencyResidual (coordinateProduct (C h)) (point i) k
   | .inr (.inl i) => coordinateTrace (point i) - 1
@@ -68,7 +70,8 @@ def fResidual (h t : R) : FLabel → MvPolynomial (Fin 1053) R
       coordinatePairing (point ij.val.1) (point ij.val.2) -
         (if ij.val.1.val / 3 = ij.val.2.val / 3 then 0 else C t)
 
-/-- Complete original G residuals; withinPair retains label order. -/
+/-- The 3159 equations G: idempotency (1053) and frame sums (351) as in F, the products of two
+points of a frame (1053), and the 702 overlaps between frames; withinPair retains label order. -/
 def gResidual (h t : R) : GLabel → MvPolynomial (Fin 1053) R
   | .inl (i, k) => idempotencyResidual (coordinateProduct (C h)) (point i) k
   | .inr (.inl ((f, s), k)) =>
@@ -144,7 +147,7 @@ theorem gRow_cross (h t : R) (fg : Pair 13) (a b : Fin 3) :
   rw [gRow, ConfigurationResidualIndices.gRow_number]
   rfl
 
-/-- The actual first-frame sum row is the vector residual in the old identity. -/
+/-- The first-frame sum row is `frameSumResidual`, used in FrameResidualIdealIdentities. -/
 theorem fRow_firstSum (h t : R) (k : Fin 27) :
     fRow h t (fNumber (fSum 0 k)) =
       frameSumResidual coordinateUnit (point 0) (point 1) (point 2) k := by

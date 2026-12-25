@@ -2,7 +2,7 @@ module
 
 public import BookConjugationQ12
 
-/-! Exact first non-anchor quartet of the specified sheet0/E01 column. -/
+/-! Exact first non-anchor quartet of the specified `E01` column of quartet 0. -/
 
 @[expose] public section
 set_option Elab.async false

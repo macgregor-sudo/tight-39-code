@@ -9,7 +9,7 @@ public import Mathlib.Tactic.Positivity
 @[expose] public section
 
 /-!
-# Lane LIN: the packed-slot engine (generic, no data)
+# The packed-slot engine (generic, no data)
 
 A sparse list `l : List (ℕ × ℕ)` of `(key, value)` pairs is packed as `codeN W l = Σ v · 2^(W·key)`. If the total
 `totalN l = Σ v` is `< 2^W`, no slot overflows and slot `k` of the packed number is exactly `natSlot l k`

@@ -3,14 +3,14 @@ module
 public import NativeConfigurationJacobianDirectional
 
 /-!
-# Original G idempotency rows bind to the actual native differential
+# Idempotency rows of the 3159-equation system G (`gNumber`): the actual native differential
 
 The target matrix is the unchanged1053-column equationLinearMatrix of every
 translated numbered G residual. At the canonical gId(i,k) rows its action
 is the actual upper-coordinate projection of2*jordan(p_i,u_i)-u_i, where
 p_i and u_i are decoded through the existing native coordinate inverse.
 The original index maps, row numbers, tensor numerator and linear term remain
-owned by their accepted source modules. The scalar normalization2*h=1 is
+owned by their source modules. The scalar normalization2*h=1 is
 explicit. This binds the idempotency block only, not the remaining original
 within-frame, sum, cross-pair or F-row blocks.
 
@@ -20,8 +20,9 @@ compact-albert-recognition, https://github.com/macgregor-sudo/compact-albert-rec
 commit40d3b344180d9ddb78aaa2876873377c1e631515, and Mathlib,
 https://github.com/leanprover-community/mathlib4,
 commit065356127b1dc0016f66b7283ce0ce2c4055aa55, retain Apache-2.0 notices
-in their owners. No third-party proof is copied and no release license is
-assigned. Thanks to their contributors.
+in their modules. No third-party proof is copied.
+License: Apache-2.0, as declared for this package in formalization.yaml.
+Thanks to their contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke,1676.
 -/

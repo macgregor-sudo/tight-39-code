@@ -65,7 +65,7 @@ def Lg (ξ : Fin 4 → ℂ) : TitsComplexMatrix := !![0, 0, -(ξ 0)⁻¹; 0, ξ 
 /-- Right gauge factor `diag(−1, −B⁻¹, −A)`. -/
 def Rg (ξ : Fin 4 → ℂ) : TitsComplexMatrix := Matrix.diagonal ![-1, -(ξ 1)⁻¹, -(ξ 0)]
 
-/-- Hidden label `(group, s)` to monomial label `(clock, shift)`. -/
+/-- Label `(g, s)` of standard frame `4 + 3g + s` to monomial label `(clock, shift)`. -/
 def sigma1 : Label ≃ Label where
   toFun p := if p.1 = 2 then (-p.2, 2) else (p.2, p.1)
   invFun p := if p.2 = 2 then (2, -p.1) else (p.2, p.1)
@@ -196,9 +196,10 @@ theorem hidden_frames_C (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (s t : Phase
       star_pow, star_char, sC, sD] <;>
     cube_close
 
-/-! ## The gauge image is a unitary error basis of the accepted dimension -/
+/-! ## The gauge image is a unitary error basis with first-order dimension `18 + 2r` -/
 
-/-- A two-sided unitary gauge image (with determinant-one product) of a UEB is a UEB. -/
+/-- A two-sided unitary gauge image (with determinant-one product) of a unitary error
+basis is a unitary error basis. -/
 theorem ueb_of_gauge (U : Family) (hU : IsUnitaryErrorBasis U) (L R : Mat)
     (hL : L.conjTranspose * L = 1) (hR : R * R.conjTranspose = 1) (hdet : L.det * R.det = 1)
     (σ : Label ≃ Label) : IsUnitaryErrorBasis (fun p => L * U (σ p) * R) := by

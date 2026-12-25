@@ -3,9 +3,9 @@ module
 public import NativeTrialityPeirce
 
 /-!
-# Every native Jordan derivation is trace-free, skew and kills the unit
+# Every native Jordan derivation has trace-zero values, is skew and kills the unit
 
-For every real Jordan derivation `D` of the actual native Albert algebra (MASTER §6.6, first paragraph):
+For every real Jordan derivation `D` of the native Albert algebra:
 
 * `tr (D x) = 0`: the coordinate trace of Jordan left multiplication is `Tr_{End J} L_x = 9 tr x`, and
   `[D, L_x] = L_{D x}` has trace zero;

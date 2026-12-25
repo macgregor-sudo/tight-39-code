@@ -8,8 +8,8 @@ public import NativeIncludedQuartetReadouts
 Exact common-right normalization on the actual Fin9 TitsComplexMatrix arrays.
 Every SU3 array has zeroth value I after U_i↦U_i U_0†; the algebraic fibres
 are precisely common-right SU3 orbits, with unique explicit parameter U_0† V_0.
-No quotient framework, topology, embedding, reindexing or full A2 is asserted.
-First-party composition of the accepted actual matrix carrier and pinned
+No quotient framework, topology, embedding, reindexing or normalized family is asserted.
+First-party composition of the actual matrix carrier and pinned
 Mathlib matrix/unitary/adjoint APIs (065356127b1dc0016f66b7283ce0ce2c4055aa55).
 Thanks to their contributors. “If I have seen further it is by standing on the
 sholders of Giants.” — Isaac Newton, 1676.

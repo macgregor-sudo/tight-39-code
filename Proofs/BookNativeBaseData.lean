@@ -3,11 +3,11 @@ module
 public import PointQ12Bridge
 
 /-!
-Exact first-party Book D1 point transcription, 39 rows × 27 original coordinates.
-Source SHA256: 159e4d5592ff4610a4c16d250d9ad3cf39ca039a52116138467c87eb56eed0a2.
-Each D1 rational four-tuple is represented by Q12.lit using its least common
-positive denominator. Order remains v = 27*i+k; no permutation, rescaling,
-conjugation or replacement by the accepted seed occurs in these definitions.
+First-party table of the configuration `P(ξ_*)` at the base parameter
+`ξ_*` (`exactPhases`), 39 rows × 27 original coordinates.
+Each rational four-tuple is an element of `Q12`, the field `ℚ(i, √3)`, written by Q12.lit using its
+least common positive denominator. Order remains v = 27*i+k; no permutation, rescaling,
+conjugation or replacement by `originalSeed` occurs in these definitions.
 The row equalities below identify the coefficients with the native table.
 -/
 
@@ -112,7 +112,7 @@ theorem bookPointQ12_eq (i : Fin 39) (k : Fin 27) :
     bookPointQ12 i k = FourSheets.PointQ12.pointQ12 i k := by
   simp only [bookPointQ12, FourSheets.PointQ12.pointQ12, bookRows_eq]
 
-/-- Original point-first1053 packing, with quotient and remainder by27. -/
+/-- Original point-first packing of the 1053 coordinates, with quotient and remainder by 27. -/
 def bookQ12 (v : Fin 1053) : Q12 :=
   bookPointQ12 (Fin.divNat (n := 27) v) (Fin.modNat (m := 39) v)
 

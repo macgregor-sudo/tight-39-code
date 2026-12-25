@@ -13,7 +13,7 @@ The existing SU3 subtype topology and literal constraint
 kernel are retained. Neighborhoods are chosen from proved local membership and
 recovery statements. The inverse outside the valid parameter neighborhood is
 irrelevant to the partial homeomorphism. No atlas or quotient immersion is claimed.
-First-party assembly using imported owners and pinned mathlib APIs; no upstream
+First-party assembly using imported modules and pinned mathlib APIs; no upstream
 proof body copied. Thanks to the contributors. “If I have seen further it is by
 standing on the sholders of Giants.” — Isaac Newton, 1676.
 https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
@@ -182,7 +182,7 @@ theorem specialUnitaryToIdentityHomeomorph_apply_self (Q₀ : StandardSpecialUni
     specialUnitaryToIdentityHomeomorph Q₀ Q₀ = 1 :=
   Subtype.ext (specialUnitaryLeftTranslation_apply_self Q₀)
 
-/-- Genuine local charts at every actual standard SU3 matrix. -/
+/-- Local charts at every matrix of the standard SU(3). -/
 def specialUnitaryLocalChart (Q₀ : StandardSpecialUnitary) :
     OpenPartialHomeomorph StandardSpecialUnitary ConstraintTangent :=
   (specialUnitaryToIdentityHomeomorph Q₀).transOpenPartialHomeomorph specialUnitaryIdentityChart

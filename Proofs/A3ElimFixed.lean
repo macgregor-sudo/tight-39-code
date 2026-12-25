@@ -57,7 +57,7 @@ theorem frame_cases (f : Fin 13) :
 theorem point_cases (i : Fin 39) : ∃ f a, i = framePointIndex f a :=
   ⟨⟨i.val / 3, by omega⟩, ⟨i.val % 3, by omega⟩, Fin.ext (by rw [framePointIndex_val]; simp; omega)⟩
 
-/-- A labelled family assembled from quartet and hidden-frame data, in the `stdAnchored` order. -/
+/-- A labeled family assembled from quartet and hidden-frame data, in the `stdAnchored` order. -/
 def assemble {X : Type*} (Fq : Fin 4 → Fin 3 → X) (Fh : UnitaryErrorBases.Label → Fin 3 → X)
     (i : Fin 39) : X :=
   if h : i.val < 12 then Fq ⟨i.val / 3, by omega⟩ ⟨i.val % 3, by omega⟩

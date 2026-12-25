@@ -10,13 +10,13 @@ public import NativeNormalizedProjectiveFamily
 # Analytic differential immersion of the actual descended normalized native family
 
 The domain is the literal standard SU3 center quotient
-times the unchanged PhaseTriple. The map is the frozen projective native family
+times the unchanged PhaseTriple. The map is the projective native family
 through its exact phase homeomorphism. Its chart expression equals the already
 proved representative chart expression; no analytic lift, differential
 equivalence or immersion assumption is introduced. All Fin9/Fin3/Fin27 labels
 and the fixed forward native orientation are unchanged. This proves the
 differential-immersion predicate, not the stronger local-normal-form predicate.
-First-party composition of frozen owners and pinned APIs, no upstream proof
+First-party composition of modules and pinned APIs, no upstream proof
 body copied. Thanks to the contributors. “If I have seen further it is by
 standing on the sholders of Giants.” — Isaac Newton, 1676.
 https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
@@ -93,7 +93,7 @@ def descendedNormalizedParameterProjectiveHomeomorph :
     DescendedNormalizedParameter ≃ₜ (SpecialUnitaryCenterQuotient × (Circle × Circle)) :=
   (Homeomorph.refl SpecialUnitaryCenterQuotient).prodCongr phaseTripleHomeomorph
 
-/-- The actual frozen all-forward native family on the actual quotient and phase carrier. -/
+/-- The native family on the quotient and phase carrier, frames in the first of their two orders. -/
 def nativeNormalizedDescendedFamily (p : DescendedNormalizedParameter) :
     Fin 9 → Fin 3 → Fin 27 → ℝ :=
   nativeNormalizedProjectiveFamily (p.1, phaseTripleHomeomorph p.2)

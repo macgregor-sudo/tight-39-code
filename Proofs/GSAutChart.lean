@@ -22,7 +22,7 @@ product `m` (no associativity, commutativity or unit is assumed).
   **full** automorphism set near the identity, not a chosen family), and an inverse chart `inv`
   analytic on `W`.
 
-Route (MASTER §6.8, streamlined). Let `C` be a complement of `derOf m` (`Submodule.exists_isCompl`)
+Route. Let `C` be a complement of `derOf m` (`Submodule.exists_isCompl`)
 and `Ψ (D, c) = exp D * (1 + c)` on `derOf m × C`. Its strict derivative at `0` is
 `(D, c) ↦ D + c`, invertible since `derOf m ⊕ C = V →L[ℝ] V`; take its `OpenPartialHomeomorph`
 and analytic inverse (`analyticAt_toOpenPartialHomeomorph_symm`). If `g = Ψ (D, c)` is an
@@ -326,8 +326,9 @@ def autChart_oph {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Compl
     (hf : HasStrictFDerivAt f (e : E →L[ℝ] F) a) : OpenPartialHomeomorph E F :=
   hf.toOpenPartialHomeomorph f
 
-/-- **Identity chart of the full automorphism group.** Near the identity, the exponential of the
-derivations is a homeomorphism onto all of `autOf m`, with an analytic inverse. -/
+/-- **Exponential chart of the full automorphism group at the identity.** Near the identity, the
+exponential of the derivations is a homeomorphism onto all of `autOf m`, with an analytic inverse.
+-/
 theorem exists_expChart_local (m : V →L[ℝ] V →L[ℝ] V) :
     ∃ U : Set (derOf m), ∃ W : Set (V →L[ℝ] V), ∃ inv : (V →L[ℝ] V) → derOf m,
       IsOpen U ∧ (0 : derOf m) ∈ U ∧ IsOpen W ∧ (1 : V →L[ℝ] V) ∈ W ∧

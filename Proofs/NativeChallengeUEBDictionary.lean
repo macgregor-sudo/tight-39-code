@@ -8,7 +8,7 @@ public import NativePolynomialEvaluationStaged
 /-
 # The actual nine-frame dictionary in the existing Challenge UEB interface
 
-The exact Challenge definitions are imported from their single-owner
+The exact Challenge definitions are imported from their single
 extraction. Explicit matrix/label equivalences retain the ZMod indices and
 clock-first labels; the left/right Gram conversion uses the existing unitary
 group iff lemmas. The native endpoint composes the already proved actual
@@ -25,8 +25,8 @@ https://github.com/macgregor-sudo/compact-albert-recognition,
 commit 40d3b344180d9ddb78aaa2876873377c1e631515. Matrix/index APIs come from
 https://github.com/leanprover-community/mathlib4,
 commit 065356127b1dc0016f66b7283ce0ce2c4055aa55. No proof body is copied here.
-Thanks to those projects' contributors for the reused results; no release
-license is assigned to new first-party contributions.
+Thanks to those projects' contributors for the reused results.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac Newton, letter to Robert Hooke, 1676.
 Quotation source: https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
 -/
@@ -53,7 +53,7 @@ theorem challengeLabelEquiv_val (p : UnitaryErrorBases.Label) :
   change p.2.val + 3 * p.1.val = 3 * p.1.val + p.2.val
   exact Nat.add_comm _ _
 
-/-- Both index maps have the same orientation; there is no transpose or star. -/
+/-- Both index maps keep the same order of rows and columns; there is no transpose or star. -/
 def challengeMatrixEquiv : TitsComplexMatrix ≃ UnitaryErrorBases.Mat :=
   Matrix.reindex challengeMatrixIndexEquiv challengeMatrixIndexEquiv
 
@@ -105,7 +105,7 @@ theorem challengeFamilyOfNativeArray_nativeArrayOfChallengeFamily
   simp only [nativeArrayOfChallengeFamily, challengeFamilyOfNativeArray,
     Equiv.apply_symm_apply, Equiv.symm_apply_apply]
 
-/-- This is the existing IsUnitaryErrorBasis identifier, with its exact frozen
+/-- This is the existing IsUnitaryErrorBasis identifier, with its exact
 body. Every change of finite index and Gram convention is explicit. -/
 theorem challengeFamilyOfNativeArray_isUnitaryErrorBasis_iff
     (U : Fin 9 → TitsComplexMatrix) :
@@ -140,8 +140,8 @@ theorem challengeFamilyOfNativeArray_isUnitaryErrorBasis_iff
       rw [challengeMatrixEquiv_hilbertSchmidt_trace]
       exact horthogonal _ _ (fun h => hpq (challengeLabelEquiv.injective h))
 
-/-- The actual nine-frame dictionary now concludes the exact existing Challenge
-UEB predicate. Each frame's central or reverse order remains part of the witness. -/
+/-- The nine triples p r are frames, unbiased to quartet 0 and to each other, if and only if
+there is a unitary error basis whose central triples, in central or reverse order, are the p r. -/
 theorem native_nine_complementary_frames_iff_exists_challenge_UEB
     (p : Fin 9 → Fin 3 → Glennie.Albert) :
     ((∀ r : Fin 9, Glennie.Frame (p r)) ∧

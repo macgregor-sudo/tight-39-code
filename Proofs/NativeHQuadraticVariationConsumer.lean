@@ -5,9 +5,9 @@ public import NativeHBookQuadratic
 
 @[expose] public section
 
-/-! Closed native variation endpoint, with an explicit original-row homogeneous
-interpretation. Equality to the Book H model remains an unproved finite
-polynomial comparison; no assumption of that comparison enters these results. -/
+/-! The variation of the contracted residual, as a homogeneous quadratic form in
+the rows of F. Equality with the quadratic model H (`BookHT.H`) is not proved in
+this file and is not assumed; see `native_H_blocks_eq` in HTRouteKron. -/
 
 namespace Option2.NativeStress.NativeH.Reproduction
 
@@ -21,8 +21,8 @@ set_option maxRecDepth 8192
 noncomputable def nativeHQuadraticAlongRealV (z : BookHT.Blocks) : BookHT.Blocks :=
   fun i => WithLp.toLp 2 (fun a => homogeneousH i a (V (realCoordinates z)))
 
-/-- Actual residual variation at the source-bound Book point, for every Book
-block and all twelve frozen H components. No tangent or reproduction premise. -/
+/-- Residual variation at the configuration P(ξ_*), for all four triples z and all twelve
+covectors h_{ia}. No tangent or reproduction premise. -/
 theorem native_H_quadratic_variation (z : BookHT.Blocks) :
     residualContraction (Option2.NativeStress.originalF (bookBase+realV z)) =
       nativeHQuadraticAlongRealV z := by
@@ -35,7 +35,7 @@ theorem native_H_quadratic_variation (z : BookHT.Blocks) :
   rfl
 
 /-- The evaluator is the degree-two part of every original residual row after
-translation by the actual literal Book point, with the exact native half/third. -/
+translation by the configuration P(ξ_*), with the exact native half/third. -/
 theorem native_quadratic_original_rows (z : BookHT.Blocks) (i : Fin 4) (a : Fin 3) :
     nativeHQuadraticAlongRealV z i a =
       ∑ r : Fin 2184, weightC i a r * MvPolynomial.eval (V (realCoordinates z))
@@ -52,8 +52,8 @@ theorem native_quadratic_sparse_evaluator (z : BookHT.Blocks) (i : Fin 4) (a : F
         (pairWeight (by decide) (realCoordinates z)) :=
   (restrictionTree_evaluate i a (realCoordinates z)).symm
 
-/-- Precisely the remaining native-to-Book obligation, with the full residual
-and homogeneous forms proved equivalent rather than either one assumed. -/
+/-- The full residual reproduces H if and only if its homogeneous quadratic part does.
+Neither is assumed or proved here; see `native_H_blocks_eq` in HTRouteKron. -/
 theorem reproduction_iff_homogeneous (z : BookHT.Blocks) :
     residualContraction (Option2.NativeStress.originalF (bookBase+realV z)) = BookHT.H z ↔
       nativeHQuadraticAlongRealV z = BookHT.H z := by

@@ -5,10 +5,11 @@ public import HTKronEngine
 @[expose] public section
 
 /-!
-# The twelve H Kronecker evaluations (ENGINE, first-party)
+# The twelve H Kronecker evaluations (first-party)
 
 Each statement compares the exact `ℤ[i, √3]` value of the native evaluator (original weights,
-row shapes and eigencolumns) at the Golomb–Kronecker point with the Book value, by `decide +kernel`.
+row shapes and eigencolumns) at the Golomb–Kronecker point with the value of the paper's map
+`H` (`hBookValue`), by `decide +kernel`.
 -/
 
 set_option autoImplicit false

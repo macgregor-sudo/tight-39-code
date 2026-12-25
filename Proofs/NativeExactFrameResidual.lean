@@ -7,7 +7,7 @@ public import EFLiteral
 
 /-! Native original-residual control on the canonical exact-frame locus.
 All 2184 original rows, original half/third normalization and native coordinate
-sup norm are retained. No relabelling or residual-zero premise is introduced. -/
+sup norm are retained. No relabeling or residual-zero premise is introduced. -/
 set_option Elab.async false
 noncomputable section
 namespace CKM.NativeOverlapLossHook
@@ -16,7 +16,7 @@ open CKM.NativeExactFrameEnergy SupportedStress.NativeFrames
 open ConfigurationResiduals ConfigurationResidualIndices CoordinateMaps
 open Option2.NativeStress.AnalyticDerivative
 
-/-- The actual thirteen canonical labelled native frames. -/
+/-- The actual thirteen canonical labeled native frames. -/
 def ExactFrames (y : Cfg) : Prop :=
   ∀ h, Frame (framesOf literalLabel (codePoint y) h)
 
@@ -105,7 +105,7 @@ private theorem cross_pair_sq_le (y : Cfg) (ij : Pair 39)
   rw [he] at h
   exact h
 
-/-- Every original row is bounded by the actual squared cross defect. -/
+/-- The square of every equation of F is at most the sum of squared cross-frame deviations. -/
 theorem originalF_row_sq_le_cross_defect (y : Cfg) (hy : ExactFrames y) (r : Fin 2184) :
     (originalF y r)^2 ≤ D (framesOf literalLabel (codePoint y)) := by
   have hD : 0 ≤ D (framesOf literalLabel (codePoint y)) :=
@@ -128,7 +128,7 @@ theorem originalF_row_sq_le_cross_defect (y : Cfg) (hy : ExactFrames y) (r : Fin
     · rw [if_neg hb]
       exact cross_pair_sq_le y ij hb
 
-/-- The native finite-Pi sup norm satisfies the requested bound with b=1. -/
+/-- The square of the sup norm of F is at most the sum of squared cross-frame deviations. -/
 theorem originalF_norm_sq_le_cross_defect (y : Cfg) (hy : ExactFrames y) :
     ‖originalF y‖^2 ≤ D (framesOf literalLabel (codePoint y)) := by
   have hD : 0 ≤ D (framesOf literalLabel (codePoint y)) :=

@@ -7,8 +7,8 @@ public import NativeExactFrameStability
 @[expose] public section
 
 noncomputable section
-/- Compact definitions for the unchanged R and exact-frame hook endpoints.
-Uses the completed concrete A5 maps and intrinsic normal slice. -/
+/- The definitions used below for the real solution set near P(ξ), its sharp distance bound and
+the quartic loss bound near an orbit are in PairingDefinitions.lean. -/
 namespace Option2StatementR
 open CKM.NativeFirstOrder CKM.NativeTightCode CKM.NativeExactFrameEnergy
 open Option2StatementA5Raw Option2StatementA5Slice Option2StatementA5

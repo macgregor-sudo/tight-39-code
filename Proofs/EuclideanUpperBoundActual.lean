@@ -13,7 +13,7 @@ an unconditional small-inductive UPPER bound, not Euclidean normalization.
 noncomputable section
 namespace SmallInductiveEuclideanA7
 
-/-- Actual D2 discharges the metric finite closed-sum contract. -/
+/-- The closed-sum theorem `finite_closed_sum` proves the finite closed-sum hypothesis. -/
 theorem finiteClosedSumContract_proved : FiniteClosedSumContract := by
   intro X ι _ _ _ n F hF hdim hcover
   exact SmallInductiveClosedSum.finite_closed_sum n F hF hdim hcover

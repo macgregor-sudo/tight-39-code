@@ -1,15 +1,34 @@
 /-
+# Contents of this file
+
+The file joins several blocks, each with its own header and attribution, in this order.
+
+1. The pinned native model: octonions and the Albert algebra `Glennie.Albert`.
+2. The coordinate adapter: Hermitian matrices and the Tits coordinates.
+3. The octonion product in complex scalar and vector coordinates.
+4. The adjugate of a matrix through cross products of its rows.
+5. The hidden component of the native square.
+6. The visible component of the native square.
+7. The native product as the Tits product of pairs of matrices.
+8. Idempotents with visible component `I/3`.
+9. The conditions `U U* = I` and `det U = 1` for `U = 3 B`.
+10. The trace pairing and the scaled overlap of hidden components.
+11. The Fourier transport for the three-cycle and the twelve literal projectors of a quartet.
+12. The readouts of the literal quartet in the native model.
+
+The eight comments that follow describe, in this order, blocks 10, 9, 8, 7, 6, 5
+and 3, and blocks 1 and 2 together.
+-/
+
+/-
 # Actual native trace pairing and scaled hidden overlap
 
 Direct native trace-pairing identities retain the ordered products B Dᴴ and U Vᴴ.
 The metric formula is an inherited coordinate adapter, re-established for the
 actual native model. The literal twelve-projector quartet and its
-spanning/unbiasedness implication are separate results.
+spanning/unbiasedness implication are proved below in this file.
 
-Source ancestry includes the scaled-normalization source, SHA256
-2a612418cfb78394b0a465c3d37fd831f1c57fec4f6bdf81a1b4df17ef6dcd11.
-Modifications add first-party trace-pairing proofs while retaining its imports,
-normalizations and attribution. No new product or instance is introduced.
+The trace-pairing proofs are first-party. No new product or instance is introduced.
 -/
 
 /-
@@ -17,12 +36,9 @@ normalizations and attribution. No new product or instance is introduced.
 
 Polynomial normalization relates native idempotency to the explicit conjunction
 UU*=I and det(U)=1. This is not a bundled group-membership statement. Anchor
-unbiasedness and cubic recognition are separate results.
+unbiasedness is treated below in this file; cubic recognition is separate.
 
-Source ancestry includes the normalized-idempotency source, SHA256
-10d7565c0c1346c7352d6af940f5d2278f20180ef7aed956a4e76b6bcc6bf96b.
-Modifications add the first-party polynomial normalization argument, preserving
-the inherited imports, definitions and attribution.
+The polynomial normalization argument is first-party.
 -/
 
 /-
@@ -30,12 +46,9 @@ the inherited imports, definitions and attribution.
 
 The normalized idempotency calculation fixes the visible component to I/3.
 The determinant normalization U=3B and the derivation of a=I/3 from anchor
-unbiasedness are separate steps.
+unbiasedness are separate steps, proved below in this file.
 
-Source ancestry includes the native product source, SHA256
-42c708750245f9c2ae013bcaf5e79c7cd53d17ef1e0aeaaaefb0e404e8520dcb.
-Modifications add first-party normalized idempotency identities, retaining
-the inherited product, imports and attribution.
+The normalized idempotency identities are first-party.
 -/
 
 /-
@@ -46,39 +59,29 @@ product by real-linear coordinate adapters and polarization. This does not
 identify a cubic coefficient or establish an abstract second-Tits cubic-norm
 structure.
 
-Source ancestry includes the visible-square source, SHA256
-b97ab3d79a3bc2c087bd3ad25bb97abe7ed72a99331c40e161ebbc1e58dd2444.
-Modifications add the Tactic.Module import, independent matrix product,
-coordinate adapters and first-party polarization proof. Inherited source
-attribution and mathematical bodies are retained.
+The matrix product and the polarization proof are first-party. The attribution of the
+coordinate adapters appears below.
 -/
 
 /-
 # Actual native visible-square formula
 
-The visible component of the native square is computed separately from its
-hidden component. The hidden-square identity alone does not establish the
-visible formula, an independent cubic coefficient or the complete Tits product.
+For the pair (a,B) of a point, a is its visible and B its hidden component. The
+visible component of the square is computed separately. The hidden-square identity
+alone gives neither it, an independent cubic coefficient nor the full Tits product.
 
-Source ancestry includes the hidden-square source, SHA256
-e76c15f18c3d5136e86c48daa4cb6bd3d06807b254061ef5cad3b2bddc1749a3.
-Modifications add the Trace import and the first-party visible-component
-proofs. Inherited source bodies and complete attribution are retained.
+The visible-component proofs are first-party.
 -/
 
 /-
 # Native Tits hidden-square formula
 
-Cofactor identities give the hidden component of the native square. This step
-alone does not establish the visible component or the independent Tits product.
+Cofactor identities give the hidden component of the native square. The visible
+component and the full Tits product are proved further below in this file.
 
-Source ancestry includes the native, coordinate and octonion source at SHA256
-ed93bb965d39ad96de2e6f3b56ddd38c34a2015701d81df4a58e455bd8b427f4.
-Modifications remove its endpoint-report commands, hoist a Mathlib import,
-and append first-party cofactor and hidden-square proofs. Full inherited
-attribution appears below; its original relative references identify
-the historical experimental/coordinates assembly. Public source, license and
-body mappings are in THIRD_PARTY_NOTICES.md#native-albert-code.
+The cofactor and hidden-square proofs are first-party. Full inherited
+attribution of the native model, coordinates and octonion product appears below. Public source,
+license and body mappings are in THIRD_PARTY_NOTICES.md#native-albert-code.
 -/
 
 /-
@@ -86,8 +89,7 @@ body mappings are in THIRD_PARTY_NOTICES.md#native-albert-code.
 
 The classical octonion product is expressed in complex scalar/vector
 coordinates and the fixed Tits rows. The inherited native and coordinate
-bodies retain their original source headers; their relative license
-references identify experimental/coordinates.
+bodies retain their original source headers.
 
 Actual copied upstream source: https://github.com/macgregor-sudo/compact-albert-recognition
 commit 40d3b344180d9ddb78aaa2876873377c1e631515, Glennie/Native.lean,
@@ -581,7 +583,7 @@ the Lean and mathlib contributors, for the reusable formalization infrastructure
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac Newton, letter to Robert Hooke, 1676.
 Quotation source: https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
 Historical spelling is intentional. The upstream license identification does
-not assign a release license to all new contributions; see the ledger.
+not assign a release license to all new contributions; see THIRD_PARTY_NOTICES.md#native-albert-code.
 -/
 -- END COORDINATES ATTRIBUTION
 
@@ -849,7 +851,7 @@ the Lean and mathlib contributors, for their reusable definitions and results.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac Newton, letter to Robert Hooke, 1676.
 Quotation source: https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
 Historical spelling is intentional. Upstream license identification and the
-release-license status of new contributions are distinguished in the ledger.
+release-license status of new contributions are distinguished in THIRD_PARTY_NOTICES.md#native-albert-code.
 -/
 -- END COORDINATES ATTRIBUTION
 
@@ -861,7 +863,7 @@ Write `x = c + z₁ j + z₂ ℓ + z₃ (jℓ)`, with complex coefficients on th
 Since `i(jℓ) = -kℓ`, the last component is `x₆ - i x₇`. The following identities
 are proved directly from the actual compact Cayley–Dickson multiplication in
 `Glennie.Native`. They supply the eight-coordinate multiplication and pairing
-steps for the separate native-to-Tits product argument.
+steps for the native-to-Tits product argument below in this file.
 
 The formulas use a bilinear dot product and the usual oriented cross product;
 conjugations occur explicitly in each theorem. This is neither a replacement
@@ -1034,15 +1036,15 @@ end Matrix
 
 This proof uses the native, coordinate and octonion
 identities. It does not define a product by transport or assume a square law.
-The endpoint is the hidden component of the actual native square; independent
-Tits cubic/adjoint definitions and the visible square remain separate.
+The endpoint is the hidden component of the actual native square; the visible
+square is proved below, and Tits cubic/adjoint definitions remain separate.
 
 Mathematical provenance: McCrimmon, A Taste of Jordan Algebras (2004),
 II.4.5.3 pp.196–197 and C.4.4 p.495, second Tits construction with M3(C),
-conjugate-transpose involution, u=I and mu=1. The signed native row gauge is
-proved separately. The direct native derivation is in native-tits-square-next.md.
+conjugate-transpose involution, u=I and mu=1. The sign convention of the native
+rows is proved separately.
 
-Imported/adapted input provenance is retained in OctonionProduct and its
+Imported/adapted input provenance is retained in the OCTONION PRODUCT block and its
 coordinate dependencies: compact-albert-recognition commit
 40d3b344180d9ddb78aaa2876873377c1e631515, Apache-2.0 with its complete notice.
 The existing complexCross3 definition and proof endpoints are reused unchanged.
@@ -1160,11 +1162,10 @@ adjoint and full product statement remain separate formal compositions.
 
 Mathematical provenance: McCrimmon, A Taste of Jordan Algebras (2004),
 II.4.5.3 pp.196–197 and C.4.4 p.495, second Tits construction with M3(C),
-conjugate-transpose involution, u=I and mu=1. The native row gauge is B=-conj Z.
-The direct ordinary derivation and exact contract are recorded separately.
+conjugate-transpose involution, u=I and mu=1. The native row convention is B=-conj Z.
 
 The imported native/coordinate/octonion source attribution is retained in
-NativeTitsSquareComponents and its dependencies: compact-albert-recognition
+the NATIVETITSSQUARECOMPONENTS block and its dependencies: compact-albert-recognition
 commit 40d3b344180d9ddb78aaa2876873377c1e631515, Apache-2.0 with complete notice.
 The four adapters below consume existing proof endpoints and do not copy
 upstream proof bodies. Thanks to the compact-albert-recognition, Lean and
@@ -1279,11 +1280,10 @@ coordinate map. Cubic-norm certification is a separate target.
 
 The ordinary formula is the compact real second-Tits convention of
 McCrimmon, A Taste of Jordan Algebras (2004), II.4.5.3 pp.196–197 and
-C.4.4 p.495, at M3(C), conjugate transpose, u=I, mu=1. The signed gauge is
-B=-conj Z. The dedicated literature reviewer read the formula/scope in
-native-tits-square-next.md §11; this is not a novelty claim.
+C.4.4 p.495, at M3(C), conjugate transpose, u=I, mu=1. The sign convention is
+B=-conj Z. This is not a novelty claim.
 
-Inherited attribution is preserved in NativeTitsVisibleSquare and its
+Inherited attribution is preserved in the NATIVETITSVISIBLESQUARE block and its
 dependencies: compact-albert-recognition commit
 40d3b344180d9ddb78aaa2876873377c1e631515, Apache-2.0 with complete notice.
 All new adapters and proofs below are locally authored, not copied source.
@@ -1483,17 +1483,17 @@ end CompactAlbert
 /-
 # Actual native idempotency at visible component I/3
 
-Locally authored coordinate application of the passing native square/product
+Locally authored coordinate application of the native square/product
 dictionary. No new definition of purity is introduced: the endpoint uses
 Glennie.jordan x x = x. The reverse implication uses injectivity of the
-existing coordinate equivalences. Determinant normalization is separate.
+existing coordinate equivalences. Determinant normalization is proved below.
 
 This is the ordinary compact second-Tits square specialized at a=I/3;
 see McCrimmon, A Taste of Jordan Algebras (2004), II.4.5.3 pp.196–197 and
-C.4.4 p.495, at M3(C), conjugate transpose, u=I and mu=1. The normalized
-dictionary argument was already recorded in MASTER6.2. No novelty is claimed.
+C.4.4 p.495, at M3(C), conjugate transpose, u=I and mu=1. The argument
+is in the paper under "Coordinates relative to a quartet". No novelty is claimed.
 
-Inherited attribution remains in NativeTitsProduct and its input sources:
+Inherited attribution remains in the NATIVETITSPRODUCT block and its input sources:
 compact-albert-recognition commit 40d3b344180d9ddb78aaa2876873377c1e631515,
 Apache-2.0 with complete notice. These application proofs are first-party.
 Thanks to the compact-albert-recognition, Lean and mathlib contributors.
@@ -1649,17 +1649,17 @@ end CompactAlbert
 /-
 # Explicit scaled special-unitary conditions for actual native idempotents
 
-First-party normalization of the two passing B-row equations at visible I/3.
+First-party normalization of the two B-row equations at visible I/3.
 Matrix scalar multiplication is the existing entrywise action: U=(3:C)•B.
 The displayed UU*=I and det(U)=1 conjunction is a source-level condition,
 not a newly bundled group or an imported subgroup-membership theorem.
 
-This is the inherited compact second-Tits normalization in MASTER6.2, using
+This is the inherited compact second-Tits normalization, using
 McCrimmon, A Taste of Jordan Algebras (2004), II.4.5.3 pp.196–197 and
 C.4.4 p.495 at M3(C), conjugate transpose, u=I, mu=1. No novelty is claimed.
 The proof uses polynomial adjugate identities without an inverse assumption.
 
-Inherited source attribution remains in NativeTitsIdempotentThird and its
+Inherited source attribution remains in the NATIVETITSIDEMPOTENTTHIRD block and its
 dependencies: compact-albert-recognition commit
 40d3b344180d9ddb78aaa2876873377c1e631515, Apache-2.0 with complete notice.
 All normalization proof terms here are locally authored. Thanks to the
@@ -1739,9 +1739,9 @@ theorem tits_rows_iff_scaled_specialUnitary_conditions (B : TitsComplexMatrix) :
   · rintro ⟨hU, hdet⟩
     exact ⟨hU, (adjugate_conjTranspose_eq_iff_det_eq_one ((3 : ℂ) • B) hU).mpr hdet⟩
 
-/-- Actual native idempotency at visible I/3 is the explicit scaled
-special-unitary conjunction. The native trace-one conclusion is already
-proved in Stage A. Deriving visible I/3 from anchor unbiasedness is separate. -/
+/-- Actual native idempotency at visible I/3 is the explicit scaled special-unitary
+conjunction. Trace one is already proved in `native_trace_eq_one_of_visible_third`.
+Visible I/3 follows from anchor unbiasedness: `native_included_quartet_readouts_iff`. -/
 theorem native_idempotent_iff_scaled_specialUnitary_conditions (x : Glennie.Albert)
     (ha : hermitianMatrix (toTitsCoordinates x) =
       (1 / 3 : ℂ) • (1 : TitsComplexMatrix)) :
@@ -1778,9 +1778,9 @@ the actual native Jordan product and its ordinary unnormalized trace.
 
 The mathematical metric is inherited from compact-albert-recognition,
 commit 40d3b344180d9ddb78aaa2876873377c1e631515,
-Glennie/SectorModel.lean inner_sector_model, and the local source adapter
-SectorTitsProduct.lean inner_toTitsCoordinates. These first-party proofs
-re-establish that adapter directly from native_tits_product_pair; they copy
+Glennie/SectorModel.lean inner_sector_model, in the coordinates
+of `toTitsCoordinates`. These first-party proofs
+derive it directly from native_tits_product_pair; they copy
 no inherited proof body and make no novelty or duplicate result claim.
 The compact second-Tits convention is McCrimmon, A Taste of Jordan Algebras
 (2004), II.4.5.3 pp.196–197 and C.4.4 p.495, at M3(C), conjugate transpose,
@@ -1866,19 +1866,14 @@ end CompactAlbert
 #print axioms CompactAlbert.native_trace_jordan_eq_visible_pairing_of_hidden_eq_zero
 #print axioms CompactAlbert.native_trace_jordan_eq_scaled_overlap_of_visible_thirds
 
--- BEGIN PASSED LITERALQUARTETREADOUTS ASSEMBLY BODY
+-- BEGIN LITERALQUARTETREADOUTS ASSEMBLY BODY
 /-
-# Literal twelve-projector complex-linear reconstruction audit
+# Literal twelve-projector complex-linear reconstruction
 
-This isolated pure-matrix successor retains the exact passing Fourier audit,
-SHA256 15e459dccd45482330b49bd651e5e2990335eb1ff291463ae6b3039563098797,
-receipt1792684949172436000, except four explicitly added cached Matrix/FinCases
-imports. All existing declarations, proofs, attribution and twelve old axiom
-reports are unchanged. The existing omega/character are not redefined.
-The first-party literal quartet body and eight new type/axiom reports follow.
-This is NOT_RUN. Initial finite-proof heartbeat limits are explicitly2,000,000
-for phase trace, phase frame sum and reconstruction, with no native theorem or
-generic MUB hypothesis. Native binding/real-readout consequences are separate.
+The Fourier transport comes first, then the first-party literal quartet body, which uses the same
+omega and character. The finite proofs of the phase trace, phase frame sum and reconstruction set
+an explicit heartbeat limit of 2,000,000. No native theorem or
+generic MUB hypothesis is used. Native binding/real-readout consequences are separate.
 -/
 
 
@@ -1893,7 +1888,7 @@ restriction on the original variation.
 
 This module transports the actual cyclic pair equations to their Fourier
 recurrence. The matrix derivative bridge and the dimension count are separate.
-Mathematical source: the architecture manuscript, §6.4, equations (6.6)–(6.7).
+Source: equation (39) of the paper (Appendix B).
 All proofs below are original; this file imports mathlib rather than copying its
 implementation. Dependency: https://github.com/leanprover-community/mathlib4,
 commit 065356127b1dc0016f66b7283ce0ce2c4055aa55, Apache-2.0. The imports above
@@ -1989,7 +1984,7 @@ theorem forward_inverse (z : Coordinates) : forward (inverse z) = z := by
     ring_nf <;>
     simp only [omega_pow_four, omega_cube, omega_sq] <;> ring
 
-/-- Equation (6.6), for the oriented support pair `b, b+1`. -/
+/-- The pair equation (equation (39) of the paper), for the support pair `b, b+1`. -/
 def pairEquation (u : Index → Index → ℂ) (y : Coordinates)
     (b a a' : Index) : ℂ :=
   ∑ k, character ((a' - a) * k) *
@@ -2081,7 +2076,7 @@ theorem modeEquations_iff_recurrence (u : Index → Index → ℂ)
     field_simp [hu b beta]
     ring
 
-/-- Full transport of (6.6) to the phase recurrence, for every coordinate array. -/
+/-- Full transport of the pair equations to the recurrence, for every coordinate array. -/
 theorem pairEquations_iff_recurrence (u : Index → Index → ℂ)
     (hu : ∀ b k, u b k ≠ 0) (y : Coordinates) :
     (∀ b a a', pairEquation u y b a a' = 0) ↔
@@ -2123,7 +2118,7 @@ theorem phasePairEquations_iff_recurrence (d : Index → ℂ)
 
 end UnitaryErrorBases.ThreeCycleFourier
 
-/- This assembly retains the prototype verbatim and audits its exported proof dependencies. -/
+/- Axiom reports for the declarations above. -/
 #print axioms UnitaryErrorBases.ThreeCycleFourier.omega_sq
 #print axioms UnitaryErrorBases.ThreeCycleFourier.omega_cube
 #print axioms UnitaryErrorBases.ThreeCycleFourier.inverse_forward
@@ -2150,7 +2145,7 @@ Theorem2.4(i), and Klappenecker–Rötteler quant-ph/0502031 Theorem3/Remark2
 (complete MUBs are 2-designs). The exact literal binder and arbitrary-complex
 matrix identity below are finite application proofs, not a novelty claim.
 The projectors are the complex quartet in CKM arXiv:1308.3188v4 §8.2 and
-the native labelled construction recorded in MASTER6.3.
+frames 0–3 of the family in equation (7) of the paper.
 
 The existing omega/character declarations and their proof source are reused
 from the first-party FourierTransport module, not redefined. All new
@@ -2199,7 +2194,7 @@ private theorem character_value (r : PhaseIndex) :
   rcases phase_index_cases r with rfl | rfl | rfl <;>
     norm_num [ThreeCycleFourier.character, ZMod.val_one_eq_one_mod]
 
-/-- The three coordinate rank-one projectors, labelled by their nonzero entry. -/
+/-- The three coordinate rank-one projectors, labeled by their nonzero entry. -/
 def coordinateProjector (t : Fin 3) : ComplexMatrix3 :=
   Matrix.diagonal (fun j => if j = t then 1 else 0)
 
@@ -2383,14 +2378,14 @@ end UnitaryErrorBases.ComplexQuartet
 /-
 # Scalar readouts of the literal complex quartet
 
-The matrices and reconstruction are those of LiteralComplexQuartet, with
-the existing Fourier root and the exact three coordinate plus nine phase
-labels. Equal readouts determine the scalar matrix without an assumed
+The matrices and reconstruction are those of the LITERALCOMPLEXQUARTET block above,
+with the existing Fourier root and the exact three coordinate plus nine phase
+labels. Readouts all equal to 1/3 determine the matrix I/3 without an assumed
 trace normalization. For Hermitian matrices, the scalar pairing is real;
 the product of the two matrices need not itself be Hermitian.
 
 This is the classical complete-MUB reconstruction application, not a new
-tomography theorem: Parthasarathy quant-ph/0408069 Theorem2.4(i), and
+reconstruction theorem: Parthasarathy quant-ph/0408069 Theorem2.4(i), and
 Klappenecker–Rötteler quant-ph/0502031 Theorem3/Remark2. The literal binder
 and arbitrary-complex reconstruction were established in the imported
 first-party module. All proofs below are locally authored applications.
@@ -2462,7 +2457,7 @@ theorem trace_mul_eq_real_of_isHermitian (A P : ComplexMatrix3)
   rw [← Matrix.trace_conjTranspose, Matrix.conjTranspose_mul,
     hP.eq, hA.eq, Matrix.trace_mul_comm]
 
-/-- For Hermitian A, equal real readouts against the twelve literal matrices
+/-- For Hermitian A, real readouts all equal to 1/3 against the twelve literal matrices
 already determine I/3; positivity and trace one are not hypotheses. -/
 theorem literal_quartet_real_readouts_iff (A : ComplexMatrix3)
     (hA : A.IsHermitian) :
@@ -2509,7 +2504,7 @@ end UnitaryErrorBases.ComplexQuartet
 #print axioms UnitaryErrorBases.ComplexQuartet.trace_mul_eq_real_of_isHermitian
 #print axioms UnitaryErrorBases.ComplexQuartet.literal_quartet_real_readouts_iff
 
--- END PASSED LITERALQUARTETREADOUTS ASSEMBLY BODY
+-- END LITERALQUARTETREADOUTS ASSEMBLY BODY
 -- BEGIN NATIVEINCLUDEDQUARTETREADOUTS BODY
 /-
 # Actual native readouts of the included complex quartet
@@ -2520,15 +2515,15 @@ The readout below is Glennie.trace of the actual Glennie.jordan product.
 No pairing or multiplication is defined by transport.
 
 The included coordinate and phase points refer to the literal matrices in
-LiteralComplexQuartet. Equality to an independently specified native anchor
+the LITERALCOMPLEXQUARTET block. Equality to an independently specified native anchor
 list remains a separate adapter; this module does not redefine that list
 or claim its original labels have been formally bound. No purity or trace
 normalization is assumed for the arbitrary native argument.
 
 These locally authored proofs compose existing first-party coordinate,
 native-product and classical quartet reconstruction results. Source/provenance
-and complete upstream notices remain in NativeTitsTracePairing and
-LiteralQuartetReadouts. No new theorem or tomography novelty is claimed.
+and complete upstream notices remain in the NATIVETITSTRACEPAIRING and
+LITERALQUARTETREADOUTS blocks. No new theorem or novelty in reconstruction is claimed.
 Thanks to those source authors and to the Lean and mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac Newton, letter to Robert Hooke, 1676.
 Quotation source: https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
@@ -2575,15 +2570,15 @@ theorem native_trace_jordan_includeHermitianMatrix (x : Glennie.Albert)
   rw [native_trace_jordan_eq_visible_pairing_of_hidden_eq_zero x
     (includeHermitianMatrix P) hh, hv]
 
-/-- The native inclusion of the coordinate projector labelled t. -/
+/-- The native inclusion of the coordinate projector labeled t. -/
 def includedCoordinatePoint (t : Fin 3) : Glennie.Albert :=
   includeHermitianMatrix ⟨coordinateProjector t, coordinateProjector_isHermitian t⟩
 
-/-- The native inclusion of the phase projector labelled by frame 1+s and outcome t. -/
+/-- The native inclusion of the phase projector labeled by frame 1+s and outcome t. -/
 def includedPhasePoint (s t : PhaseIndex) : Glennie.Albert :=
   includeHermitianMatrix ⟨phaseProjector s t, phaseProjector_isHermitian s t⟩
 
-/-- Equal actual native readouts against this included twelve-point quartet
+/-- Native readouts all equal to 1/3 against this included twelve-point quartet
 force exactly the visible component I/3. The hidden component is unrestricted. -/
 theorem native_included_quartet_readouts_iff (x : Glennie.Albert) :
     ((∀ t : Fin 3,

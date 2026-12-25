@@ -18,7 +18,7 @@ The existing native carrier `Glennie.Albert` has no topology. As in the pinned c
   Banach algebra);
 * `coordEnd : Module.End ℝ Albert ≃ₐ[ℝ] CEnd`, `g ↦ upperCoordinates ∘ g ∘ fromUpperCoordinates`;
 * `prodC`: the original equations' coordinate product `coordinateProduct (1/2)`, which is the native
-  Jordan product in coordinates (`prodC_eq_native`, from the accepted
+  Jordan product in coordinates (`prodC_eq_native`, from
   `coordinateProduct_real_eq_native_coordinates`);
 * `derC = derOf prodC`: the actual native Jordan derivations in coordinates, equal to the image of
   the triality block's `jordanDerivations` (`derC_eq_map`), of dimension 52.
@@ -118,7 +118,7 @@ theorem derC_eq_map : derC = jordanDerivations.toSubmodule.map coordEnd.toLinear
     rw [mem_derC_iff, AlgEquiv.toLinearMap_apply, AlgEquiv.symm_apply_apply]
     exact hD
 
-/-- The identity chart has dimension 52. -/
+/-- The space `derC`, the domain of the exponential chart at the identity, has dimension 52. -/
 theorem finrank_derC : Module.finrank ℝ derC = 52 := by
   rw [derC_eq_map, ← (Submodule.equivMapOfInjective coordEnd.toLinearMap coordEnd.injective
     jordanDerivations.toSubmodule).finrank_eq]

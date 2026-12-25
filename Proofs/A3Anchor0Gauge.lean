@@ -9,7 +9,8 @@ public import ThreeCycleUnitaryErrorBasis
 /-!
 # Anchor H0: matrix identities for the hidden frames
 
-* `hiddenMatrix_neg`: `hiddenMatrix ξ g s (-t) = χ(t) • hiddenMatrix ξ g s 0` (at every phase).
+* `hiddenMatrix_neg`: `hiddenMatrix ξ g s (-t) = χ(t) • hiddenMatrix ξ g s 0` (at every phase),
+  where `χ(t) = ω^t`.
 * `anchor0W`: the nine hidden representatives `W (g, s) = hiddenMatrix ξ g s 0`.
 * `anchor0W_gauge`: `W (g, s) = χ(g s) • (L * monomialFamily d (-s, -g) * R)` with
   `L = J · diag(1, -D⁻¹, C)`, `R = diag(1, D, C⁻¹)` and `d = anchorPhases ξ 0`.
@@ -239,7 +240,8 @@ theorem gaugeR_unitary (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) :
 
 theorem gaugeC_normSq (l : Label) : Complex.normSq (gaugeC l) = 1 := normSq_chi _
 
-/-- A gauge image of a unitary error basis with determinant-one members is a unitary error basis. -/
+/-- A gauge image of a unitary error basis is a unitary error basis if its members have determinant
+one. -/
 theorem isUnitaryErrorBasis_of_gauge (U U' : Family) (hU : IsUnitaryErrorBasis U) (L R : Mat)
     (hL : L.conjTranspose * L = 1) (hR : R * R.conjTranspose = 1) (c : Label → ℂ)
     (hc : ∀ p, Complex.normSq (c p) = 1) (σ : Label ≃ Label)

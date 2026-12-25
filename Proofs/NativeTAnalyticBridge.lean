@@ -8,8 +8,8 @@ public import OriginalFAnalyticDerivativeV2
 @[expose] public section
 
 /-! The generic column-to-derivative transfer at the actual packed original F.
-It needs no H anchor support. The eventual T endpoint discharges its exact
-column premise by literal characteristic-zero cancellation. -/
+It needs no support on a quartet. For T, `book_t_equilibrium` (NativeTEquilibriumEndpoint)
+proves its exact column premise by literal characteristic-zero cancellation. -/
 set_option Elab.async false
 noncomputable section
 namespace Option2.NativeStress.NativeT

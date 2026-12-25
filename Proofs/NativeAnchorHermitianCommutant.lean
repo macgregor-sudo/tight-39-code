@@ -11,7 +11,7 @@ premise is introduced. Arbitrary complex matrix units are derived below.
 This is an algebraic implication only: native fixer binding and the multiplier's
 metric/unitarity/determinant properties remain separate obligations.
 
-First-party composition of the accepted native owner and pinned Mathlib matrix
+First-party composition of the native module and pinned Mathlib matrix
 unit APIs (065356127b1dc0016f66b7283ce0ce2c4055aa55, Apache-2.0).
 No upstream proof body is copied. Thanks to the native-model and Mathlib
 contributors. “If I have seen further it is by standing on the sholders of

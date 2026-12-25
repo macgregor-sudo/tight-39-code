@@ -3,7 +3,7 @@ module
 public import NativeOriginalGIdempotencyDifferential
 
 /-!
-# Original within-frame G rows bind to the actual native differential
+# Within-frame rows of the 3159-equation system G (`gNumber`): the actual native differential
 
 Canonical gNumber(gWithin f s k) rows of the unchanged centered original G
 matrix retain all1053 columns, with h=1/2,t=1/3. Their action is the actual
@@ -11,13 +11,14 @@ native differential jordan(p_a,u_b)+jordan(u_a,p_b) in coordinate k; a,b
 are the existing withinPair endpoints in the existing framePointIndex order.
 Both product orders are retained. No base-solution or other-row premise occurs.
 
-First-party composition of accepted coefficient/native coordinate owners.
+First-party composition of coefficient/native coordinate modules.
 No residual, numbering, decoder or algebra carrier is replaced. Imported
 compact-albert-recognition, https://github.com/macgregor-sudo/compact-albert-recognition,
 commit40d3b344180d9ddb78aaa2876873377c1e631515, and Mathlib,
 https://github.com/leanprover-community/mathlib4,
 commit065356127b1dc0016f66b7283ce0ce2c4055aa55, retain Apache-2.0 notices
-in their owners. No third-party proof is copied; no release license assigned.
+in their modules. No third-party proof is copied.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 Thanks to their contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke,1676.

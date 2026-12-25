@@ -11,8 +11,9 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 /-!
 # Exact dimensions of actual smooth germ jets
 
-First-party composition and elementary monomial count, 2026-10-23; no outgoing
-project license selected. The polynomial kernel and actual germ equivalence are
+First-party composition and elementary monomial count.
+License: Apache-2.0, as declared for this package in formalization.yaml.
+The polynomial kernel and actual germ equivalence are
 already proved inputs. Exact-degree exponent vectors are counted by symmetric
 powers, then summed using the stars-and-bars identity, including zero variables.
 No actual project chart is constructed.
@@ -23,7 +24,7 @@ Data/Nat/Choose/Sum; LinearMap.quotKerEquivOfSurjective, Submodule.quotEquivOfEq
 Submodule.Quotient.restrictScalarsEquiv and Module.finrank_pi in their standard
 Mathlib files, https://github.com/leanprover-community/mathlib4 at
 065356127b1dc0016f66b7283ce0ce2c4055aa55, Apache-2.0.
-Thank you to the Mathlib and accepted polynomial/analytic-jet contributors.
+Thank you to the Mathlib and polynomial/analytic-jet contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke, 1676.
 -/
@@ -63,7 +64,7 @@ theorem card_monomialsUpTo (n N : ℕ) :
       rw [Fin.sum_univ_eq_sum_range]
       exact Nat.sum_range_multichoose N n
 
-/-- The coefficient map is the accepted lowCoeff map on representatives. -/
+/-- The coefficient map is the lowCoeff map on representatives. -/
 def polynomialJetCoefficientEquiv (n N : ℕ) :
     (Poly n ⧸ polynomialJetIdeal (⊥ : Ideal (Poly n)) N) ≃ₗ[ℂ]
       (MonomialsUpTo (Fin n) N → ℂ) := by

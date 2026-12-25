@@ -8,7 +8,7 @@ public import A3Action
 @[expose] public section
 
 /-!
-# Anchor H2: relabelling, quartet and the all-phase standard form of `T₂⁻¹ ∘ P(ξ)`
+# Anchor H2: relabeling, quartet and the all-phase standard form of `T₂⁻¹ ∘ P(ξ)`
 
 * `fperm2`: standard frame ↦ literal frame `[0,7,9,8,1,10,4,3,12,5,2,11,6]`; `τ2`: negation on the
   standard frames 5, 8, 11 (literal frames 10–12), identity elsewhere.
@@ -28,7 +28,7 @@ open CompactAlbert UnitaryErrorBases.ComplexQuartet
 local notation "ω" => UnitaryErrorBases.ThreeCycleFourier.omega
 local notation "χ" => UnitaryErrorBases.ThreeCycleFourier.character
 
-/-! ## Relabelling and shift compatibility -/
+/-! ## Relabeling and shift compatibility -/
 
 /-- Standard frame ↦ literal frame. -/
 def fperm2 : Equiv.Perm (Fin 13) where
@@ -37,7 +37,7 @@ def fperm2 : Equiv.Perm (Fin 13) where
   left_inv := by decide
   right_inv := by decide
 
-/-- Outcome relabelling: negation on standard frames 5, 8, 11 (literal frames 10–12). -/
+/-- Outcome relabeling: negation on standard frames 5, 8, 11 (literal frames 10–12). -/
 def τ2 (f : Fin 13) : Equiv.Perm (Fin 3) :=
   if f.val = 5 ∨ f.val = 8 ∨ f.val = 11 then Equiv.neg (Fin 3) else Equiv.refl _
 
@@ -93,7 +93,8 @@ theorem diagonal_conj_rankOne (v u : Fin 3 → ℂ) :
     Matrix.vecMulVec_apply, smul_eq_mul, Pi.star_apply, star_mul']
   ring
 
-/-- The anchored quartet in frames 1–3 is the rank-one projector of `(1, A χ t, conj (B χ(−s' + t)))`. -/
+/-- The anchored quartet in frames 1–3 is the rank-one projector of
+`(1, A χ t, conj (B χ(−s' + t)))`, where `χ t = ω^t`. -/
 theorem g2_phaseProjector (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (s' t : PhaseIndex) :
     g2 ξ * phaseProjector s' t * (g2 ξ).conjTranspose =
       (1 / 3 : ℂ) • Matrix.vecMulVec ![1, ξ 0 * χ t, star (ξ 1 * χ (-s' + t))]
@@ -105,7 +106,7 @@ theorem g2_phaseProjector (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (s' t : Ph
       simp [phaseRay, star_mul', Anchor0.star_chi, Anchor0.star_eq_inv_of_unit _ (hξ 1), sub_eq_add_neg,
         add_comm]
 
-/-! ## The standard anchored form at frame/outcome labels -/
+/-! ## The standard anchored configuration at frame/outcome labels -/
 
 theorem stdA_visible (q : Fin 4 → Fin 3 → {a : TitsComplexMatrix // a.IsHermitian})
     (W : UnitaryErrorBases.Family) (k : Fin 4) (a : Fin 3) :
@@ -157,7 +158,7 @@ theorem pt0 (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (a : Fin 3) :
     fin_cases i <;> fin_cases a <;> simp [hstar, h0, h1]
   all_goals change coordinateProjector a _ _ = 0; simp [coordinateProjector]
 
-/-- Literal frames `7 + s` (A/B group) become the anchored quartet. -/
+/-- Literal frames `7 + s` (lobe 2) become the anchored quartet. -/
 theorem ptQ (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (s' : PhaseIndex) (a : Fin 3)
     (P : {m : TitsComplexMatrix // m.IsHermitian})
     (hP : P.val = g2 ξ * phaseProjector s' a * (g2 ξ).conjTranspose) :
@@ -185,7 +186,7 @@ theorem ptA (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (a : Index) (t : Fin 3) 
     rw [ZMod.natCast_zmod_val]
     rfl
 
-/-- Literal frames `4 + s` (group-0 hidden matrices): label `(s, 2)`. -/
+/-- Literal frames `4 + s` (lobe 1): label `(s, 2)`. -/
 theorem ptB (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (a : Index) (t : Fin 3) :
     transportTinv 1 (literalPoint ξ (framePointIndex ⟨4 + 3 * (0 : Fin 3).val + a.val, by
         have := ZMod.val_lt a; omega⟩ t)) =
@@ -197,7 +198,7 @@ theorem ptB (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (a : Index) (t : Fin 3) 
   ext i j
   exact famB ξ hξ a t i j
 
-/-- Literal frames `10 + s` (C/D group) at outcome `−t`: label `(a, 1)`, `s = −a`. -/
+/-- Literal frames `10 + s` (lobe 3) at outcome `−t`: label `(a, 1)`, `s = −a`. -/
 theorem ptC (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (a : Index) (t : Fin 3) :
     transportTinv 1 (literalPoint ξ (framePointIndex ⟨4 + 3 * (2 : Fin 3).val + (-a).val, by
         have := ZMod.val_lt (-a); omega⟩ (-t))) =

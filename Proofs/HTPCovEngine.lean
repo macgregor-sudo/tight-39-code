@@ -10,14 +10,15 @@ public import HTPhaseKronSem
 Generic in the covector data `L : List PEntry` (typed original row label, Q12 literal, Laurent tag).
 Everything is read from the ORIGINAL objects: `labelShape` of each typed row, `baseQ12`, `planeExp`.
 No computed table is stored as a literal; the only per-component data is the covector list.
+An equilibrium covector is a stress in the paper's term; a state is one of the 39 points.
 
 For a column `c`, the identity `Σ_pe ℓ_pe u^{x_pe} · J_{pe,c}(Φ(u)) = 0` is scaled by the integer
-`Kw · 4D` (`Kw` = lcm of the literal denominators, `D = bD` clears `baseQ12`), so every Laurent term has a
-`Z4 = ℤ[i,√3]` coefficient. Terms are generated once per row (not once per column), filtered by column,
-and collected exactly by the Kronecker slot `key m = enc₇(m + 3)` of their exponent (the base-7 digit
-position of the one-point evaluation `u_a = B^(7^a)`, stored sparsely: at most ~14 occupied slots per column
-instead of a 2401-digit packed integer, so no majorant/digit bound is needed). The semantics are in
-`HTPCovEngineSound`. -/
+`Kw · 4D` (`Kw` = lcm of the stored denominators, `D = bD` clears `baseQ12`), so every Laurent term
+has a `Z4 = ℤ[i,√3]` coefficient. Terms are generated once per row (not once per column), filtered
+by column, and collected exactly by the Kronecker slot `key m = enc₇(m + 3)` of their exponent (the
+base-7 digit position of the one-point evaluation `u_a = B^(7^a)`, stored sparsely: at most ~14
+occupied slots per column instead of a 2401-digit packed integer, so no majorant/digit bound is
+needed). The semantics are in `HTPCovEngineSound`. -/
 
 set_option autoImplicit false
 namespace Option2.NativeStress.HTPhaseComplete
@@ -78,10 +79,10 @@ def phiTab : List (List (List (Z4 × Ex))) :=
 /-- Table lookup (`phiAt_eq : phiAt v = phiZ v`). -/
 def phiAt (v : Fin 1053) : List (Z4 × Ex) := (phiTab.getD (v.val / 27) []).getD (v.val % 27) []
 
-/-- lcm of the literal denominators of a covector. -/
+/-- lcm of the denominators of the stored coefficients of a covector. -/
 def Kw (L : List PEntry) : ℕ := L.foldr (fun pe a => Nat.lcm pe.e.coefficient.denominator a) 1
 
-/-- `K · literal` in `ℤ[i,√3]` (exact when the denominator divides `K`). -/
+/-- `K` times a stored coefficient, in `ℤ[i,√3]` (exact when the denominator divides `K`). -/
 def wz (K : ℕ) (c : Literal) : Z4 := ((K / c.denominator : ℕ) : ℤ) • (⟨c.A, c.B, c.C, c.D⟩ : Z4)
 
 /-- Twice the quadratic scale of a row shape (`½` for idempotency rows, `1` otherwise). -/

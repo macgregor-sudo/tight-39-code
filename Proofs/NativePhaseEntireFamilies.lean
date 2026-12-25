@@ -5,7 +5,7 @@ public import NativePhaseEntireFamily
 @[expose] public section
 
 /-! The same explicit native entire extension, uniformly for the four fixed
-anchor labels. This imports the passed real-coordinate, exponential and phase
+quartet labels. This imports the real-coordinate, exponential and phase
 support; it does not assert joint holomorphic phase dependence or branch rank. -/
 noncomputable section
 set_option maxRecDepth 2000
@@ -137,7 +137,7 @@ theorem preExtension_entire (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) :
     (fun _ : ParamIndex → ℂ => fun k => ((PartialAction.pack (faman_preBase ξ H) k : ℝ) : ℂ))).add
       ((complexMap (packedPreLin H)).toContinuousLinearMap.differentiable.comp hh)
 
-/-- The actual anchor-H exponential family in all 1053 complex coordinates. -/
+/-- The actual exponential family of quartet H (0 to 3) in all 1053 complex coordinates. -/
 
 def rawExtension (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (z : ParamIndex → ℂ) :
     Fin 1053 → ℂ :=

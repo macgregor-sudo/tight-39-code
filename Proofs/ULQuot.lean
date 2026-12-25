@@ -7,22 +7,23 @@ public import ULStab
 /-!
 # The finite local quotient: `(Z ∩ (P + N) ∩ W) / Γξ → Z / (G × Π)` is an open embedding
 
+Here `Z = zeroSet`, `P = literalCfg ξ`, `N = normalC ξ` and `W` is a neighborhood of `P`.
 
-* `bigSetoid`: on the original zero set `zeroSet` (subspace topology of `Cfg`), `C ~ C'` iff
+* `bigSetoid`: on the zero set `zeroSet` (subspace topology of `Cfg`), `C ~ C'` iff
   `γ • C = C'` for some `γ ∈ G × Π`. `UnlabelledSpace = Quotient bigSetoid`, quotient topology.
 * `stabSetoid ξ W`: on the slice zero-set germ `sliceGerm ξ W = {C ∈ zeroSet | C ∈ W ∩ (P + N)}`
-  (accepted GS definition, subspace topology), `s ~ t` iff `γ • s = t` for some `γ ∈ Γξ`.
+  (GS definition, subspace topology), `s ~ t` iff `γ • s = t` for some `γ ∈ Γξ`.
   `SliceQuot ξ W = Quotient (stabSetoid ξ W)`, quotient topology.
 * `sliceQuotMap ξ W : SliceQuot ξ W → UnlabelledSpace`, induced by the inclusion.
-* `exists_sliceQuot_isOpenEmbedding`: there is an open `Γξ`-invariant neighbourhood `W` of `P` on
+* `exists_sliceQuot_isOpenEmbedding`: there is an open `Γξ`-invariant neighborhood `W` of `P` on
   which both directions of the local orbit relation hold (two slice zero points in `W` are
   `G × Π`-related iff they are `Γξ`-related), `sliceQuotMap ξ W` is an open embedding, and the class
   of `P` is the image of the class of `P`.
 
 Route. Finitely many label permutations `π` with `π • P ∉ G • P` are excluded near `P` by
-compactness of `G`; for the others pick `(g_π, π) ∈ Γξ` and reduce to the accepted full local
+compactness of `G`; for the others pick `(g_π, π) ∈ Γξ` and reduce to the full local
 `G`-orbit relation `exists_local_orbit_injective`. Openness: the `G`-saturation of an open slice set
-is open (accepted `exists_sliceToOrbit_isOpenEmbedding`) and `Π` acts by homeomorphisms.
+is open (`exists_sliceToOrbit_isOpenEmbedding`) and `Π` acts by homeomorphisms.
 -/
 
 noncomputable section
@@ -33,13 +34,13 @@ open Glennie NativePolynomial CKM.NativeFirstOrder CKM.NativeGroupSlice
 open Option2.NativeStress.AnalyticDerivative (originalF)
 open scoped Topology
 
-/-- The action of `G × Π` restricted to the original zero set. -/
+/-- The action of `G × Π` restricted to the zero set. -/
 def zeroAct (γ : Big) (C : zeroSet) : zeroSet :=
   ⟨γ • (C : Cfg), (big_smul_mem_zeroSet_iff γ C).2 C.2⟩
 
 theorem zeroAct_coe (γ : Big) (C : zeroSet) : (zeroAct γ C : Cfg) = γ • (C : Cfg) := rfl
 
-/-- The unlabelled orbit relation of `G × Π` on the original zero set. -/
+/-- The unlabeled orbit relation of `G × Π` on the zero set. -/
 def bigSetoid : Setoid zeroSet where
   r C C' := ∃ γ : Big, γ • (C : Cfg) = C'
   iseqv := by
@@ -49,7 +50,7 @@ def bigSetoid : Setoid zeroSet where
     · rintro C C' C'' ⟨γ, h⟩ ⟨δ, h'⟩
       exact ⟨δ * γ, by rw [mul_smul, h, h']⟩
 
-/-- The unlabelled orbit space `Z / (G × Π)`, with the quotient topology. -/
+/-- The unlabeled orbit space `Z / (G × Π)`, with the quotient topology. -/
 abbrev UnlabelledSpace := Quotient bigSetoid
 
 /-- The literal configuration as a point of the zero set. -/
@@ -68,7 +69,7 @@ def stabSetoid (ξ : Fin 4 → ℂ) (W : Set Cfg) : Setoid (sliceGerm ξ W) wher
 /-- The finite local quotient `(Z ∩ (P + N) ∩ W) / Γξ`, with the quotient topology. -/
 abbrev SliceQuot (ξ : Fin 4 → ℂ) (W : Set Cfg) := Quotient (stabSetoid ξ W)
 
-/-- The natural map to the unlabelled orbit space. -/
+/-- The natural map to the unlabeled orbit space. -/
 def sliceQuotMap (ξ : Fin 4 → ℂ) (W : Set Cfg) : SliceQuot ξ W → UnlabelledSpace :=
   Quotient.lift (fun s : sliceGerm ξ W => (Quotient.mk bigSetoid (s : zeroSet) : UnlabelledSpace))
     (by
@@ -105,7 +106,7 @@ private theorem ulq_bad_eventually (ξ : Fin 4 → ℂ) :
         ((isOpen_ne_fun continuous_fst continuous_snd).mem_nhds hne)
   · exact Filter.Eventually.of_forall fun _ h => absurd h he
 
-/-- A `Γξ`-invariant open neighbourhood of `P` inside a given open neighbourhood: the finite
+/-- A `Γξ`-invariant open neighborhood of `P` inside a given open neighborhood: the finite
 intersection `⋂_{γ ∈ Γξ} γ⁻¹ • W₀`. -/
 private theorem ulq_invariant_open (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) {W₀ : Set Cfg}
     (h0 : IsOpen W₀) (hP : literalCfg ξ ∈ W₀) :
@@ -131,7 +132,7 @@ private theorem ulq_invariant_open (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) {
       rw [← mul_smul]
       exact h ⟨(γ : Big) * δ, (stab ξ).mul_mem γ.2 hδ⟩
 
-/-- The local orbit relation: bad labels are excluded, good labels reduce to the accepted full
+/-- The local orbit relation: bad labels are excluded, good labels reduce to the full
 local `G`-orbit relation. -/
 private theorem ulq_relation (ξ : Fin 4 → ℂ) {W WL a b : Set Cfg}
     (hWL : ∀ s ∈ WL ∩ sliceSet ξ, ∀ t ∈ WL ∩ sliceSet ξ, ∀ A ∈ autC, actC A s = t → s = t)

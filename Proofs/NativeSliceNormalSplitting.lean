@@ -9,8 +9,8 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-!
 The actual original-F derivative on the native normal slice. Its kernel is the
-accepted tangent/normal intersection, not a surrogate matrix kernel. At an A5
-good phase, accepted dimensions give kernel 28 and range 973. A chosen linear
+tangent/normal intersection, not a surrogate matrix kernel. At a good (nonresonant)
+phase, the proved dimensions give kernel 28 and range 973. A chosen linear
 complement and the first isomorphism theorem provide a continuous-linear
 splitting and bounded right inverse on the range. Choices and bounds depend on
 the phase; no nonlinear elimination, phase-uniform bound or exhaustion follows.
@@ -134,7 +134,7 @@ theorem normalRightInverse_bound (ξ : Fin 4 → ℂ) :
       (normalRightInverse ξ).le_opNorm y
     _ ≤ (‖normalRightInverse ξ‖ + 1) * ‖y‖ := by gcongr; linarith
 
-/-- End-to-end normal derivative splitting at each actual A5 good phase. -/
+/-- End-to-end normal derivative splitting at each good phase. -/
 theorem native_normal_derivative_splitting {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ) :
     Module.finrank ℝ (normalKernel ξ) = 28 ∧
     Module.finrank ℝ (normalRange ξ) = 973 ∧

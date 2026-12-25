@@ -9,19 +9,14 @@ public import NativeActualFrameDictionary
 
 The finite-array equivalence retains a separate central orientation for each frame.
 
-The previously accepted actual-frame Main has source SHA256
-72d51a6ee46e37ad96cd0a221e852a3990b1c71950af53d314da316bfc289335,
-canonical ResearchClaim 0f6b2834-7e86-5df1-9fff-b0600f8a280a revision1.
-It remains unchanged. This file adds one finite-array composition of its
-actual-frame equivalence and the accepted either-order overlap equivalence.
+This file is a finite-array composition of the actual-frame equivalence of
+NativeActualFrameDictionary and the either-order overlap equivalence.
 Classical choice selects one representative for each frame; uniqueness is
 neither needed nor assumed. Each frame retains its own central orientation.
 
-The accepted literal NativeNineFrameDictionary source, SHA256
-bee7556210d92fd45373a78296e5daa2eb4ffc2a672b931584653a38d4605aeb,
-was checked for matching conventions. It is not an additional import here.
+The conventions are those of NativeNineFrameDictionary, which is not an additional import here.
 This is first-party mathematical composition, not copied upstream proof code.
-Imported owners retain all provenance, license and attribution notices.
+Imported modules retain all provenance, license and attribution notices.
 Thanks to the native-model, CKM, Lean and mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac
 Newton, letter to Robert Hooke, 1676.

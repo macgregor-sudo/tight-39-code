@@ -7,8 +7,8 @@ public import Mathlib.Tactic
 
 @[expose] public section
 
-/-! Local holomorphic uniqueness from a real coordinate slice, for the A7
-multiplier. All line evaluations stay in one explicit analytic ball; no
+/-! Local holomorphic uniqueness from a real coordinate slice.
+All line evaluations stay in one explicit analytic ball; no
 entire extension is assumed. Standard one-variable identity theorem is the
 mathlib dependency. This is a first-party proof, not copied source.
  -/

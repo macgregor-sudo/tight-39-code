@@ -3,10 +3,10 @@ module
 public import NativeExactCKMSharedFramesProbe
 
 /-!
-# Original CKM shared phase frames1–3
+# Frames 1–3 of the configuration, given by the phase formula
 
 One Gram identity for the existing ordered complex phase rays proves all
-same-frame projector products. The accepted native Jordan/Tits formula and
+same-frame projector products. The native Jordan/Tits formula and
 literal/included anchor equalities transfer those products, traces and sums
 to the unchanged actual native points. Only finite scalar phase arithmetic
 is expanded; no native point expansion, cross-frame equation, additional
@@ -18,7 +18,8 @@ remain in force: compact-albert-recognition at
 065356127b1dc0016f66b7283ce0ce2c4055aa55, Lean4.35.0-rc2.
 Thanks to the original CKM, native-model, Lean and mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
-— Isaac Newton, letter to Robert Hooke,1676. No release license assigned.
+— Isaac Newton, letter to Robert Hooke,1676.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 @[expose] public section
@@ -187,7 +188,7 @@ theorem nativePoint_phase_frames (s : Fin 3) :
 /-- Original shared frame labels0,1,2,3, without any permutation. -/
 def sharedFrameLabel (f : Fin 4) : Fin 13 := ⟨f.val, by omega⟩
 
-/-- The four actual shared CKM frames, using the accepted coordinate-frame endpoint. -/
+/-- The four actual shared CKM frames, using the coordinate-frame endpoint. -/
 theorem nativePoint_shared_frames (f : Fin 4) :
     Glennie.Frame (fun t : Fin 3 => nativePoint (framePointIndex (sharedFrameLabel f) t)) := by
   fin_cases f

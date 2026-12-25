@@ -18,7 +18,7 @@ proves:
 * the explicit quadratic part of each row: `homogeneousComponent 2 (fRow h t r)` and
   `homogeneousComponent 2 (translate P (fRow h t r))` both equal the table polynomial
   `∑_{(i,j,c) ∈ quadTable r} C (s·c) · X i · X j`, with `s = h` for idempotency rows and `s = 1`
-  otherwise (`quadraticScale`);  trace and frame-unit rows have quadratic part `0`;
+  otherwise (`quadraticScale`);  trace and frame-sum rows have quadratic part `0`;
 * a coefficient form: after orienting every term so that `i ≤ j`, the coefficient of
   `X i · X j` is the scale times the sum of the oriented table entries at `(i, j)`
   (`coeff_quadraticPolynomial_pair`).
@@ -273,7 +273,7 @@ theorem homogeneousComponent_two_translate_fRow_eq (P : Fin 1053 → R) (h t : R
 theorem quadTable_trace (i : Fin 39) : quadTable (fNumber (fTrace i)) = [] := by
   simp only [quadTable, rowShape, Equiv.symm_apply_apply, fTrace, labelShape]
 
-/-- Frame-unit rows are linear: their quadratic table is empty. -/
+/-- Frame-sum rows are linear: their quadratic table is empty. -/
 theorem quadTable_sum (f : Fin 13) (k : Fin 27) : quadTable (fNumber (fSum f k)) = [] := by
   simp only [quadTable, rowShape, Equiv.symm_apply_apply, fSum, labelShape]
 

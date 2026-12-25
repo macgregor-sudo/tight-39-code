@@ -11,7 +11,7 @@ public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 # The `D₄` root system of the skew endomorphisms of the native octonions
 
 Everything here lives in `Module.End ℝ Glennie.Octonion`, on the actual native octonions with the
-native dot product `octDot`. The four coordinate planes `(1,i), (j,k), (ℓ,iℓ), (n,kℓ)` are the
+native dot product `octDot`. The four coordinate planes `(1,i), (j,k), (ℓ,iℓ), (jℓ,kℓ)` are the
 coordinate pairs `(2r, 2r+1)` of `octOfCoord`, `r = 0,1,2,3` (Peirce weight `ε_{r+1}`).
 
 * `wedge u v : x ↦ ⟨v,x⟩ u − ⟨u,x⟩ v` (the bivector map); `cartanGen r` rotates plane `r`.

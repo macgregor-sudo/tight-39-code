@@ -7,22 +7,18 @@ public import Mathlib.Tactic.Ring
 /-
 # Generic frame-residual identities
 
-Exact first-party source: post1700/sol-jet-certificate/
-FrameResidualIdealIdentities.lean, SHA256
-2233177f67ebbeb44a69682ccbe74242d745b204cd0f1785ff31379f5c8cbccd.
-Its entire FrameResiduals namespace body is byte-identical to the body in
-the source assembly 2ac2d694cf42c0223c2132326c17192f3267a9e5286b3c9e4206e278f6af77d7.
+F is the paper's system of 2184 equations. G (`gResidual`, 3159 equations) keeps
+the idempotency, frame-sum and cross-frame overlap equations and has, in place of
+the trace equations and the overlaps within a frame, the vector equations that two
+different points of a frame have product zero. This file proves, for a general
+product, the identities that lead from each system to the other.
 
-Packaging only: replace PolynomialTerminalInputs by the three existing
-mathlib API owners below; add explicit module/public/expose visibility.
-This module defines the FrameResiduals declarations. A combined source
-containing those same declarations must not be imported alongside it.
-Actual native coordinate-product and full F/G row instantiation stay separate.
+First-party. This module defines the FrameResiduals declarations. The coordinate product of the
+Albert algebra and the numbered equations of F and G are in other files.
 
 Imported API source: https://github.com/leanprover-community/mathlib4,
 commit 065356127b1dc0016f66b7283ce0ce2c4055aa55, Apache-2.0.
-No upstream implementation is copied; original import provenance/thanks and
-the original mathematical-scope comments are retained verbatim below.
+No upstream implementation is copied; original import provenance and thanks are retained below.
 -/
 
 
@@ -30,17 +26,15 @@ the original mathematical-scope comments are retained verbatim below.
 
 /-
 First-party proof scripts; no upstream implementation is copied or adapted.
-The elementary bilinear expansion below is the F/G residual identity already
-derived in post1700/sol-jet-certificate.md §3 and incoming/certificate-review.md
-§4. It needs no associativity or Jordan identity and makes no novelty claim.
+The elementary bilinear expansion below is the F/G residual identity.
+It needs no associativity or Jordan identity and makes no novelty claim.
 
-Imports reuse the admitted mathlib closure at commit
+Imports reuse the mathlib closure at commit
 065356127b1dc0016f66b7283ce0ce2c4055aa55, Lean v4.35.0-rc2.
 Imported APIs: Mathlib/LinearAlgebra/Pi.lean ::
 LinearMap.pi_apply_eq_sum_univ; Mathlib/RingTheory/Ideal/Defs.lean ::
 Ideal.unit_mul_mem_iff_mem; Mathlib/Tactic/Ring.lean :: ring.
-Upstream source headers and Apache-2.0 license are preserved by the existing
-dependency/provenance ledger. These are imports, not copied source bodies.
+The upstream license is Apache-2.0. These are imports, not copied source bodies.
 Thank you to the Lean and mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke, 1676.
@@ -55,10 +49,10 @@ P-bilinear map on finite coordinate vectors, symmetric and with unit e.
 We prove the concrete algebraic steps for both F/G ideal inclusions, without
 assuming either inclusion or equality. The trace is an actual P-linear map.
 
-This is a generic identity prototype. The old first-party Python checker has
-literal 2184/3159 native residual families, but the Lean native Albert carrier
-is specialized to real scalars. Its polynomial B/trace, literal variables and
-residual-index bindings must still be instantiated. No native tensor identity,
+These are identities for a general product B. The polynomial product, trace,
+variables and numbered equations of F and G for the Albert algebra are set up in
+NativeConfigurationPolynomialResiduals. (An earlier first-party Python checker, not in this
+package, has the literal families of 2184 and 3159 residuals.) No native tensor identity,
 coordinate transport, data certificate or concrete ideal equality is claimed.
 -/
 
@@ -117,7 +111,8 @@ theorem product_mem_of_coordinates (I : Ideal P)
   exact linearMap_mem_of_coordinates I ((LinearMap.proj j).comp (B v)) x hx
 
 /-- The G within-frame vector residual follows from the F idempotency and
-frame-sum generators. The unit hypothesis is needed only to divide by two. -/
+frame-sum generators. The hypothesis that 2 is invertible
+is needed only to divide by two. -/
 theorem product_mem_of_frame_residuals (I : Ideal P)
     (B : (κ → P) →ₗ[P] (κ → P) →ₗ[P] (κ → P)) (e : κ → P)
     (hComm : ∀ x y, B x y = B y x) (hUnit : ∀ x, B e x = x)
@@ -183,7 +178,7 @@ end CoordinateIdeal
 
 end FrameResiduals
 
-/- Existing nine type/seven theorem reports, plus the two definition reports. -/
+/- Nine type and seven theorem reports, plus two definition reports, for the declarations above. -/
 
 
 #check @FrameResiduals.idempotencyResidual

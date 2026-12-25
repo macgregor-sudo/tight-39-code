@@ -37,10 +37,10 @@ open CKM.NativeOrbitErrorTransfer CKM.NativeTightCode CKM.NativeExactFrameEnergy
 open SupportedStress.NativeFrames Option2.NativeStress
 open Filter Topology
 
-/-- On the canonical exact-frame class, the native energy gap controls the fourth
-powers of both distances to the same actual localized four-family saturation.
-The coefficient and orbit neighborhood may depend on the good phase. The overlap
-domain is explicit; no restricted sharpness or unrestricted energy claim is made. -/
+/-- On the canonical exact-frame class, the overlap-potential gap (README: loss gap)
+controls the fourth powers of both distances to the same localized four-family saturation.
+The coefficient and orbit neighborhood may depend on the good phase. The overlap domain
+is explicit; no restricted sharpness or claim for all configurations is made. -/
 theorem native_exact_frame_quartic_stability {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ)
     (φ : ℝ → ℝ) (I : Set ℝ) (hI : IsOpen I) (hconvex : Convex ℝ I)
     (hφ : ContDiffOn ℝ 2 φ I) (hbase : (1 / 3 : ℝ) ∈ I)

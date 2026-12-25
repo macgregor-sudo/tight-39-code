@@ -6,7 +6,7 @@ public import NativeSliceChartTransport
 
 /-! Project actual open raw solution pieces through the native group/slice
 product chart. The resulting ambient-open normal-slice patches have their whole
-original zero set exactly equal to the A5 ten-dimensional family block.
+original zero set exactly equal to the ten-dimensional family of one quartet.
  -/
 
 noncomputable section

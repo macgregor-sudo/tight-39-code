@@ -9,7 +9,7 @@ noncomputable section
 namespace Option2.NativeStress.PhaseBookComplexificationA6
 open BookHT WithLp
 
-/-- Twelve actual complex Book entries, each split into its real0/imaginary1 parts. -/
+/-- The twelve complex entries of `u`, each split into its real part (0) and imaginary part (1). -/
 abbrev BookRealIndex := (Fin 4 × Fin 3) × Fin 2
 abbrev CoordinateIndex := Fin 56 ⊕ BookRealIndex
 
@@ -42,7 +42,7 @@ def bookRealEquiv : Blocks ≃ₗ[ℝ] (BookRealIndex → ℝ) where
 theorem card_BookRealIndex : Fintype.card BookRealIndex = 24 := by decide +kernel
 theorem card_CoordinateIndex : Fintype.card CoordinateIndex = 80 := by decide +kernel
 
-/-- Common56 and Book24 coordinates stay distinguished at the type level. -/
+/-- The 56 common coordinates and the 24 coordinates of `u` stay distinguished at the type level. -/
 def splitCoordinates (R : Type*) [Semiring R] :
     (CoordinateIndex → R) ≃ₗ[R] ((Fin 56 → R) × (BookRealIndex → R)) :=
   LinearEquiv.sumArrowLequivProdArrow _ _ R R

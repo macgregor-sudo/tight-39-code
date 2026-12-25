@@ -5,8 +5,8 @@ public import NativePhaseRangeReduction
 
 @[expose] public section
 
-/-! The native all-phase H field on the actual reduced sheet. The fixed Book
-direction is independent of the varying sheet point. All residual rows remain. -/
+/-! The native all-phase field of H stresses on the reduced sheet, the family of one quartet. The
+fixed transverse direction is independent of the varying sheet point. All residual rows remain. -/
 set_option Elab.async false
 set_option maxRecDepth 8192
 noncomputable section

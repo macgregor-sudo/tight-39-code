@@ -28,9 +28,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 /-! ## Helper products among idempotents and slots
 
-Adapted from `RealOrbitSlice/Native/DerivationDimension/Rigidity.lean` (earlier first-party
-work, package real-orbit-slice-2026-10-24), restated over the frozen `jordan_idem*_left` of
-`NativeTrialityPeirce`. -/
+First-party, stated over the `jordan_idem*_left` of `NativeTrialityPeirce`. -/
 
 theorem neg_o01 (x : Albert) : (-x).o01 = -x.o01 := rfl
 theorem neg_o02 (x : Albert) : (-x).o02 = -x.o02 := rfl

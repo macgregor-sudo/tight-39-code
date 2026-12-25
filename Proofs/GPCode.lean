@@ -6,11 +6,11 @@ public import ULCode
 @[expose] public section
 
 /-!
-# Accumulation in the unlabelled tight-code quotient
+# Accumulation in the unlabeled tight-code quotient
 
 `codeClass u` is the class of the literal configuration in `CodeModuli = tightLocus / (G × S₃₉)`,
 formed with the existing constructor and `literalCfg_mem_tightLocus`. It is continuous, so the
-labelled sequences of `GPLabelled` give classes converging to the class at the limiting phase. The
+labeled sequences of `GPLabelled` give classes converging to the class at the limiting phase. The
 classes are not asserted pairwise distinct or different from the limit.
 -/
 
@@ -22,7 +22,7 @@ open Option2.NativeStress.AnalyticDerivative (originalF)
 
 namespace CKM.NativeGoodPhase
 
-/-- The native quotient map from phases to unlabelled tight codes. -/
+/-- The native quotient map from phases to unlabeled tight codes. -/
 def codeClass (u : PhaseTorus) : CodeModuli :=
   Quotient.mk codeSetoid ⟨literalCfg u.1, literalCfg_mem_tightLocus u.1 u.2⟩
 
@@ -38,7 +38,7 @@ theorem exists_seq_goodAvoid_code {p : MvPolynomial (Fin 4) ℂ} (hp : p ≠ 0) 
       (∀ n, literalCfg (u n).1 ∈ tightLocus) ∧
       Tendsto (fun n => literalCfg (u n).1) atTop (𝓝 (literalCfg u₀.1)) ∧
       Tendsto (fun n => codeClass (u n)) atTop (𝓝 (codeClass u₀)) := by
-  -- The labelled sequence, with tight-code membership and the class limit by continuity.
+  -- The labeled sequence, with tight-code membership and the class limit by continuity.
   obtain ⟨u, hu, hne, ht, hF, hcfg⟩ := exists_seq_goodAvoid_labelled hp u₀
   exact ⟨u, hu, hne, ht, hF, fun n => literalCfg_mem_tightLocus (u n).1 (u n).2, hcfg,
     (continuous_codeClass.tendsto u₀).comp ht⟩

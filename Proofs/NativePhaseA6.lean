@@ -7,7 +7,7 @@ public import NativePhaseRealLocus
 
 @[expose] public section
 
-/-! Native A6 assembly on the exact good-phase/Jacobian-pivot locus.
+/-! The complex local algebra at good (nonresonant) phases where the selected minor is nonzero.
 Conclusions use analytic local algebras, their top minimal primes and actual
 branch pullbacks. The real statements concern the four retained branch
 families; no all-component or all-real-zero exhaustion is asserted. -/
@@ -21,8 +21,8 @@ open PhaseEntireFamilyA6 PhaseRealLocusA6 PhaseRealSliceNormalFormA6
 open ConvergentResidualJets Filter Polynomial
 open scoped Topology
 
-/-- The actual twelve-test good-phase locus intersected with the actual
-selected native 973-minor locus, in the original four unit phase variables. -/
+/-- The good phases (twelve tests) where the selected native 973-minor is nonzero,
+in the original four unit phase variables. -/
 def nativeA6Locus : Set NativePhaseTorus :=
   {u | IsGoodPhase u.1} ∩ nativePivotLocus
 
@@ -95,7 +95,7 @@ structure NativeA6LocalAlgebra (u : NativePhaseTorus) : Prop where
               (∀ j : Fin 4, j ≠ H → (Φ.symm n).2.1 j = 0) ∧
               (Φ.symm n).2.2 = 0)
 
-/-- All output facts follow on the explicit native locus, with no extra
+/-- All output facts follow on `nativeA6Locus`, with no extra
 rank, quadratic, branch, Hilbert or multiplicity hypotheses. -/
 theorem native_phase_A6 (u : NativePhaseTorus) (hu : u ∈ nativeA6Locus) :
     NativeA6LocalAlgebra u := by

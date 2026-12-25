@@ -6,7 +6,7 @@ public import NativePhasePivotLocus
 @[expose] public section
 
 /-!
-Native original-code accumulation on the joint good-phase and selected-minor locus.
+Good (nonresonant) phases where the selected minor is nonzero accumulate at the original code.
 This imports the existing native polynomial-pivot and quotient-continuity proofs;
 it copies no upstream implementation. No distinctness of quotient classes is claimed.
 -/
@@ -19,7 +19,7 @@ open Option2.NativeStress.PhasePivotLocusA6
 namespace Option2.NativeStress.NativeOriginalCodeA7
 
 /-- The original literal code, with all four phases equal to one, in the actual
-unlabelled quotient by Albert automorphisms and point permutations. -/
+unlabeled quotient by Albert automorphisms and point permutations. -/
 abbrev originalCode : CodeModuli := codeClass onePhase
 
 theorem good_pivot_iff_goodAvoid (u : PhaseTorus) :
@@ -27,8 +27,8 @@ theorem good_pivot_iff_goodAvoid (u : PhaseTorus) :
   rw [nativePivotLocus_eq_polynomial]
   rfl
 
-/-- The good phases used by the current analytic construction, including its
-actual selected-minor hypothesis, accumulate at the original code. -/
+/-- The good phases where the selected minor is nonzero, as used by the analytic
+construction, accumulate at the original code. -/
 theorem exists_good_pivot_code_mem_nhds {V : Set CodeModuli}
     (hV : V ∈ 𝓝 originalCode) :
     ∃ u : PhaseTorus, u ≠ onePhase ∧ IsGoodPhase u.1 ∧

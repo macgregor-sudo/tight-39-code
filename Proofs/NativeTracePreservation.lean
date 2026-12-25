@@ -8,7 +8,7 @@ public import Mathlib.LinearAlgebra.Trace
 /-!
 Intrinsic native trace preservation from Jordan-product preservation.
 The left multiplication operator and upper-coordinate equivalence are the
-accepted native ones; no coordinate tensor or certificate is generated.
+native ones; no coordinate tensor or certificate is generated.
 First-party symbolic proof composition with pinned Mathlib trace APIs
 (065356127b1dc0016f66b7283ce0ce2c4055aa55, Apache-2.0).
 Thanks to the native-model and Mathlib contributors. “If I have seen further

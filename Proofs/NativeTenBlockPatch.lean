@@ -4,8 +4,8 @@ public import NativeSliceChartIsolation
 
 @[expose] public section
 
-/-! Extract a genuine open ten-parameter homeomorphism from the actual A5
-slice block after whole-slice isolation.  -/
+/-! Extract a genuine open ten-parameter homeomorphism from the slice
+block of one family after whole-slice isolation.  -/
 noncomputable section
 namespace Option2.NativeStress.TenBlockPatchA7
 open CKM.NativeFirstOrder CKM.NativeGroupSlice CKM.NativeFourFamily

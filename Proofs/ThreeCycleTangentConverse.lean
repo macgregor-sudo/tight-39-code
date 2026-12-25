@@ -9,7 +9,8 @@ The hypotheses are anti-Hermiticity, trace zero, common within-block diagonals,
 and the existing scalar pair equations. Every ordered pair and the original
 Gram/determinant residuals are checked below; no unspecified compatibility
 predicate or derivative-kernel equality is assumed.
-First-party proof; unchanged imported mathlib provenance. No release license assigned.
+First-party proof; unchanged imported mathlib provenance.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 @[expose] public section

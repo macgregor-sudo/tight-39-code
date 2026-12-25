@@ -5,15 +5,16 @@ public import A5Misc
 @[expose] public section
 
 /-!
-# The compensated `K`-action on configurations: invariance and fixed dimensions (piece KLIN)
+# The compensated `K`-action on configurations: invariance and fixed dimensions
 
 `kAct H` (A4's `confGen`) fixes `P` at every unit phase (A3's `AnchorBinding.generator_fixes`),
 intertwines the `G`-action with conjugation `kConj H`, and preserves `T` (A3/A4 `tanAction`),
-`O` (`confGen_R0/R1_evalDer`) and `N = O^⊥` (native automorphisms preserve the trace pairing).
+`O` (`confGen_R0/R1_evalDer`) and `N = O^⊥` (native automorphisms preserve the trace form).
 Hence `T = O ⊕ (T ∩ N)` `K`-stably and `dim Q^H = (26 + 2r_H) - 16`, `dim Q^K = 8 - 4`
-(A4 `finrank_tanAction_fixH/K`, `finrank_orbit_fixH/K`), `dim (T ∩ N) = 80 - 52` at good phases.
+(A4 `finrank_tanAction_fixH/K`, `finrank_orbit_fixH/K`), `dim (T ∩ N) = 80 - 52` at nonresonant
+phases (`IsGoodPhase`).
 Averaging projectors `P_H = (1 + k_H + k_H²)/3`, `P_K = (1/9) Σ k` satisfy `Σ_H P_H = 1 + 3 P_K`, so
-`T ∩ N = Σ_H Q^H` (A3's `A3Averaging` projectors are private; build local ones).
+`T ∩ N = Σ_H Q^H` (A3's `A3Averaging` projectors are private, so local ones are built here).
 -/
 
 noncomputable section
@@ -27,7 +28,7 @@ open CKM.NativeIntrinsicTriality NativePolynomial
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-! ## Helpers (piece KLIN) -/
+/-! ## Helpers -/
 
 theorem klin_R_commute : Commute R0 R1 := R0_mul_R1_comm
 
@@ -75,7 +76,7 @@ theorem klin_fixes {ξ : Fin 4 → ℂ} (hξ : IsUnitPhase ξ) (H : Fin 4) (i : 
     anchorGenerator H (literalPoint ξ (outcomeShift (anchorShift H) i)) = literalPoint ξ i :=
   (anchorBinding_nonempty ξ hξ H).some.generator_fixes i
 
-/-- The compensated action preserves the configuration trace pairing. -/
+/-- The compensated action preserves the trace form on configurations. -/
 theorem klin_cfgPairing_kAct (H : Fin 4) (C C' : Cfg) :
     cfgPairing (kAct H C) (kAct H C') = cfgPairing C C' := by
   have hg := isNativeAut_anchorGenerator H
@@ -161,7 +162,7 @@ theorem kAct_three : kAct 3 = kAct 0 ^ 2 * kAct 1 := by
   rw [← pow_one (kAct 1)]
   exact (confGen_word 2 1 compensated_anchor3).symm
 
-/-! ## Linear-algebra helpers (piece KLIN) -/
+/-! ## Linear-algebra helpers -/
 
 /-- Unnormalised averaging operator `1 + g + g²`. -/
 def klinAvg {V : Type*} [AddCommGroup V] [Module ℝ V] (g : Module.End ℝ V) : Module.End ℝ V :=

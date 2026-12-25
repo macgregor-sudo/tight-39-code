@@ -27,7 +27,7 @@ structure Q12 where
 
 namespace Q12
 
-/-- Literal constructor fixed in `briefs/Q12-LITERAL-FORMAT.md`:
+/-- Literal constructor:
 `lit A B C D N = (A + B·i + C·√3 + D·i·√3) / N`. Uses core `mkRat` (normalising). -/
 def lit (A B C D : ℤ) (N : ℕ) : Q12 := ⟨mkRat A N, mkRat B N, mkRat C N, mkRat D N⟩
 
@@ -158,7 +158,7 @@ instance : CharZero Q12 where
 def I : Q12 := ⟨0, 1, 0, 0⟩
 def sqrt3 : Q12 := ⟨0, 0, 1, 0⟩
 def omega : Q12 := ⟨-1/2, 0, 0, 1/2⟩
-/-- The four exact rational unit-circle phases (A, B, C, D order). -/
+/-- The four coordinates of the base parameter `ξ_*`, on the unit circle (A, B, C, D order). -/
 def phase : Fin 4 → Q12 :=
   ![⟨3/5, 4/5, 0, 0⟩, ⟨5/13, 12/13, 0, 0⟩, ⟨15/17, 8/17, 0, 0⟩, ⟨21/29, 20/29, 0, 0⟩]
 
@@ -222,12 +222,12 @@ theorem toComplex_I : toComplex I = Complex.I := by simp [toComplex_apply, I]
 theorem toComplex_sqrt3 : toComplex sqrt3 = (Real.sqrt 3 : ℂ) := by
   simp [toComplex_apply, sqrt3]
 
-/-- Matches `omega` of the native model (NativeIncludedQuartetReadouts.lean line 1923). -/
+/-- Matches `omega` of the native model (NativeIncludedQuartetReadouts.lean). -/
 theorem toComplex_omega :
     toComplex omega = (-1 + Complex.I * (Real.sqrt 3 : ℂ)) / 2 := by
   simp only [toComplex_apply, omega]; push_cast; ring
 
-/-- Matches `exactPhases` (NativeExactCKMConfiguration.lean lines 43–46) entrywise;
+/-- Matches `exactPhases` (NativeExactCKMConfiguration.lean) entrywise;
 `exactPhases k` unfolds to the right-hand side by `rfl`. -/
 theorem toComplex_phase (k : Fin 4) :
     toComplex (phase k) = (![(3 + 4 * Complex.I) / 5, (5 + 12 * Complex.I) / 13,

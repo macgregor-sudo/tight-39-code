@@ -22,10 +22,6 @@ that Robert MacGregor directs the AI-generated development and is the maintainer
 SPDX-License-Identifier: Apache-2.0
 Modification: declarations moved from namespace `Glennie` to `CKM.NativeDerivationTriality.Reuse` (with `open Glennie`),
 laws already present in the closure omitted; bodies unchanged.
-
-Second-hand copy: this file is identical to the earlier source port `RealOrbitSlice/Reuse/AlgebraLaws.lean`
-(sha256 0f58e39c850d1148b46e9327358fa5a0d787822a39da3761f900c6ccda246fb5, package claude-real-orbit-slice-2026-10-24) except that the
-namespace `RealOrbitSlice.Reuse` is renamed `CKM.NativeDerivationTriality.Reuse` and module names are flattened.
 -/
 
 @[expose] public section

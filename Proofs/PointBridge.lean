@@ -3,15 +3,15 @@ module
 public import NativeExactCKMAllF
 
 /-!
-# Point bridge, part P1: the accepted real CKM point, complexified
+# The configuration `P(ξ_*)` as a complex zero of the equations
 
-The accepted real theorems `ExactCKMAllF.all_fRow_eval_zero` and
-`ExactCKMAllG.all_gRow_eval_zero` are transported to the complex point
+`ξ_*` is the base parameter, `exactPhases` (Appendix C of the paper). The real theorems
+`ExactCKMAllF.all_fRow_eval_zero` and `ExactCKMAllG.all_gRow_eval_zero` carry over to the vector
 `P v = ((pointCoordinates v : ℝ) : ℂ)` through one generic lemma: the
 coefficient map along any ring hom `f` sends the literal F/G rows at `(h, t)`
 to the literal rows at `(f h, f t)`. No row is re-expanded.
 
-First-party composition of accepted project definitions and Mathlib API
+First-party composition of project definitions and Mathlib API
 (`MvPolynomial.eval_map`, `MvPolynomial.eval₂_comp`); no borrowed proof text.
 -/
 
@@ -85,7 +85,7 @@ theorem map_gRow (f : R →+* S) (h t : R) (r : Fin 3159) :
 
 end Rows
 
-/-- The accepted exact real point, complexified, in the original 1053 variables. -/
+/-- The configuration `P(ξ_*)` as a complex vector, in the original 1053 variables. -/
 def P : Fin 1053 → ℂ := fun v => ((pointCoordinates v : ℝ) : ℂ)
 
 private theorem half_complex : (1/2 : ℂ) = Complex.ofRealHom (1/2 : ℝ) := by
@@ -99,25 +99,25 @@ theorem eval_P_map (p : MvPolynomial (Fin 1053) ℝ) :
   rw [eval_map]
   exact (eval₂_comp Complex.ofRealHom pointCoordinates p).symm
 
-/-- P1: every original F row vanishes at the complexified point over ℂ. -/
+/-- Every row of F vanishes at `P` over ℂ. -/
 theorem hPoint (r : Fin 2184) :
     eval P (NativePolynomial.ConfigurationResiduals.fRow (1/2 : ℂ) (1/3 : ℂ) r) = 0 := by
   rw [half_complex, third_complex, ← Rows.map_fRow, eval_P_map,
     QuadraticCertificate.ExactCKMAllF.all_fRow_eval_zero r, Complex.ofReal_zero]
 
-/-- P1 with the consumer's literal lambda (definitionally the same point). -/
+/-- The same with `P` written out as a function. -/
 theorem hPoint_lambda (r : Fin 2184) :
     eval (fun v => ((pointCoordinates v : ℝ) : ℂ))
       (NativePolynomial.ConfigurationResiduals.fRow (1/2 : ℂ) (1/3 : ℂ) r) = 0 :=
   hPoint r
 
-/-- The same for every original G row. -/
+/-- The same for G: zero products within a frame replace the zero overlaps there and unit traces. -/
 theorem hPointG (r : Fin 3159) :
     eval P (NativePolynomial.ConfigurationResiduals.gRow (1/2 : ℂ) (1/3 : ℂ) r) = 0 := by
   rw [half_complex, third_complex, ← Rows.map_gRow, eval_P_map,
     QuadraticCertificate.ExactCKMAllG.all_gRow_eval_zero r, Complex.ofReal_zero]
 
-/-- P4 (first control): no F row evaluates to one at P. -/
+/-- A check: no row of F takes the value one at `P`. -/
 theorem hPoint_ne_one (r : Fin 2184) :
     eval P (NativePolynomial.ConfigurationResiduals.fRow (1/2 : ℂ) (1/3 : ℂ) r) ≠ 1 := by
   rw [hPoint r]; exact zero_ne_one

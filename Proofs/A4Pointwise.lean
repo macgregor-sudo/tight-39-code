@@ -7,20 +7,23 @@ public import A4Torus
 /-!
 # The four pointwise factors and their hexagons
 
-For each anchor subgroup `H`, `J^H` is the fixed algebra of its generator (A3's `anchorGenerator H`)
-and `pointwiseFactor H` is the actual Lie algebra of native derivations vanishing on `J^H` (the
-pointwise `su(3)` factor). It lies in `s`, is normalized by `t`, has dimension eight, meets `t` in
-dimension two, and its root planes are exactly the labelled hexagon of `H`.
+For each anchor subgroup `H`, the marked subalgebra `J^H` is the fixed algebra of its generator
+(A3's `anchorGenerator H`) and `pointwiseFactor H` is the actual Lie algebra of native derivations
+vanishing on `J^H` (the pointwise `su(3)` factor). It lies in `s`, is normalized by `t`, has
+dimension eight, meets `t` in dimension two, and its root planes are exactly the labeled hexagon of
+`H`.
 
-The factor of `H₀` is bound with weights `(ε₂, ε₃, −ε₄)`: on the three `R0`-moving planes of the
+The factor of `H₀` has weights `(ε₂, ε₃, −ε₄)`: on the three `R0`-moving planes of the
 first cyclic slot `o12`, `R0` acts as `−1/2 − (√3/2) I` for the complex structure
 `I = J₁ + J₂ − J₃`, and `t` acts there `I`-linearly with weights `(ε₂, ε₃, −ε₄)`; the hexagon of `H₀`
 is the set of their differences. The other three factors are the transports of the first by A3's
 signed transports `T₁, T₂, T₃` (`transportT 0, 1, 2`).
 
-Intended route: explicit related triples for the 28 root-basis elements (their first and third
-components are signed root vectors / half-sums of plane rotations; see the numeric notes), verified
-on the octonion basis, give the `o01` and `o02` components of `sRootX α`, `sRootY α`.
+Proof: explicit related triples for the twelve root vectors `X_α` and the four Cartan generators
+(their first and third components are signed root vectors, respectively half-sums of plane
+rotations), verified in the eight real coordinates of the octonions, give the `o01` and `o02`
+components of `sRootX α` and of the generators of `t`; the statements for `sRootY α` follow by a
+bracket with an element of `t`.
 -/
 
 noncomputable section
@@ -930,7 +933,7 @@ theorem finrank_pointwiseFactor_inf_cartan (H : Fin 4) :
 
 /-! ### The hexagon span and the dimension count -/
 
-/-- The six hexagon root vectors of `H`. -/
+/-- The root vectors `X_α`, `Y_α` of the three positive roots `α` of the hexagon of `H`. -/
 def pwf_hexVec (H : Fin 4) (jb : Fin 3 × Bool) : Module.End ℝ Albert :=
   if jb.2 then (sRootY (rowRoot H jb.1).1 : Module.End ℝ Albert) else (sRootX (rowRoot H jb.1).1 : Module.End ℝ Albert)
 

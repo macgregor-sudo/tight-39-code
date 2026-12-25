@@ -6,13 +6,13 @@ public import GSConsumer
 @[expose] public section
 
 /-!
-# Phase predicate, phase variation and the central redundancy (piece MISC)
+# Nonresonance, phase variation and the central redundancy
 
-`IsGoodPhase` is equivalent to all four resonance counts vanishing (A3's `resonanceCount`); the
-nonresonant phase `xiNonres` of the group/slice consumer is good; goodness is open within the unit
-torus. The pre-saturation family `preCfg` has exactly the simultaneous central redundancy
-`(g, h) ↦ (ζ g, ζ h)`, `ζ³ = 1` (MASTER §6.7: the identity label gives `g h'ᴴ`-agreement,
-commuting with the clock and shift labels forces a scalar, the `(0,2)` label gives `d = d'`).
+`IsGoodPhase` says that the parameter is nonresonant. It is equivalent to all four resonance counts
+(`resonanceCount`) vanishing; `xiNonres` of `GSConsumer.lean` is nonresonant; nonresonance is open
+within the unit torus. The pre-saturation family `preCfg` has exactly the simultaneous central
+redundancy `(g, h) ↦ (ζ g, ζ h)`, `ζ³ = 1`: the identity label gives `g h'ᴴ`-agreement,
+commuting with the clock and shift labels forces a scalar, the `(0,2)` label gives `d = d'`.
 -/
 
 noncomputable section
@@ -118,9 +118,9 @@ private lemma misc_star_of_cube {ζ : ℂ} (h : ζ ^ 3 = 1) : star ζ = ζ ^ 2 :
     _ = ζ ^ 2 := by rw [misc_star_mul_of_cube h, one_mul]
 
 
-/-- Central redundancy of the hidden family: the identity, clock and shift labels force
-`Lᴴ g'ᴴ g L` to be a scalar `ζ₀` with `ζ₀³ = 1` (determinants), so `g' = ζ₀² g`, `h' = ζ₀² h`; the
-`(0,2)` label then gives `d = d'`. -/
+/-- Central redundancy of the nine components `B` (`hidFamily`): the identity, clock and shift
+labels force `Lᴴ g'ᴴ g L` to be a scalar `ζ₀` with `ζ₀³ = 1` (determinants), so `g' = ζ₀² g`,
+`h' = ζ₀² h`; the `(0,2)` label then gives `d = d'`. -/
 private theorem misc_hidFamily_eq_iff {ξ₀ : Fin 4 → ℂ} (hξ₀ : IsUnitPhase ξ₀) (H : Fin 4)
     {g h g' h' : Mat} (hg : g ∈ Matrix.specialUnitaryGroup Index ℂ)
     (hh : h ∈ Matrix.specialUnitaryGroup Index ℂ) (hg' : g' ∈ Matrix.specialUnitaryGroup Index ℂ)
@@ -225,8 +225,8 @@ private theorem misc_hidFamily_eq_iff {ξ₀ : Fin 4 → ℂ} (hξ₀ : IsUnitPh
       one_smul]
 
 
-/-- Equal raw configurations have equal hidden families: `upperCoordinates`, `anchorΨinv H` and
-`nativeComplementaryPoint` are injective and `anchorRelabel H` is a bijection. -/
+/-- Equal raw configurations have equal components `B` (`hidFamily`): `upperCoordinates`,
+`anchorΨinv H` and `nativeComplementaryPoint` are injective and `anchorRelabel H` is a bijection. -/
 private theorem misc_preCfg_eq_iff_hid (ξ₀ : Fin 4 → ℂ) (H : Fin 4) (g h g' h' : Mat)
     (d d' : PhaseTriple) :
     preCfg ξ₀ H g h d = preCfg ξ₀ H g' h' d' ↔ hidFamily ξ₀ H g h d = hidFamily ξ₀ H g' h' d' := by
@@ -287,7 +287,7 @@ theorem torusPhase_zero (d₀ : PhaseTriple) : torusPhase d₀ 0 = d₀ := by
   funext j
   rcases misc_indexCases j with rfl | rfl | rfl <;> simp [torusPhase, torusAngles]
 
-/-- Goodness is open within the unit torus. -/
+/-- Nonresonance is open within the unit torus. -/
 theorem exists_nhds_isGoodPhase {ξ₀ : Fin 4 → ℂ} (hξ₀ : IsGoodPhase ξ₀) :
     ∃ V ∈ 𝓝 ξ₀, ∀ ξ ∈ V, IsUnitPhase ξ → IsGoodPhase ξ := by
   have hne : ∀ a, ξ₀ a ≠ 0 := fun a h0 => by

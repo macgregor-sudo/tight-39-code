@@ -6,10 +6,10 @@ public import Q12
 @[expose] public section
 
 /-!
-Q12 representation of the existing native H literal fields, without a second
+The coefficients of `NativeHWeights` in Q12 = ℚ(i,√3), without a second
 input table. The same hSpec controls signs and conjugations, and the same
 rawEntries controls every row and its order. This ordinary representation
-equality makes no Jacobian, equilibrium, phase-continuation or native R claim.
+equality makes no Jacobian, equilibrium or phase-continuation claim.
 The Q12 implementation and its embedding lemmas are imported unchanged from
 the same source family; no proof body is copied.
 -/
@@ -21,7 +21,7 @@ namespace Option2.NativeStress.NativeH
 open scoped BigOperators
 open ConfigurationResidualIndices
 
-/-- Interpret precisely the five already-frozen integer fields over Q12. -/
+/-- Interpret precisely the five already-integer fields over Q12. -/
 def Literal.toQ12 (c : Literal) : Q12 :=
   Q12.lit c.A c.B c.C c.D c.denominator
 
@@ -29,7 +29,7 @@ theorem Literal.toQ12_toComplex (c : Literal) :
     Q12.toComplex c.toQ12 = c.toComplex := by
   exact Q12.toComplex_lit c.A c.B c.C c.D c.denominator
 
-/-- Existing H orientation, applied to the same literal before complex casting. -/
+/-- The conjugation and sign choice of `hSpec`, applied before complex casting. -/
 def orientedQ12 (s : HSpec) (c : Literal) : Q12 :=
   let z := if s.conjugated then Q12.conj c.toQ12 else c.toQ12
   if s.negated then -z else z

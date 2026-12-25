@@ -41,7 +41,7 @@ theorem kPairs_entries {pr : ℕ × ℕ × ℕ × List KLit × List KLit} (h : p
   simp only [Bool.and_eq_true, List.all_eq_true] at hw
   exact ⟨hw.1.1.1, hw.1.1.2⟩
 
-/-- The Q12 literal reading of the JSON equals half the Gaussian-integer reading. -/
+/-- The Q12 literal reading of the table equals half the Gaussian-integer reading. -/
 theorem kMat_eq_kZ (j : Fin 24) (k c : Fin 27) : kMat j k c = kHalf * gToQ12 (kZ j k c) := by
   unfold kMat kZ
   cases h : kPairOf j with
@@ -87,14 +87,14 @@ theorem kZ_bar (j : Fin 24) (k c : Fin 27) :
     rw [Dictionary.coordinateBar_involutive j] at h2
     rw [h2, star_neg, star_star, neg_neg]
 
-/-- Real structure of the JSON operators: `K_{j̄} = −conj K_j` with the accepted coordinate bar. -/
+/-- Real structure of the tabulated operators: `K_{j̄} = −conj K_j` with the coordinate bar. -/
 theorem kMat_bar (j : Fin 24) (k c : Fin 27) :
     kMat (Dictionary.coordinateBar j) k c = -Q12.conj (kMat j k c) := by
   have hh : Q12.conj kHalf = kHalf := by decide +kernel
   rw [kMat_eq_kZ, kMat_eq_kZ, kZ_bar, map_neg, gToQ12_star, map_mul, hh]
   ring
 
-/-- Accepted conjugation symmetry of the sheet operator on conjugation-fixed inputs. -/
+/-- Conjugation symmetry of the sheet operator on conjugation-fixed inputs. -/
 theorem q12Op_bar (b : Fin 24) (x : Fin 27 → Q12) (hx : ∀ m, Q12.conj (x m) = x m) (k : Fin 27) :
     q12Op (basisBar b) x k = -Q12.conj (q12Op b x k) := by
   have hs := (basisBar_sheet_root b).1
@@ -132,7 +132,7 @@ theorem single_conj (c m : Fin 27) :
   · subst hm; rw [Pi.single_eq_same, map_one]
   · rw [Pi.single_eq_of_ne hm, map_zero]
 
-/-- JSON = Lean: every entry of every fixed operator equals the accepted Q12 sheet operator. -/
+/-- Table = operator: every entry of every fixed operator equals the Q12 sheet operator. -/
 theorem kMat_eq_q12Op (j : Fin 24) (c k : Fin 27) :
     kMat j k c = q12Op (eigenIndex j) (Pi.single c 1) k := by
   rcases indep_or_bar j with h | h

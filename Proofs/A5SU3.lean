@@ -178,7 +178,7 @@ theorem su_det_exp_skew (X : Matrix (Fin 3) (Fin 3) ℂ) (hX : Xᴴ = -X) (htr :
   rw [← Complex.exp_sum, htrD, Complex.exp_zero]
 
 
-/-- `det (exp X) = 1` for traceless skew-Hermitian `X`, through the spectral theorem. -/
+/-- `suExp k` lies in `SU(3)` for every `k`. -/
 theorem suExp_mem_specialUnitaryGroup (k : Fin 8 → ℝ) :
     suExp k ∈ Matrix.specialUnitaryGroup (Fin 3) ℂ :=
   Matrix.mem_specialUnitaryGroup_iff.mpr

@@ -6,12 +6,12 @@ public import HTPhaseCompleteHStress
 
 /-!
 # H covectors at phase ξ: explicit row formulas, unit-character normalisation, packaging
-
 `ellH ξ hξ i a := c_ia(U)⁻¹ • (weightC i a ∘ ρ_{d_i(U)⁻¹})`, `U = ξ / exactPhases`, with the unit
 monomial `c_ia(U) = U^{cExp i a}`: `c_0a = c_1a = 1`, `(c_20, c_21, c_22) = ((u0u1)⁻¹, u0, u1)`,
-`(c_30, c_31, c_32) = (u3, (u2u3)⁻¹, u2)` for the LEAN-ORIENTED weights `weightC` (hSpec conjugates
-components (2,0), (3,1), (1,2)); exact Python, py/orient_c.py at xi1, py/run_H2.out for the Book orientation; it is needed only for the value
-identity; equilibrium holds for every normalisation). Names follow the covector interface
+`(c_30, c_31, c_32) = (u3, (u2u3)⁻¹, u2)` for the weights `weightC` in their Lean orientation
+(`hSpec` conjugates components (2,0), (3,1), (1,2)).
+The normalization by `c_ia` is needed
+only for the value identity; equilibrium holds for every choice. Names follow the covector interface
 (`ellH`, `residualOf`, `residualHxi`, `H_equilibrium`).
 -/
 
@@ -133,7 +133,7 @@ def cExp (i : Fin 4) (a : Fin 3) : Ex :=
 noncomputable def ellH (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (i : Fin 4) (a : Fin 3) : Weights :=
   fun r => mono (Ux ξ hξ) (Ex.neg (cExp i a)) * ellRaw ξ hξ i a r
 
-/-- Same packaging as the accepted `NativeH.residualContraction`. -/
+/-- Same packaging as `NativeH.residualContraction`. -/
 def residualOf (ell : Fin 4 → Fin 3 → Weights) : (Fin 2184 → ℝ) →L[ℝ] BookHT.Blocks :=
   ContinuousLinearMap.pi fun i =>
     (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℂ)).symm.toContinuousLinearMap.comp

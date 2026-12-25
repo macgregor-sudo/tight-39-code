@@ -5,10 +5,10 @@ public import HTPhaseCompleteDirection
 @[expose] public section
 
 /-!
-# `Vxi` against the actual A5 family variation at every unit phase
-
+# `Vxi` against the derivatives of the four families at every unit phase
+Here `H` is the index of a quartet, not the quadratic map `H` (`BookHT.H`).
 * `Vxi_axis`: on Book block `H`, `Vxi ξ (single H u) = pack (preVar ξ hξ H (X, X, 0))`,
-  `X = axisParameters H u` (the accepted seed parameter map, unchanged);
+  `X = axisParameters H u` (the same parameter map as at the base parameter ξ_*);
 * `Vxi_family`, `unpack_Vxi`: the packed family-variation identities;
 * `preVar_simultaneous_eq`: the simultaneous direction `(X, X, 0)` is the slice-family direction
   `(X, 0, 0)` MINUS the exhibited orbit vector `orbitMapC ξ (gaugeDer H X)` (`gaugeDer H X ∈ derC`);
@@ -30,7 +30,7 @@ open QuadraticCertificate.ExactCKMConfiguration
 open NativePolynomial
 open scoped ComplexConjugate
 
-/-- Actual simultaneous family derivative of anchor `H`, packed. -/
+/-- Simultaneous derivative of the family of quartet `H`, packed. -/
 def famL (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (H : Fin 4) : (Fin 8 → ℝ) →L[ℝ] (Fin 1053 → ℝ) :=
   packCLM.comp ((preDer ξ hξ H).comp simultaneousParameters)
 
@@ -62,8 +62,8 @@ private theorem map_neg_half' (F : (Fin 8 → ℝ) →L[ℝ] (Fin 1053 → ℝ))
     F (Pi.single m (-(1/2) : ℝ)) = (-(1/2) : ℝ) • F (Pi.single m 1) := map_single' F m _
 
 set_option maxHeartbeats 800000 in
-/-- Book block `H` of the phase direction is the actual simultaneous family of anchor `H`, through the
-accepted parameter map `axisParameters` — at every unit phase. -/
+/-- Book block `H` of the phase direction is the simultaneous family derivative of quartet `H`,
+through the parameter map `axisParameters` — at every unit phase. -/
 theorem Vxi_axis (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (H : Fin 4) (u : BookHT.Triple) :
     Vxi ξ hξ (Pi.single H u) = famL ξ hξ H (axisParameters H u) := by
   rw [Vxi_apply]

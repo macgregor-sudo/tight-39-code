@@ -193,8 +193,8 @@ theorem orbit_transfer_with_family_shrink (ξ : Fin 4 → ℂ) (hξ : IsGoodPhas
 def rawUnion (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (U : Fin 4 → Set RawParam62) : Set Cfg :=
   ⋃ i, rawMap62 ξ hξ i '' U i
 
-/-- The exact neighborhoods delivered by accepted rawFamily_descends identify the actual
-four-family raw germ with the actual saturation. Further neighborhood compatibility with a
+/-- The neighborhoods delivered by rawFamily_descends identify the germ of the four raw families
+(62 parameters, before projection to the slice) with the actual saturation. Compatibility with a
 normal estimate must retain these explicit parameters; no arbitrary shrink is asserted. -/
 theorem raw_saturation_germ (ξ : Fin 4 → ℂ) (hξ : IsGoodPhase ξ) :
     ∃ (U : Fin 4 → Set RawParam62) (V : Fin 4 → Set SliceParam),
@@ -246,7 +246,7 @@ theorem orbit_transfer_from_smaller_family (ξ : Fin 4 → ℂ) (hξ : IsGoodPha
     (Metric.infDist_le_infDist_of_subset hs (sliceUnion_nonempty ξ hξ.1 Vsmall hsmall)) 2).trans hd
 
 /-- One conditional raw/slice/orbit endpoint. The exact raw neighborhoods are selected by
-accepted descent. The normal estimate may use any smaller genuine parameter neighborhoods,
+the descent theorem. The normal estimate may use any smaller genuine parameter neighborhoods,
 so it can be supplied after intersecting them with an independent normal-local neighborhood. -/
 theorem raw_orbit_transfer (ξ : Fin 4 → ℂ) (hξ : IsGoodPhase ξ) :
     ∃ (Uraw : Fin 4 → Set RawParam62) (Vraw : Fin 4 → Set SliceParam),

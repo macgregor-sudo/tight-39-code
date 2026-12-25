@@ -7,17 +7,18 @@ public import ULCodeDict
 /-!
 # The code-space bridge: `Z / (G × Π) ≃ₜ` tight native codes modulo `G × S₃₉` 
 
-The tight-code dictionary is supplied by `ULCodeDict`.
+The tight-code dictionary is supplied by `ULCodeDict`. Here `Z = zeroSet`, `G = autGroup` and
+`Π = framePerm`.
 
 * `CodeModuli`: `tightLocus` modulo `G × S₃₉`, quotient topology.
 * `unlabelledHomeo : UnlabelledSpace ≃ₜ CodeModuli`, induced by the inclusion `zeroSet ⊆ tightLocus`.
   Continuity of the inverse uses local constancy of the recovered partition (`partition_relative_nhds`
   / `zeroRel_eventually_eq`).
 * `exists_code_slice_isOpenEmbedding`: the finite local slice quotient embeds openly in the actual
-  unlabelled code quotient, with the literal code as basepoint.
+  unlabeled code quotient, with the literal code as basepoint.
 
 No Gram-realization, injectivity, chosen-partition or continuity-of-choice assumption is made, and the
-quotient is by the native group and relabellings only (not by arbitrary distance-preserving bijections
+quotient is by the native group and relabelings only (not by arbitrary distance-preserving bijections
 of finite codes).
 -/
 
@@ -31,7 +32,7 @@ open scoped Topology
 
 /-! ## The code quotient -/
 
-/-- Tight native codes modulo the native group and all point relabellings, quotient topology. -/
+/-- Tight native codes modulo the native group and all point relabelings, quotient topology. -/
 abbrev CodeModuli := Quotient codeSetoid
 
 /-- The inclusion of the zero set into the code locus. -/
@@ -66,19 +67,19 @@ private def ulc_lab : Fin 39 ≃ Fin 13 × Fin 3 where
 
 private theorem ulc_lab_fst (i : Fin 39) : ((ulc_lab i).1 : ℕ) = i.val / 3 := rfl
 
-/-- Relabelling transports the zero relation. -/
+/-- Relabeling transports the partition relation `zeroRel`. -/
 private theorem ulc_zeroRel_permAct (σ : Equiv.Perm (Fin 39)) (C : Cfg) (i j : Fin 39) :
     zeroRel (permAct σ C) i j ↔ zeroRel C (σ.symm i) (σ.symm j) := by
   unfold zeroRel
   rw [Equiv.apply_eq_iff_eq]
   rfl
 
-/-- Relabelling preserves the tight locus. -/
+/-- Relabeling preserves the tight locus. -/
 private theorem ulc_permAct_mem_tightLocus (σ : Equiv.Perm (Fin 39)) {C : Cfg}
     (hC : C ∈ tightLocus) : permAct σ C ∈ tightLocus :=
   ⟨fun i => hC.1 (σ.symm i), fun _ _ hij => hC.2 _ _ (σ.symm.injective.ne hij)⟩
 
-/-- A tight code whose zero relation is the literal block relation lies in the zero set. -/
+/-- A tight code whose partition relation is `i / 3 = j / 3` lies in the zero set. -/
 private theorem ulc_mem_zeroSet_of_zeroRel {C : Cfg} (hC : C ∈ tightLocus)
     (h : ∀ i j : Fin 39, zeroRel C i j ↔ i.val / 3 = j.val / 3) : C ∈ zeroSet := by
   rw [mem_zeroSet_iff_frames]
@@ -103,7 +104,7 @@ private theorem ulc_mem_zeroSet_of_zeroRel {C : Cfg} (hC : C ∈ tightLocus)
     · exact absurd ((h i j).1 (Or.inr h0)) hij
     · exact h3
 
-/-- Every tight code can be relabelled into the zero set (TC frame decomposition). -/
+/-- Every tight code can be relabeled into the zero set (TC frame decomposition). -/
 private theorem ulc_exists_std {C : Cfg} (hC : C ∈ tightLocus) :
     ∃ σ : Equiv.Perm (Fin 39), permAct σ C ∈ zeroSet := by
   obtain ⟨e, -, -, hiff⟩ := tight_frame_decomposition (codePoint C) hC.1 hC.2
@@ -120,7 +121,7 @@ private theorem ulc_exists_std {C : Cfg} (hC : C ∈ tightLocus) :
       exact hiff p q hpq
   rw [hblock, key, key, Fin.ext_iff, ulc_lab_fst, ulc_lab_fst]
 
-/-- A relabelling between two zero-set configurations is frame preserving. -/
+/-- A relabeling between two zero-set configurations is frame preserving. -/
 private theorem ulc_mem_framePerm {C : Cfg} (hC : C ∈ zeroSet) {σ : Equiv.Perm (Fin 39)}
     (hσ : permAct σ C ∈ zeroSet) : σ ∈ framePerm := by
   refine (mem_framePerm_iff' σ).2 fun p q => ?_
@@ -129,7 +130,7 @@ private theorem ulc_mem_framePerm {C : Cfg} (hC : C ∈ zeroSet) {σ : Equiv.Per
     zeroRel_iff_of_mem_zeroSet hC] at h1
   exact h1.symm
 
-/-- The standardized relabelling of a code maps back to its code class. -/
+/-- The standardized relabeling of a code maps back to its code class. -/
 private theorem ulc_toCode_std (C : tightLocus) {σ : Equiv.Perm (Fin 39)}
     (hσ : permAct σ (C : Cfg) ∈ zeroSet) :
     unlabelledToCode (Quotient.mk bigSetoid ⟨permAct σ (C : Cfg), hσ⟩) =
@@ -140,7 +141,7 @@ private theorem ulc_toCode_std (C : tightLocus) {σ : Equiv.Perm (Fin 39)}
   rw [autVal_one, actC_one, ContinuousLinearMap.id_apply, ← permAct_mul, inv_mul_cancel,
     permAct_one]
 
-/-- Nearby codes with the same zero relation are standardized by the same relabelling. -/
+/-- Tight codes with the same partition relation are standardized by the same relabeling. -/
 private theorem ulc_std_of_zeroRel {C C' : Cfg} {σ : Equiv.Perm (Fin 39)}
     (hσ : permAct σ C ∈ zeroSet) (hC' : C' ∈ tightLocus) (h : zeroRel C' = zeroRel C) :
     permAct σ C' ∈ zeroSet := by
@@ -208,7 +209,7 @@ theorem unlabelledHomeo_mk (C : zeroSet) :
 
 /-! ## The transferred slice endpoint -/
 
-/-- **Finite local slice quotient inside the unlabelled tight-code quotient.** -/
+/-- **Finite local slice quotient inside the unlabeled tight-code quotient.** -/
 theorem exists_code_slice_isOpenEmbedding (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) :
     ∃ W : Set Cfg, IsOpen W ∧ literalCfg ξ ∈ W ∧
       (∀ γ ∈ stab ξ, ∀ C : Cfg, γ • C ∈ W ↔ C ∈ W) ∧

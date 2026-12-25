@@ -2,12 +2,12 @@ module
 
 /-
 Krull dimension of the actual convergent germ ring.
-First-party composition over pinned Mathlib and accepted project modules; no upstream
+First-party composition over pinned Mathlib and project modules; no upstream
 proof body copied. Pin: Lean v4.35.0-rc2, Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55.
-Imports: AnalyticPullback, ConvergentGermSCVDomain (accepted SCV
-identity-principle consumer; SCV source by Bastiaan J Braams, Apache-2.0, with its notices),
-ConvergentGermLocalRing, ConvergentResidualJetLength, ConvergentGermJetDimensions and the
-accepted FLT growth port GrowthDimension.Consumer (original by Akhil Mathew, Apache-2.0).
+Imports: AnalyticPullback, ConvergentGermSCVDomain (from the
+identity principle; SCV, that is Proofs/SeveralComplexVariables, by Bastiaan J Braams, Apache-2.0,
+with its notices), ConvergentGermLocalRing, ConvergentResidualJetLength, ConvergentGermJetDimensions
+and the FLT growth port GrowthDimension.Consumer (original by Akhil Mathew, Apache-2.0).
 Thank you to those authors and the Lean and Mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke, 1676.
@@ -18,7 +18,7 @@ Content. `ringKrullDim (GermRing n) = n`.
   domain, so their kernels are primes; `k ↦ ker π_k` is antitone and strictly so, witnessed
   by the coordinate germs. This is a chain of `n + 1` primes. No Hadamard division, no
   quotient identification `GermRing n ⧸ (z_k) ≃ GermRing (n-1)`, no "dim ≥ growth degree".
-* Upper bound: jets of length at most `C(N+n, n) ≤ (N+1)^n` and the accepted FLT growth port.
+* Upper bound: jets of length at most `C(N+n, n) ≤ (N+1)^n` and the FLT growth port.
 -/
 public import AnalyticPullback
 public import ConvergentGermSCVDomain
@@ -154,9 +154,9 @@ theorem germJet_length_le (n N : ℕ) :
   rw [hI, ConvergentGermJetDimensions.germJet_finrank] at h
   exact h
 
-/-- **Upper bound.** Noetherianity is the accepted SCV theorem
-`ConvergentGermSCVBridge.germRing_isNoetherianRing`, passed as an instance argument here
-because its import closure is not in the local Mathlib mirror (see `GermKrullDimSCV.lean`). -/
+/-- **Upper bound.** Noetherianity is assumed here as an instance
+argument; `GermKrullDimSCV.lean` supplies it from the theorem
+`ConvergentGermSCVBridge.germRing_isNoetherianRing`. -/
 theorem ringKrullDim_germRing_le (n : ℕ) [IsNoetherianRing (GermRing n)] :
     ringKrullDim (GermRing n) ≤ (n : WithBot ℕ∞) := by
   apply GrowthDimension.ringKrullDim_le_of_shifted_bound (C := 1)
@@ -170,7 +170,7 @@ theorem ringKrullDim_germRing_le (n : ℕ) [IsNoetherianRing (GermRing n)] :
 theorem ringKrullDim_germRing (n : ℕ) [IsNoetherianRing (GermRing n)] : ringKrullDim (GermRing n) = (n : WithBot ℕ∞) :=
   le_antisymm (ringKrullDim_germRing_le n) (le_ringKrullDim_germRing n)
 
-/-- A supplied surjection onto the 62-variable germ ring has a 62-dimensional quotient. -/
+/-- The quotient by the kernel of a surjection onto the `d`-variable germ ring has dimension `d`. -/
 theorem ringKrullDim_quotient_ker_of_surjective {m d : ℕ} [IsNoetherianRing (GermRing d)] (ρ : GermRing m →ₐ[ℂ] GermRing d)
     (hρ : Function.Surjective ρ) :
     ringKrullDim (GermRing m ⧸ RingHom.ker ρ.toRingHom) = (d : WithBot ℕ∞) := by

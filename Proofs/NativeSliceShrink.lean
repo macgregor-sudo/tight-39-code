@@ -38,7 +38,7 @@ theorem native_invariant_open_within (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ)
 
 
 /-- Restricting the actual slice quotient to an ambient-open subneighborhood
-preserves its open embedding into the unlabelled quotient. -/
+preserves its open embedding into the unlabeled quotient. -/
 theorem sliceQuotMap_isOpenEmbedding_of_subset {ξ : Fin 4 → ℂ} {W V : Set Cfg}
     (hW : ∀ γ ∈ stab ξ, ∀ C : Cfg, γ • C ∈ W ↔ C ∈ W)
     (hemb : Topology.IsOpenEmbedding (sliceQuotMap ξ W))

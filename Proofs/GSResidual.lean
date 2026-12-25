@@ -5,9 +5,9 @@ public import GSSlice
 @[expose] public section
 
 /-!
-# Equivariance of all 2184 original residuals, off shell
+# Equivariance of all 2184 original residuals, at every configuration
 
-`F = originalF` (accepted; all 2184 rows, literal constants `1/2` and `1/3`, existing numbering
+`F = originalF` (all 2184 rows, literal constants `1/2` and `1/3`, existing numbering
 `fNumber`: idempotency rows `27 i + k`, trace rows `1053 + i`, frame-sum rows `1092 + 27 f + k`,
 pair-overlap rows `1443 + lexRank (i, j)`).
 
@@ -16,7 +16,7 @@ pair-overlap rows `1443 + lexRank (i, j)`).
   rows (`rowAction_id`, `rowAction_sum`, `rowAction_trace`, `rowAction_pair`).
 * `originalF_actC`: for every `A ∈ G` and **every** configuration `C`,
   `F (A • C) = rowAction A (F C)` (vector equality, not only zero sets). Route: per block, the
-  accepted `PartialAction.eval_fRow`, `prodC` = native product, `A` fixes the unit, preserves the
+  `PartialAction.eval_fRow`, `prodC` = native product, `A` fixes the unit, preserves the
   coordinate trace and the pairing (`GSGroup`).
 * `rowAction` is multiplicative and unital; for `A ∈ G` it is invertible with inverse
   `rowAction (Ring.inverse A)`; it depends analytically (affinely) on `A`.
@@ -154,7 +154,7 @@ theorem analyticAt_rowAction (A : CEnd) : AnalyticAt ℝ rowAction A := by
   rw [h]
   exact (ContinuousLinearMap.analyticAt _ _).add analyticAt_const
 
-/-- **Off-shell equivariance of all original residuals.** -/
+/-- **Equivariance of all original residuals**, at every configuration, zero of `F` or not. -/
 theorem originalF_actC {A : CEnd} (hA : A ∈ autC) (C : Cfg) :
     originalF (actC A C) = rowAction A (originalF C) := by
   have hF : ∀ (X : Cfg) (q : FLabel),

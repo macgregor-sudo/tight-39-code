@@ -5,7 +5,8 @@ public import BookNativeSheetReduction
 @[expose] public section
 
 /-! Exact native common/four-family germ identities before and after residual-range elimination.
-The neighborhood-image helper is reused from the accepted first-party A5Chart construction. -/
+The neighborhood-image helper is reused from the first-party A5Chart construction.
+Sheet `i` is the family of quartet `i`. -/
 set_option Elab.async false
 noncomputable section
 namespace Option2.NativeStress.BookHT.SheetReduction

@@ -16,17 +16,17 @@ jets have exactly the lengths, over the original germ ring, of the quotients
 by the colon plus the corresponding vanishing-ideal powers. The comparison
 uses the surjective scalar map and the standard double-quotient equivalence.
 
-The accepted GrowthDimension.Consumer then converts an explicit polynomial
+The GrowthDimension.Consumer then converts an explicit polynomial
 length bound into a Krull-dimension bound. Properness and the bound remain
 hypotheses; no branch, numerical growth or geometric claim is discharged.
 
 First-party composition of named APIs; no upstream proof body is copied.
-The generic dimension theorem is the separately accepted FLT port from
+The generic dimension theorem is the FLT port from
 https://github.com/ImperialCollegeLondon/FLT at
 923d45174c500aa1d994ba973bac38ea39eacbf7, original
 FLT/Slop/DimensionTheorem/{Numeric,Defs,DimLeGrowth}.lean, Akhil Mathew,
-Apache-2.0, with its unchanged notices and adaptation ledger. The index-shift
-consumer is the AI-assisted first-party module. Mathlib is pinned to
+Apache-2.0, with its unchanged notices. The index-shift
+consumer is first-party. Mathlib is pinned to
 065356127b1dc0016f66b7283ce0ce2c4055aa55, Lean v4.35.0-rc2.
 Thank you to the FLT, analytic-germ, Lean and Mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
@@ -78,7 +78,7 @@ theorem colon_krullDim_le_of_jet_length_bound {n d C : ℕ}
   exact hGrowth N
 
 /-- An eventual polynomial jet-length bound gives the same conclusion; the
-generic consumer absorbs only the finitely many initial orders. -/
+general theorem absorbs only the finitely many initial orders. -/
 theorem colon_krullDim_le_of_eventually_jet_length_bound {n d C : ℕ}
     (I J : Ideal (GermRing n))
     (hProper : (I : Submodule (GermRing n) (GermRing n)).colon

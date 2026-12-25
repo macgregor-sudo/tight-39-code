@@ -30,8 +30,7 @@ Mathlib/Data/Finsupp/Weight.lean :: finite_of_degree_le;
 header authors Antoine Chambert-Loir, María Inés de Frutos-Fernández.
 Mathlib/Data/Matrix/Basic.lean supplies only the standard matrix carrier.
 Inspected upstream file headers and root LICENSE: Apache-2.0.
-No source changes and no copied source body; existing complete license evidence
-is retained by the architecture task, experimental/jet-budget/ATTRIBUTION.md.
+No source changes and no copied source body.
 Thank you to these authors and all mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke, 1676.
@@ -126,9 +125,10 @@ end PolynomialJets
 
 /-
 First-party finite polynomial interfaces and proof scripts. No upstream source
-body is copied or adapted. The previous passed FiniteJetCoefficients.lean is
-unchanged; the combined audit inlines its exact source to avoid local-object
-linkage assumptions.
+body is copied or adapted. This section uses the section above, on
+coefficient specialization for finite polynomial jets: the earlier file
+FiniteJetCoefficients.lean, inlined here (identical outside comments) to avoid
+local-object linkage assumptions.
 
 Import-only provenance, mathlib commit
 065356127b1dc0016f66b7283ce0ce2c4055aa55 / Lean v4.35.0-rc2:
@@ -143,8 +143,7 @@ Kenny Lau, Chris Hughes, Mario Carneiro.
 Mathlib/LinearAlgebra/Matrix/ToLin.lean :: Matrix.range_mulVecLin;
 header authors Johannes Hölzl, Patrick Massot, Casper Putz, Anne Baanen.
 The exact inspected root and file headers specify Apache-2.0. Imports do not
-copy source. Existing complete license evidence is retained by the architecture
-task; the new definitions and proof scripts are independently written.
+copy source. The new definitions and proof scripts are independently written.
 Thank you to the named authors and all mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke, 1676.
@@ -161,8 +160,7 @@ monomial multiples that have no coefficient of the retained total degrees.
 
 Coefficient functions carry their usual R-module structure. No multiplication
 is invented on them. The unavailable MvPolynomial.Ideal cached object is not
-required for this image theorem; the separate idealOfVars kernel/cokernel
-wrapper remains an explicit successor obligation.
+required for this image theorem.
 -/
 
 namespace PolynomialJets
@@ -325,8 +323,8 @@ end
 end PolynomialJets
 
 
--- Exact-source combined audit. The passed coefficient source is inlined unchanged;
--- the image source body is inlined with only its three import lines hoisted/removed.
+-- Next: the presentation-matrix cokernel as a quotient by the translated ideal and `ker lowCoeff`.
+-- Sources above inlined unchanged outside comments; three import lines of the second one hoisted.
 #check @PolynomialJets.lowCoeff
 #check @PolynomialJets.monomialSection
 #check @PolynomialJets.lowCoeff_eq_zero_iff
@@ -348,8 +346,8 @@ end PolynomialJets
 
 /-
 First-party wrappers around imported module isomorphism theorems. No upstream
-proof body is copied or adapted. All earlier passed coefficient/image sources
-remain unchanged.
+proof body is copied or adapted. All earlier coefficient/image sources
+remain unchanged outside comments.
 
 Import-only provenance:
 https://github.com/leanprover-community/mathlib4
@@ -358,8 +356,7 @@ Mathlib/LinearAlgebra/Isomorphisms.lean :: quotKerEquivOfSurjective;
 file-header authors Johannes Hölzl, Mario Carneiro, Kevin Buzzard,
 Yury Kudryashov. Its imported Submodule.comap_map_eq and quotEquivOfEq
 are used by name, not copied. The inspected root and file headers specify
-Apache-2.0; no source modifications. Complete license evidence is retained
-in the architecture task's existing attribution material.
+Apache-2.0; no source modifications.
 Thank you to these authors and all mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke, 1676.
@@ -375,8 +372,8 @@ such in mathlib's LinearAlgebra/Isomorphisms.lean. The Lean wrappers below are
 independently written, not a claim of new mathematics.
 
 The concrete application uses the actual translated polynomial ideal, the
-actual coefficient-map kernel and the actual matrix range already proved in
-FiniteJetImage. No power of idealOfVars, analytic jet or dimension result is
+actual coefficient-map kernel and the matrix range proved above in
+`presentationMatrix_range`. No power of idealOfVars, analytic jet or dimension result is
 asserted. The coefficient functions are used only as a module.
 -/
 
@@ -477,7 +474,8 @@ end
 end PolynomialJets
 
 
--- Exact passed image audit prefix, then the quotient source body with imports hoisted.
+/- The next section identifies the kernel of `lowCoeff N` with a power of the variable ideal.
+The quotient source body above was inlined with its imports hoisted. -/
 #check @ModuleQuotients.quotientComposite
 #check @ModuleQuotients.ker_quotientComposite
 #check @ModuleQuotients.quotientComposite_surjective
@@ -512,7 +510,6 @@ Mathlib/Data/Finsupp/Weight.lean :: exists_le_degree_eq,
 image_pow_eq_finsuppProd_image; imported through the existing coefficient
 source, headers Antoine Chambert-Loir and María Inés de Frutos-Fernández.
 Exact file headers and root LICENSE: Apache-2.0. No source modifications.
-Complete license evidence remains in the architecture task's attribution files.
 Thank you to these authors and all mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke, 1676.
@@ -657,7 +654,8 @@ end
 end PolynomialJets
 
 
--- Exact passed quotient audit retained; kernel source imports hoisted/removed.
+/- The next section treats homogeneous polynomials and the graded pieces of the jet.
+The imports of the kernel source above were hoisted or removed when it was inlined. -/
 #check @PolynomialJets.degreeTailIdeal
 #check @PolynomialJets.mem_degreeTailIdeal
 #check @PolynomialJets.degreeTailIdeal_eq_monomialSpan
@@ -691,7 +689,6 @@ header authors Johan Commelin, Eric Wieser; Apache-2.0.
 Mathlib/Data/Finsupp/Weight.lean :: degree_eq_zero_iff, range_single_one;
 header authors Antoine Chambert-Loir, María Inés de Frutos-Fernández.
 The existing first-party ideal-power/coefficient source is imported unchanged.
-The exact root/file license evidence is retained in the architecture ledger.
 Thank you to these authors and all mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke, 1676.
@@ -772,8 +769,8 @@ def equationJetSubmodule (g : ι → MvPolynomial σ R) (N : ℕ) :
   ((Ideal.span (Set.range g)) ⊔
     (Ideal.span (Set.range (X : σ → MvPolynomial σ R))) ^ (N+1)).restrictScalars R
 
-/-- The degree-d layer realized inside the actual order-d jet. It is the image
-of a^d modulo I+a^(d+1), without assuming that a^d itself is finite-dimensional. -/
+/-- The degree-d graded piece (`degree layer` in the names), inside the actual order-d jet. It is
+the image of a^d modulo I+a^(d+1), without assuming that a^d itself is finite-dimensional. -/
 def equationDegreeLayer (g : ι → MvPolynomial σ R) (d : ℕ) :
     Submodule R (MvPolynomial σ R ⧸ equationJetSubmodule g d) :=
   (((Ideal.span (Set.range (X : σ → MvPolynomial σ R))) ^ d).restrictScalars R).map
@@ -871,7 +868,7 @@ theorem annihilator_linearCombination_eq_zero (g : ι → MvPolynomial σ R)
   · simp only [coeff_smul, coeff_homogeneousComponent, if_neg he, smul_zero,
       Finset.sum_const_zero]
 
-/-- The quadratic relation computed from an actual full annihilator. -/
+/-- Weighted sum of quadratic parts. When it is a relation: `equationAnnihilatorQuadric_mem`. -/
 def equationAnnihilatorQuadric (g : ι → MvPolynomial σ R) (weights : ι → R) :
     MvPolynomial σ R := ∑ i, weights i • homogeneousComponent 2 (g i)
 
@@ -975,7 +972,8 @@ Project, Section 10.69, equation (10.69.0.1), tag 061M:
 https://stacks.math.columbia.edu/tag/061M . This source proves a restricted
 degree-wise factor map; it does not identify a complete initial ideal.
 
-Import-only provenance: unchanged first-party PolynomialFilteredDegree,
+Import-only provenance: the section above on the degree layer (first-party,
+originally the file PolynomialFilteredDegree),
 with mathlib commit 065356127b1dc0016f66b7283ce0ce2c4055aa55 and Lean
 v4.35.0-rc2. Its cached upstream closure supplies Ideal.mul_mem_mul,
 Ideal.mul_mem_left, Submodule.span_le and Submodule.liftQ. File headers and
@@ -1171,7 +1169,8 @@ homogeneous degree spaces by one linear form. Multiplication need not be
 injective. The underlying polynomial degree filtration is established
 background (Stacks Project, Section 10.69, equation (10.69.0.1), tag 061M).
 
-Import-only provenance: unchanged first-party PolynomialFilteredRelations,
+Import-only provenance: the section above on homogeneous relation multiples
+(first-party, originally the file PolynomialFilteredRelations),
 at mathlib commit 065356127b1dc0016f66b7283ce0ce2c4055aa55 / Lean v4.35.0-rc2.
 Its existing cached closure supplies MvPolynomial.IsHomogeneous.mul;
 Submodule.mapQ, mapQ_apply, ker_mapQ, range_mapQ, mkQ_map_self; and map_sup.
@@ -1187,18 +1186,18 @@ Thank you to these authors and all mathlib contributors.
 /-!
 # Actual linear multiplication and one cut of the explicit relation spaces
 
-The spaces are the homogeneous polynomial spaces modulo the explicit actual
-relation spans from `PolynomialFilteredRelations`. Multiplication preserves
-these spans by a proved generator argument. The one-cut space is defined by
-adding the range of the actual homogeneous multiplication map in each positive
-degree; its projection is proved surjective and its kernel is proved equal
-to the descended multiplication range. Degree zero remains unchanged.
+The spaces are the homogeneous relation quotients: in degree d, the forms of degree d modulo
+the explicit relations `equationDegreeRelations` of the section above. Under the hypotheses of
+`factoredHomogeneousToEquationLayer` this quotient maps onto the degree-d graded piece.
+Multiplication preserves these relations by a proved generator argument. The one-cut space is
+defined by adding the range of the homogeneous multiplication map in each positive degree; its
+projection is proved surjective, with kernel the descended multiplication range.
 
-No exactness field, ideal-intersection equality, finite-dimensionality, or
-terminal-plane assertion is assumed. Cut forms are relations in these covering
-degree spaces; they are not asserted to vanish in the original equation ideal.
-The separate existing DegreewiseLinearCut constructor can consume these maps
-after import/source review; it is not redefined or imported here.
+No exactness field, ideal-intersection equality or finite-dimensionality is assumed, and
+nothing about the terminal quotient, the one left after the last cut. Cut forms are relations
+in these quotients; they are not asserted to vanish in the original equation ideal.
+The structure `DegreewiseLinearCut` below takes such maps as its data; degree zero is
+unchanged by a cut.
 -/
 
 namespace PolynomialJets
@@ -1387,18 +1386,18 @@ end PolynomialJets
 #print axioms PolynomialJets.equationLinearCutRelations_stable
 /-
 First-party interfaces and proof scripts; no upstream source body is copied
-or adapted. The internal helper generalizes the previously passed first-party
+or adapted. The internal helper generalizes the first-party
 one-cut stability argument once, rather than copying a proof at every stage.
 The mathematics is the elementary ordered iteration of linear cuts on
 homogeneous polynomial relation spaces. Right-exactness is proved from the
 actual quotient maps, not supplied as a field of the input data.
 
-Import-only provenance: unchanged first-party PolynomialLinearCut, mathlib
+Import-only provenance: the section above on one linear cut (first-party,
+originally the file PolynomialLinearCut), mathlib
 065356127b1dc0016f66b7283ce0ce2c4055aa55 / Lean v4.35.0-rc2. Its closure
 supplies Submodule.mapQ, ker_mapQ, range_mapQ, quotEquivOfEq and
 quotEquivOfEq_mk; the Lean core supplies List.foldl and foldl_append.
-File-header authors and Apache-2.0/root license evidence are retained in the
-preceding source and architecture attribution ledger. The elementary degree
+The upstream license is Apache-2.0. The elementary degree
 filtration background is Stacks Project Section 10.69, equation (10.69.0.1),
 tag 061M. No new associated-graded theorem or terminal coordinate result is
 claimed. Thank you to the Lean and mathlib authors and contributors.
@@ -1412,7 +1411,7 @@ claimed. Thank you to the Lean and mathlib authors and contributors.
 
 A reusable internal helper records only closure under literal linear
 multiplication. The actual initial equation relation family discharges that
-property using the preceding passed theorem. List foldl records the cut order,
+property using the preceding theorem. List foldl records the cut order,
 and a proved append identity identifies every literal next stage.
 
 Every public equation-stage multiplication/projection, representative formula,
@@ -1696,7 +1695,7 @@ by a degree-wise right-exact sequence. No injectivity or regularity hypothesis
 is needed. Applications must separately identify these sequences with the
 dimensions of the actual successive graded quotients.
 
-The final theorem is only a numerical budget. It supplies neither the original
+The final theorem is only a numerical upper bound. It supplies neither the original
 ideal, the tail bound, nor the analytic Hilbert–Samuel comparison.
 -/
 
@@ -1772,7 +1771,7 @@ theorem cumulative_bound_of_cut_chain (k a C : ℕ) (h : ℕ → ℕ → ℕ)
             C * (N + (k + 1)).choose (k + 1) := by
           simpa [Nat.add_assoc] using cumulative_binomial_envelope a C k N
 
-/-- A uniform tail bound plus a finite initial budget bounds all partial sums. -/
+/-- A uniform tail bound plus a bound for the finite initial sum bounds all partial sums. -/
 theorem cumulative_bound_of_tail (f : ℕ → ℕ) (d a C : ℕ)
     (hinitial : (∑ n ∈ range d, f n) ≤ C)
     (htail : ∀ n, d ≤ n → f n ≤ a) (N : ℕ) :
@@ -1804,7 +1803,7 @@ theorem initial_budget_nineteen_variables (f : ℕ → ℕ)
       sum_le_sum fun n hn => hsmall n (mem_range.mp hn)
     _ = 1540 := by norm_num [sum_range_succ, Nat.choose]
 
-/-- The explicit finite-jet budget after restoring the 61 actual linear cuts of
+/-- The explicit bound for the jet dimension after restoring the 61 actual linear cuts of
 the 19-dimensional section. The tail hypothesis is a separate obligation. -/
 theorem sixty_one_cut_jet_budget (h : ℕ → ℕ → ℕ)
     (hcuts : ∀ i, i < 61 → CutRecurrence (h i) (h (i + 1)))
@@ -1971,15 +1970,14 @@ end HilbertFunctions.JetBounds
 #print axioms HilbertFunctions.JetBounds.sixty_one_cut_jet_budget_of_quotient_presentations
 /-
 First-party composition and proof scripts; no upstream source body is copied
-or adapted. The unchanged admitted JetBudget and GradedQuotientBounds bodies
-are used by import and preserved exactly in the single-file audit. Their
-recorded passing audit hashes are 618e6e50... and 91a6b883..., reconciled with
-current source bodies rather than stale historical attribution-JSON hashes.
+or adapted. The results used are those of the two sections above, on finite-jet bounds from
+successive linear cuts and on Hilbert-function bounds from degree-wise quotient maps (namespace
+`HilbertFunctions.JetBounds`).
 
 Mathematical provenance: the numerical supplement is the classical shifted
 hockey-stick/binomial summation, using mathlib's
 Nat.sum_range_add_choose. The dimension recurrence is the ordinary cokernel
-dimension inequality, already proved in the admitted GradedQuotientBounds.
+dimension inequality, proved above in `finrank_le_add_finrank_of_right_exact`.
 The polynomial degree-filtration context is Stacks Section 10.69, tag 061M.
 No terminal section theorem or finite-jet filtration additivity is claimed.
 
@@ -1989,8 +1987,7 @@ MvPolynomial.Homogeneous :: homogeneousSubmodule_fg (Johan Commelin, Eric Wieser
 RingTheory.Finiteness.Basic :: Module.Finite.of_fg (Johan Commelin);
 FiniteDimensional.Defs :: finiteDimensional_quotient (Chris Hughes);
 Data.Nat.Choose.Sum :: sum_range_add_choose (Chris Hughes, Patrick Stevens).
-Headers/root LICENSE are Apache-2.0; complete evidence and prior import
-provenance are retained by the architecture ledger and admitted predecessors.
+Headers/root LICENSE are Apache-2.0.
 Thank you to these authors and all Lean/mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke, 1676.
@@ -2002,11 +1999,11 @@ Thank you to these authors and all Lean/mathlib contributors.
 
 The actual prefix maps fill the existing DegreewiseLinearCut fields without
 exactness premises. Finite variables make the actual homogeneous domains and
-their quotients finite-dimensional. The sharp cumulative bound remains
-conditional on explicit terminal dimensions (at most 1,u,0,0,...).
+their quotients finite-dimensional. The two-binomial cumulative bound remains
+conditional on explicit dimensions after the last cut (at most 1,u,0,0,...).
 
-The conclusion is the cumulative dimension of the covering homogeneous
-relation spaces. It is not yet a dimension theorem for the actual polynomial
+The conclusion bounds the cumulative dimension of the homogeneous
+relation quotients. It is not yet a dimension theorem for the actual polynomial
 jet: the finite-jet filtration/additivity and terminal-plane/data applications
 remain separate obligations. The exact shifted two-binomial formula is kept;
 a coarser constant-multiple envelope is not substituted for it.
@@ -2046,7 +2043,7 @@ theorem cumulative_shiftedChoose (c N : ℕ) :
       rw [sum_range_succ']
       simpa only [shiftedChoose, add_zero, Nat.add_assoc] using Nat.sum_range_add_choose N c
 
-/-- One additional partial summation restores one additional cut, sharply. -/
+/-- One additional partial summation restores one additional cut, with equality. -/
 theorem cumulative_sharpCutEnvelope (u c N : ℕ) :
     cumulative (sharpCutEnvelope u c) N = sharpCutEnvelope u (c+1) N := by
   calc
@@ -2058,7 +2055,7 @@ theorem cumulative_sharpCutEnvelope (u c N : ℕ) :
     _ = sharpCutEnvelope u (c+1) N := by
       simp only [sharpCutEnvelope, Nat.add_assoc]
 
-/-- Explicit terminal Hilbert data give the exact zero-cut cumulative envelope. -/
+/-- Bounds in degrees 0 and 1 and vanishing from degree 2 on give the upper bound for zero cuts. -/
 theorem cumulative_bound_of_squareZero_terminal (f : ℕ → ℕ) (u : ℕ)
     (hZero : f 0 ≤ 1) (hOne : f 1 ≤ u) (hTail : ∀ n, 2 ≤ n → f n = 0) (N : ℕ) :
     cumulative f N ≤ sharpCutEnvelope u 0 N := by
@@ -2077,8 +2074,8 @@ theorem cumulative_bound_of_squareZero_terminal (f : ℕ → ℕ) (u : ℕ)
   | zero => simpa [cumulative, sharpCutEnvelope, shiftedChoose] using hZero
   | succ N => simpa [sharpCutEnvelope, shiftedChoose] using hPositive N
 
-/-- Sharp numerical iteration of actual cut recurrences. Only the final
-three displayed terminal dimension conditions are hypotheses. -/
+/-- The two-binomial bound after c cuts. The hypotheses are the recurrence for each
+of the c cuts and the three terminal dimension conditions. -/
 theorem cumulative_sharp_bound_of_cut_chain (c u : ℕ) (h : ℕ → ℕ → ℕ)
     (hCuts : ∀ i, i < c → CutRecurrence (h i) (h (i+1)))
     (hZero : h c 0 ≤ 1) (hOne : h c 1 ≤ u)
@@ -2149,9 +2146,9 @@ theorem equationPrefix_finrank_cut_recurrence (g : ι → MvPolynomial σ K) (E 
       (fun n => Module.finrank K (equationCutPiece g E weights (xs ++ [z]) n)) :=
   (equationPrefixDegreewiseLinearCut g E weights xs z).finrank_cut_recurrence
 
-/-- Exact sharp cumulative bound for the actual uncut homogeneous relation
-quotients, conditional on explicit terminal dimensions. This is not yet the
-actual polynomial-jet dimension or a proved terminal section statement. -/
+/-- The two-binomial cumulative bound for the uncut homogeneous relation quotients,
+conditional on explicit terminal dimensions. This is not yet the
+polynomial-jet dimension or a proved statement about the terminal quotient. -/
 theorem equation_relation_cumulative_sharp_bound_of_terminal
     (g : ι → MvPolynomial σ K) (E : ε → ι) (weights : κ → ι → K)
     (cuts : List (homogeneousSubmodule σ K 1)) (u N : ℕ)
@@ -2227,13 +2224,13 @@ if every quadratic is already a relation and relations are stable under
 linear multiplication, every higher homogeneous polynomial is a relation.
 The actual degree-two relation equality remains an explicit input.
 
-Import-only provenance: unchanged passed PolynomialCutDimensionBounds at
+Import-only provenance: the section above on relation-quotient dimensions (first-party,
+originally the file PolynomialCutDimensionBounds), at
 mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55 / Lean v4.35.0-rc2.
 Existing cached APIs are MvPolynomial.homogeneousSubmodule_one_pow
 (Johan Commelin, Eric Wieser), Submodule.mul_le (Kenny Lau),
 Submodule.mem_map, Submodule.Quotient.subsingleton_iff and
-Module.finrank_zero_of_subsingleton. Exact upstream file/license provenance
-is retained in the admitted predecessors and architecture attribution ledger;
+Module.finrank_zero_of_subsingleton. The upstream
 headers/root LICENSE are Apache-2.0. No new import or source modification.
 Thank you to these authors and all Lean/mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
@@ -2242,7 +2239,7 @@ Thank you to these authors and all Lean/mathlib contributors.
 
 
 /-!
-# Quadratic fullness forces the actual stable homogeneous tail to vanish
+# Quadratic fullness (every quadratic form a relation) makes the quotient vanish from degree two on
 
 The product of polynomial submodules is a span of products, so the proof
 handles finite sums and scalars through Submodule.mul_le. It does not assume
@@ -2250,7 +2247,7 @@ that an individual homogeneous polynomial is one product.
 
 The structural helper works over an arbitrary commutative ring and variable
 type. The actual iterated equation relation family discharges stability using
-the passed theorem. Its D_2=top equality is required explicitly; no terminal
+the theorem above. Its D_2=top equality is required explicitly; no terminal
 plane, substitution kernel, numerical table or geometric claim is inferred.
 -/
 
@@ -2330,8 +2327,8 @@ theorem equationCutPiece_subsingleton_of_degree_two
     (p := equationIteratedCutRelations g E weights cuts n)).mpr
       (equationIteratedCutRelations_eq_top_of_degree_two g E weights cuts hTwo n hn)
 
-/-- The tail hypothesis required by the sharp numerical adapter follows from
-actual degree-two fullness; that degree-two binder is not proved here. -/
+/-- The tail hypothesis of the two-binomial bound follows from fullness in degree two;
+that degree-two equality is a hypothesis here. -/
 theorem equationCutPiece_finrank_tail_eq_zero_of_degree_two
     (g : ι → MvPolynomial σ K) (E : ε → ι) (weights : κ → ι → K)
     (cuts : List (homogeneousSubmodule σ K 1))
@@ -2342,9 +2339,9 @@ theorem equationCutPiece_finrank_tail_eq_zero_of_degree_two
     equationCutPiece_subsingleton_of_degree_two g E weights cuts hTwo n hn
   exact Module.finrank_zero_of_subsingleton
 
-/-- The sharp cumulative bound now needs only the finite degree-two fullness
-input, alongside the actual terminal degree-zero and degree-one bounds.
-This still does not prove a terminal plane equality or an actual jet bound. -/
+/-- The two-binomial cumulative bound now needs only the degree-two fullness
+input, alongside the terminal degree-zero and degree-one bounds.
+This still does not prove these inputs or a bound for the jet itself. -/
 theorem equation_relation_cumulative_sharp_bound_of_degree_two [Finite σ]
     (g : ι → MvPolynomial σ K) (E : ε → ι) (weights : κ → ι → K)
     (cuts : List (homogeneousSubmodule σ K 1)) (u N : ℕ)

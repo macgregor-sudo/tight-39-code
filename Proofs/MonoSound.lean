@@ -7,7 +7,7 @@ public import MonoKV
 @[expose] public section
 
 /-!
-# MONO: soundness of the kernel checker `MonoKV.checkV` (part 1: keys and digits)
+# Soundness of the kernel checker `MonoKV.checkV`
 -/
 
 open MvPolynomial
@@ -15,7 +15,7 @@ open MvPolynomial
 namespace MonoSound
 open MonoKV
 
--- (A6 compact) the primality instance is `A6Compact.fact_prime_p` (A6Field.lean); none declared here.
+-- the primality instance is `A6Compact.fact_prime_p` (A6Field.lean); none declared here.
 abbrev F := ZMod P
 
 /-- the exponent key `Σ x_i 8^i` -/

@@ -11,7 +11,8 @@ negative sum. The cyclic off-diagonal entries are arbitrary complex values,
 with the reverse entries fixed by anti-Hermiticity. Applying the already proved
 scalar reconstruction gives genuine vectors in the original derivative kernel.
 This is a constructor, not a dimension theorem or a claim of surjectivity.
-First-party proof; imported mathlib provenance unchanged. No release license assigned.
+First-party proof; imported mathlib provenance unchanged.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 @[expose] public section

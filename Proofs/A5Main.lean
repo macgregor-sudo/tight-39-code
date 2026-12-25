@@ -8,16 +8,16 @@ public import A5AnchorF
 /-!
 # A5: the four actual fixed-quartet families and their common germ (endpoint bundle)
 
-At every good phase `ξ₀` (`IsGoodPhase`: unit phases and all twelve signed anchor-phase cubes `≠ 1`,
-equivalently all four resonance counts zero):
+At every nonresonant phase `ξ₀` (`IsGoodPhase`: unit phases, all twelve entries of the phase triples
+`d_H(ξ₀)` with cube `≠ 1`, equivalently all four resonance counts zero):
 
 1. **Raw families.** For each anchor `H`, the eighteen-parameter model `preCfg ξ₀ H g h d` (quartet of
    `H` fixed, hidden matrices `c • g L E(d) R hᴴ`, original labels, signed native transport) satisfies
    all 2184 original equations for all `g, h ∈ SU(3)` and all phase triples, equals `P` at the base
    parameter, and has only the simultaneous central redundancy. Its `G`-saturation `rawMap` is
-   analytic; its derivative kernel at the base point is exactly the eight-dimensional right gauge,
-   whose group components are the pointwise fixer of the twelve quartet points; the complement
-   `rawMap62` (`h = 1`) has injective derivative, so the derivative has rank 62.
+   analytic; its derivative kernel at the base point is the eight-dimensional infinitesimal right
+   gauge, whose group components are the pointwise fixer of the twelve quartet points; the
+   complement `rawMap62` (`h = 1`) has injective derivative, so the derivative has rank 62.
 2. **Common germ.** The `G`-saturation `commonMap` of the literal four-phase family satisfies the
    original equations, has injective 56-parameter derivative, and lies in every raw family germ
    through an analytic reparametrization (explicit quartet compensations).
@@ -29,12 +29,12 @@ equivalently all four resonance counts zero):
    blocks `ℝ⁴ × ℝ⁶_H` onto the four slice family germs and `ℝ⁴` onto the common germ; one analytic
    chart `ℝ⁵⁶ × (ℝ⁶)⁴ × ℝ⁹⁷³ → Cfg` does the same for the raw germs (62 and 56). Distinct blocks meet
    exactly in the common block.
-5. **Labelled quotient.** The slice germs are the raw germs intersected with the slice, and every raw
-   family point near `P` is `G`-related to a point of its slice germ, inside the group/slice
-   package's open embedding `sliceToOrbit` of slice germs into the orbit space.
+5. **Labeled quotient.** The slice germs are the raw germs intersected with the slice, and every raw
+   family point near `P` is `G`-related to a point of its slice germ, inside the
+   open embedding `sliceToOrbit` (`GSQuot.lean`) of slice germs into the orbit space.
 
-Not claimed: exhaustion of real or complex solutions, multiplicities or components (A6, R), the code
-consequence (A7), resonant phases, uniform radii, or a `K`-equivariant chart.
+Not claimed: exhaustion of real or complex solutions, multiplicities or components, the code
+consequence, resonant phases, uniform radii, or a `K`-equivariant chart.
 -/
 
 noncomputable section

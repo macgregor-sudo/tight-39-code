@@ -9,9 +9,9 @@ public import GrowthDimension.DimLeGrowth
 @[expose] public section
 
 /-!
-# Index-shifted consumer interface
+# Dimension bounds from index-shifted length bounds
 
-The consuming project indexes jet quotients as `R ⧸ 𝔪^(N+1)`, while the upstream
+The files that use this one index jet quotients as `R ⧸ 𝔪^(N+1)`, while the upstream
 Hilbert–Samuel function is `n ↦ ℓ(R ⧸ 𝔪ⁿ)`. This file converts a polynomial bound
 on the shifted lengths (for all `N`, or eventually in `N`) into
 `GrowthLE (hilbertSamuel R) e`, and composes with

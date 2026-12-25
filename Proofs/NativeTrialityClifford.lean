@@ -10,7 +10,7 @@ Let `Γ₁, …, Γ₇` be skew endomorphisms of the native eight-dimensional oc
 imaginary units). The 28 maps `Γᵢ` and `ΓᵢΓⱼ` (`i < j`) form a basis of the skew endomorphisms, and a
 skew endomorphism commuting with every `Γᵢ` is zero.
 
-Proof route (MASTER §6.6): words of one to four distinct generators have trace zero, because
+Proof route: words of one to four distinct generators have trace zero, because
 conjugation by a suitable generator negates them; hence the 28 maps are orthogonal for the trace
 pairing `(S, T) ↦ -tr(S T)` with squared norm eight, so they are linearly independent, and the skew
 endomorphisms have dimension `8·7/2 = 28` (strict upper-triangular entries in the orthonormal basis
@@ -88,7 +88,7 @@ theorem eq_neg_one_of_add_self [Module ℝ R] {y : R} (h : y + y = (-2 : ℝ) �
 
 end Signs
 
-/-- An endomorphism anticommuting with a square root of `-1` is trace free. -/
+/-- An endomorphism anticommuting with a square root of `-1` has trace zero. -/
 theorem trace_eq_zero_of_anticomm {A W : Module.End ℝ Octonion} (hA : A * A = -1)
     (hAW : A * W = -(W * A)) : LinearMap.trace ℝ Octonion W = 0 := by
   have h1 : (A * W) * A = W := anti_conj_eq hA hAW

@@ -53,7 +53,7 @@ theorem nativeComplexZero_real_iff (ξ : Fin 4 → ℂ) (x : Fin 1053 → ℝ) :
   exact ⟨fun h => funext h, fun h r => congrFun h r⟩
 
 /-- On an actual real neighborhood, away from the same holomorphic
-multiplier, the original real zeros are exactly the retained real A5 branch.
+multiplier, the original real zeros are exactly the retained real branch, the family of quartet H.
 The parameter neighborhood is retained in the conclusion. -/
 theorem native_real_sheet_isolation (u : NativePhaseTorus)
     (hgood : IsGoodPhase u.1) (hpivot : u ∈ nativePivotLocus) (H : Fin 4) :

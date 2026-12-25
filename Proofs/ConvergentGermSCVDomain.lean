@@ -1,6 +1,8 @@
 /-
-First-party isolated consumer of the SCV carrier bridge, 2026-10-23.
-No outgoing project license is selected here. The imported SCV domain theorem
+First-party corollary of ConvergentGermSCVBridge.
+SCV stands for Proofs/SeveralComplexVariables.
+License: Apache-2.0, as declared for this package in formalization.yaml.
+The imported SCV domain theorem
 uses the analytic identity principle; this module does not import Noetherianity.
 -/
 module
@@ -14,7 +16,7 @@ namespace ConvergentGermSCVBridge
 
 open ConvergentResidualJets
 
-/-- The accepted ring of actual analytic germs is an integral domain. -/
+/-- The ring of actual analytic germs is an integral domain. -/
 theorem germRing_isDomain (n : ℕ) : IsDomain (GermRing n) :=
   MulEquiv.isDomain _ (germEquiv n).toRingEquiv.toMulEquiv
 

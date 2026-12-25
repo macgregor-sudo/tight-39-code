@@ -7,8 +7,8 @@ public import TCDefs
 
 noncomputable section
 
-/- The compact statement definitions are identical to ResidualDefinitions.lean.
-Native ConfigurationResidualIndices is imported instead of redeclared here. -/
+/- The map `originalF` is defined in PairingDefinitions.lean; the index types of its
+rows are imported from ConfigurationResidualIndices.lean. -/
 namespace Option2StatementResidual
 open scoped BigOperators
 open ConfigurationResidualIndices

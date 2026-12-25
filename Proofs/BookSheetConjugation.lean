@@ -9,9 +9,8 @@ public import Mathlib.Data.Matrix.Basis
 @[expose] public section
 
 /-!
-Sparse root conjugation at the literal Book base, with the existing accepted
-signed transports. This compatibility companion follows the legacy format of
-the imported Tits/transport owners. No new transport table is supplied.
+Sparse root conjugation at the literal Book base, with the
+signed transports of the imported modules. No new transport table is supplied.
 -/
 
 set_option Elab.async false

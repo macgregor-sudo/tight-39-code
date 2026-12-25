@@ -9,16 +9,17 @@ public import QuadricRelations
 @[expose] public section
 
 /-!
-# MONO prototype: leading monomials bound the Hilbert function (step 6)
+# Leading monomials bound the Hilbert function
 
 Generic over a field `K`, a finite variable type `σ` and quadrics `t : κ → K[σ]` homogeneous of degree 2.
 `r` is any strict order on exponents that is translation invariant (`r a b → r (a+c) (b+c)`); it is only used on
 the finite set of degree-`d` exponents, so it need not be a Mathlib `MonomialOrder` (grevlex restricted to one degree
-is the opposite of lex in reversed variables, see `revLexLT` below; no `MonomialOrder` instance is needed).
+is the opposite of lex in reversed variables; no `MonomialOrder` instance is needed).
 
 If every `μ ∈ G` is the `r`-leading exponent of an explicit `g ∈ relSpan t |μ|` (all other support exponents
 `r`-smaller and of the same degree), then for every `d` and every finset `S` containing the degree-`d` exponents not
-divisible by any `μ ∈ G`: `finrank K (K[σ]_d ⧸ (t)_d) ≤ S.card`. `quadricRelations` is CHAINMID's definition, verbatim.
+divisible by any `μ ∈ G`: `finrank K (K[σ]_d ⧸ (t)_d) ≤ S.card`. `quadricRelations` is the
+definition in `QuadricRelations`, verbatim.
 -/
 
 open MvPolynomial Module

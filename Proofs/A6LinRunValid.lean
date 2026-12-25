@@ -5,7 +5,7 @@ public import A6LinChecks
 @[expose] public section
 
 /-!
-# Lane LIN: validity of the packed data
+# Validity of the packed data
 
 Kernel runs (`decide +kernel`) of the Boolean checks; one declaration per block keeps kernel memory small.
 First-party code.

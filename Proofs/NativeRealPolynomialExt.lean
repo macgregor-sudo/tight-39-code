@@ -35,8 +35,8 @@ abbrev A6Polynomial := MvPolynomial CoordinateIndex ℂ
 def zeroCommonVariables : CoordinateIndex → A6Polynomial :=
   Sum.elim (fun _ => 0) (fun b => MvPolynomial.X (Sum.inr b))
 
-/-- Literal coefficient-preserving substitution: common56 variables go to0;
-every BookRealIndex variable keeps exactly its Sum.inr label. -/
+/-- Literal coefficient-preserving substitution: the 56 orbit and common variables go to 0;
+each of the 24 transverse real variables (`BookRealIndex`) keeps exactly its Sum.inr label. -/
 def deleteCommon : A6Polynomial →+* A6Polynomial :=
   MvPolynomial.eval₂Hom MvPolynomial.C zeroCommonVariables
 

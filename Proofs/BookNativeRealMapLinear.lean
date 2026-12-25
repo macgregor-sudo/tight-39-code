@@ -9,7 +9,7 @@ set_option Elab.async false
 @[expose] public section
 
 /-!
-The accepted literal Book coordinate substitution and supplied sparse map,
+The literal Book coordinate substitution and supplied sparse map,
 now with their real continuous-linear interface. Blocks retains the canonical
 outer finite Pi norm on four complex Euclidean triples; the target retains the
 canonical finite Pi norm on Fin 1053. No norm or topology is replaced here.
@@ -71,7 +71,7 @@ theorem fderiv_realV_apply (z n : Blocks) :
   rw [(hasFDerivAt_realV z).fderiv]
   exact realVContinuousLinearMap_apply n
 
-/-- Every packed derivative coordinate has the accepted supplied complex formula. -/
+/-- Every packed derivative coordinate has the supplied complex formula. -/
 theorem fderiv_realV_complex (z n : Blocks) (r : Fin 1053) :
     ((fderiv ℝ realV z) n r : ℂ) = V (realCoordinates n) r := by
   rw [fderiv_realV_apply]

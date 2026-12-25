@@ -7,7 +7,7 @@ public import A3Interfaces
 /-!
 # Generic transport of the native first-order system
 
-Automorphisms, outcome/frame relabellings, compensated actions, their composition, and the transport
+Automorphisms, outcome/frame relabelings, compensated actions, their composition, and the transport
 of fixed subspaces through an `AnchorBinding`. No phase or anchor computation occurs here.
 -/
 
@@ -132,7 +132,7 @@ theorem map_mem_firstOrderSystem_iff (g : Glennie.Albert →ₗ[ℝ] Glennie.Alb
     simp only [← hg.jordan, hg.trace] at h
     exact h
 
-/-- Any frame and outcome relabelling transports the first-order system. -/
+/-- Any frame and outcome relabeling transports the first-order system. -/
 theorem relabel_mem_firstOrderSystem_iff (fperm : Equiv.Perm (Fin 13))
     (τ : Fin 13 → Equiv.Perm (Fin 3)) (p δ : Fin 39 → Glennie.Albert) :
     (fun i => δ (pointRelabel fperm τ i)) ∈ firstOrderSystem (fun i => p (pointRelabel fperm τ i)) ↔
@@ -178,9 +178,9 @@ theorem compensated_mem_firstOrderSystem (g : Glennie.Albert →ₗ[ℝ] Glennie
   rw [hpeq] at hmap
   exact hmap
 
-/-! ## The standard anchored form is fixed by `R0` with its shift -/
+/-! ## The standard anchored configuration is fixed by `R0` with its shift -/
 
-/-- The hidden points of the standard anchored form, in frame/outcome coordinates. -/
+/-- The hidden points of the standard anchored configuration, in frame/outcome coordinates. -/
 private theorem stdAnchored_hidden (q : Fin 4 → Fin 3 → {a : TitsComplexMatrix // a.IsHermitian})
     (W : UnitaryErrorBases.Family) (f : Fin 13) (hf : 4 ≤ f.val) (a : Fin 3) :
     stdAnchored q W (framePointIndex f a) =
@@ -195,7 +195,7 @@ private theorem stdAnchored_hidden (q : Fin 4 → Fin 3 → {a : TitsComplexMatr
   unfold stdAnchored
   simp only [h0, ↓reduceDIte, h1, h2]
 
-/-- The visible points of the standard anchored form. -/
+/-- The visible points of the standard anchored configuration. -/
 private theorem stdAnchored_visible (q : Fin 4 → Fin 3 → {a : TitsComplexMatrix // a.IsHermitian})
     (W : UnitaryErrorBases.Family) (f : Fin 13) (hf : f.val < 4) (a : Fin 3) :
     ∃ h, stdAnchored q W (framePointIndex f a) = includeHermitianMatrix h := by

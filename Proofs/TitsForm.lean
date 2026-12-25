@@ -12,14 +12,15 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 # The complexified Tits form of the native Albert coordinates, over a generic ring
 
 Everything is generic in a commutative ring `S` together with an explicit ring
-homomorphism `ι : Q12 →+* S` (Q12 = ℚ(i, √3), brief R0).  Only `ι Q12.I`
+homomorphism `ι : Q12 →+* S` (Q12 = ℚ(i, √3)).  Only `ι Q12.I`
 (with `I * I = -1`) and the scalar `h = ι half` (with `2 * h = 1`) are used here.
 
 * `titsOfNative ι x` : native coordinates `Fin 27 → S` ↦ `(a, B, Bt)` (the
   complexification of `toTitsCoordinates`/`hermitianMatrix`; `Bt` is the partner
   of `B`, equal to `conj B` at real points over ℂ).
 * `titsToNative ι h p` : the inverse (needs `2 * h = 1`).
-* `titsProduct h p q` : the complexified second Tits product, a pure matrix formula.
+* `titsProduct h p q` : the product of the second Tits construction, complexified; a pure
+  matrix formula.
 
 The product identity itself (27 components) is in `TitsProdA/B/Bt.lean`.
 First-party composition over the imported native definitions.
@@ -88,7 +89,7 @@ def titsToNative (h : S) (p : Tits S) : Fin 27 → S :=
 /-- Transposed polarized adjugate `(adj (X + Y) - adj X - adj Y)ᵀ`. -/
 def crossT (X Y : M3 S) : M3 S := (adjugate (X + Y) - adjugate X - adjugate Y)ᵀ
 
-/-- The complexified second Tits product (`h = 1/2`). -/
+/-- The product of the second Tits construction, complexified (`h = 1/2`). -/
 def titsProduct (h : S) (p q : Tits S) : Tits S :=
   (h • (p.1 * q.1 + q.1 * p.1 - p.2.1 * q.2.2ᵀ - q.2.1 * p.2.2ᵀ) +
       (h * (trace (p.2.1 * q.2.2ᵀ) + trace (q.2.1 * p.2.2ᵀ))) • (1 : M3 S),

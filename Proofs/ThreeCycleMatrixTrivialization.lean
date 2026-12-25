@@ -10,9 +10,10 @@ import all FourierTransport
 Actual factors L_b = X^b D_b and R_a = Z^a, not assumed unitary witnesses.
 The inverse coordinate maps are defined on every matrix family. The original
 Gram differential forces anti-Hermiticity only after this invertible change
-of coordinates. MASTER.md §6.4 supplies the mathematical convention.
+of coordinates. The conventions are those of Section 5 of the paper.
 Original first-party proofs; mathlib is imported at the recorded project pin.
-No upstream implementation is copied and no release license is assigned.
+No upstream implementation is copied.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 @[expose] public section

@@ -11,7 +11,7 @@ public import A3Anchor3Gauge
 /-!
 # Anchor H3: the native binding at every unit phase
 
-Construct the transport, relabelling, quartet and nine representative matrices for anchor H3 and prove
+Construct the transport, relabeling, quartet and nine representative matrices for anchor H3 and prove
 every `AnchorBinding` field, at arbitrary unit phases (resonant ones included).
 -/
 
@@ -24,14 +24,14 @@ namespace Anchor3
 open UnitaryErrorBases NativePolynomial NativePolynomial.ConfigurationResiduals
 open CompactAlbert UnitaryErrorBases.ComplexQuartet
 
-/-- Frame relabelling of anchor H3 (standard frame ↦ literal frame). -/
+/-- Frame relabeling of anchor H3 (standard frame ↦ literal frame). -/
 def fperm3 : Equiv.Perm (Fin 13) where
   toFun := ![0, 10, 11, 12, 1, 2, 3, 4, 5, 6, 7, 8, 9]
   invFun := ![0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3]
   left_inv := by intro f; revert f; decide
   right_inv := by intro f; revert f; decide
 
-/-- Outcome relabelling of anchor H3: identity on standard frames 0 and 7–9, negation elsewhere. -/
+/-- Outcome relabeling of anchor H3: identity on standard frames 0 and 7–9, negation elsewhere. -/
 def τ3 (f : Fin 13) : Equiv.Perm (Fin 3) :=
   if f.val = 0 ∨ (7 ≤ f.val ∧ f.val ≤ 9) then Equiv.refl _ else Equiv.neg (Fin 3)
 

@@ -5,8 +5,8 @@ public import BookNativeSheetHStress
 
 @[expose] public section
 
-/-! All-unit-phase H stresses along the actual native sheets. The anchor-preserving
-raw family, followed by the specified inverse slice coordinate, supplies the field.
+/-! H stresses at all unit phases along sheet i, the family of quartet i. The raw family, before
+projection to the slice, fixes the quartet; with the inverse slice coordinate it gives the field.
 No conclusion about the full phase-supported-stress criterion is asserted here. -/
 set_option Elab.async false
 set_option maxRecDepth 8192
@@ -29,8 +29,8 @@ theorem preCfg_anchor (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (i : Fin 4)
   rw [stdAnchored, dite_eq_left (BookHT.SheetHStress.anchorRelabel_symm_lt i p hp),
     stdAnchored, dite_eq_left (BookHT.SheetHStress.anchorRelabel_symm_lt i p hp)]
 
-/-- The transported configuration has the fixed-seed anchors even away from the
-phase basepoint, because the actual raw family fixes each quartet state. -/
+/-- The transported configuration has the quartet points of the reference configuration `Pbase`
+even away from the phase basepoint, because the actual raw family fixes each quartet state. -/
 theorem raw_transported_anchor (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ)
     (i : Fin 4) (p : PreParam) (v : Fin 1053) (hv : AnchorCoordinate i v) :
     stateAct (invCartan (Ux ξ hξ) i)
@@ -161,7 +161,7 @@ theorem componentField_annihilates (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ)
   exact congrArg (fun L : Cfg →L[ℝ] ℂ => L (actC (groupChart (groupCoordinate ξ hξ i p)) v)) hn
 
 /-- One genuine parameter neighborhood carries continuous fields with full
-ambient annihilation. Neither good-phase rank nor a reproduction premise is needed. -/
+ambient annihilation. Neither a good (nonresonant) phase nor a reproduction premise is needed. -/
 theorem along_sheet_H_fields (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (i : Fin 4) :
     ∃ V : Set SliceParam, IsOpen V ∧ (0 : SliceParam) ∈ V ∧
       ∀ a : Fin 3, ContinuousOn (componentField ξ hξ i a) V ∧

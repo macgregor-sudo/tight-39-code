@@ -6,15 +6,16 @@ public import Mathlib.Topology.Homeomorph.Quotient
 
 noncomputable section
 
-/- Compact definitions copied verbatim from Challenge; no Challenge theorem
- placeholders are imported. Existing native membership constructs the classes. -/
+/- The unlabeled space `CodeModuli` and the class of a tight code are defined in
+ PairingDefinitions.lean, copied from Challenge.lean (identical outside comments); no Challenge
+ theorem placeholders are imported. -/
 namespace Option2StatementCode
 open Glennie CKM.NativeTightCode
 
 end Option2StatementCode
 
 namespace Option2StatementCode
-/- The actual literal four-phase family in the canonical quotient topology. -/
+/- `phaseClass`, the class of the code P(ξ), is defined in PairingDefinitions.lean. -/
 end Option2StatementCode
 
 namespace Option2StatementCode

@@ -3,8 +3,7 @@ module
 /-
 # Lower jet-length bound for finitely many branches
 
-Original source: `claude-finite-branch-jet-lower-2026-10-23`, 2026-10-23.
-AI-assisted authorship: Claude (Opus). First-party; copies no upstream
+AI-generated; see the disclosure in README.md. First-party; copies no upstream
 proof body.  Pin: Lean v4.35.0-rc2, mathlib `065356127b1dc0016f66b7283ce0ce2c4055aa55`.
 
 ## Mathematics
@@ -125,7 +124,7 @@ section Lengths
 
 variable {R : Type*} [CommRing R] {ι : Type*} [Fintype ι]
 
-/-- Step 6: `a • ⊤` in `Π i, M i` is the product of the `a • ⊤` (dependent version of lane 1's
+/-- Step 6: `a • ⊤` in `Π i, M i` is the product of the `a • ⊤` (dependent version of
 `AnnihilatorLengthBound.smul_top_pi_eq`, same proof). -/
 theorem smul_top_pi_eq {M : ι → Type*} [∀ i, AddCommGroup (M i)] [∀ i, Module R (M i)]
     (a : Ideal R) :
@@ -218,7 +217,7 @@ example {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] [IsEmpty ι]
   rw [iInf_of_empty, top_sup_eq, Module.length_eq_zero_iff]
   infer_instance
 
-/-- Consumer: four branches. -/
+/-- The case of four branches. -/
 example {R : Type*} [CommRing R] [IsNoetherianRing R] (m : Ideal R) (P : Fin 4 → Ideal R)
     (hP : ∀ i, (P i).IsPrime) (hInc : ∀ i j, i ≠ j → ¬ P i ≤ P j) :
     ∃ c : ℕ, ∀ N : ℕ,

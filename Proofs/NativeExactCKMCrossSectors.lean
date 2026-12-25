@@ -7,10 +7,10 @@ public import NativeExactCKMCDFrames
 @[expose] public section
 
 /-!
-Original cross equations between distinct hidden CKM sectors q1,q2,q3.
+Original cross equations between lobes 1, 2, 3 (frames 4–6, 7–9, 10–12), q = 1, 2, 3.
 The three actual complex matrices have supports respectively
 {(0,2),(1,1),(2,0)}, {(0,0),(1,2),(2,1)}, {(0,1),(1,0),(2,2)}.
-Their trace pairings vanish entry by entry, including every outcome phase.
+Their trace pairings vanish entry by entry, for every cube-root factor of a point.
 The native overlap formula and the unchanged original point packing turn
 this zero into the original overlap1/3 and numbered gCross evaluation0.
 
@@ -20,12 +20,13 @@ same-sector assertion, supplied row-zero premise or full39 solution is used.
 
 First-party support arguments and native theorem composition; no copied
 proof body or novelty claim. Inherited Apache-2.0/native provenance remains
-in the imported owners and THIRD_PARTY_NOTICES.md#native-albert-code, including
+in the imported modules and THIRD_PARTY_NOTICES.md#native-albert-code, including
 https://github.com/macgregor-sudo/compact-albert-recognition at
 40d3b344180d9ddb78aaa2876873377c1e631515. Lean4.35.0-rc2; mathlib
 065356127b1dc0016f66b7283ce0ce2c4055aa55. Thanks to their contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac
-Newton, letter to Robert Hooke,1676. No release license is selected here.
+Newton, letter to Robert Hooke,1676.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 noncomputable section
@@ -176,7 +177,7 @@ theorem crossSector_eval_zero (s u : Fin 3) (a b : PhaseIndex) :
   simp only [gRow_eval]
   exact crossSector_value_zero s u a b
 
-/-- Changing any of these identical original evaluations to1 is rejected. -/
+/-- In particular the value is not 1 (a sanity check). -/
 theorem crossSector_changed_value_control (s u : Fin 3) (a b : PhaseIndex) :
     MvPolynomial.eval pointCoordinates
       (NativePolynomial.ConfigurationResiduals.gRow (1/2 : ℝ) (1/3 : ℝ)

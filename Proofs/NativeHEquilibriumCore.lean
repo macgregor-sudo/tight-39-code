@@ -10,7 +10,7 @@ namespace Option2.NativeStress.NativeH.Equilibrium
 
 open ConfigurationResidualIndices QuarticCertificate.RowBridge
 
-/-- The identical retained point expression used by Column3Pilot.baseQ12. -/
+/-- The configuration P(ξ_*), with coordinates in Q12 = ℚ(i,√3). -/
 def baseQ12 (v : Fin 1053) : Q12 :=
   FourSheets.PointQ12.pointQ12
     (Fin.divNat (m := 39) (n := 27) v) (Fin.modNat (m := 39) (n := 27) v)

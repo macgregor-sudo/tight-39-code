@@ -18,9 +18,9 @@ row at `P`.  This module gives it as a computable expression over the row's spar
 with `s = h` for idempotency rows and `s = 1` otherwise, proves
 `equationLinearMatrix_translate_fRow`, and supplies a sparse-list form `jacobianRow` (one entry
 per occurrence of a variable, looked up by summation), the vanishing of the entry outside the
-row's slot variables, a dense-on-slots list `jacobianRowOnSlots`, and a kernel-checkable
-criterion (`sparseLookup_eq_jacobianEntry_of_check`) that a literal sparse row is the Jacobian
-row.  Everything is generic over a commutative ring `R`.
+row's slot variables, a dense-on-slots list `jacobianRowOnSlots`, and a criterion that
+the Lean kernel can check (`sparseLookup_eq_jacobianEntry_of_check`) that a literal sparse row is
+the Jacobian row.  Everything is generic over a commutative ring `R`.
 -/
 
 namespace QuarticCertificate.RowBridge
@@ -186,9 +186,10 @@ def jacobianRowOnSlots (h t : R) (r : Fin 2184) (P : Fin 1053 → R) : List (Fin
   (rowSlots r).flatMap fun p =>
     (List.finRange 27).map fun k => (variableIndex p k, jacobianEntry h t r P (variableIndex p k))
 
-/-- **Kernel-checkable criterion.** A literal sparse row `L` equals the Jacobian row of `r` at
-`P` (as a function of the variable) as soon as (i) at every variable of the row's slots the
-lookup of `L` agrees with `jacobianEntry`, and (ii) every index of `L` lies in a slot of the row.
+/-- **Criterion checkable by the Lean kernel.** A literal sparse row `L` equals the Jacobian row
+of `r` at `P` (as a function of the variable) as soon as (i) at every variable of the row's slots
+the lookup of `L` agrees with `jacobianEntry`, and (ii) every index of `L` lies in a slot of the
+row.
 Both hypotheses are Boolean checks over at most 81 variables. -/
 theorem sparseLookup_eq_jacobianEntry_of_check [DecidableEq R] (h t : R) (r : Fin 2184)
     (P : Fin 1053 → R) (L : List (Fin 1053 × R))

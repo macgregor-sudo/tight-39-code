@@ -8,14 +8,14 @@ public import DirKNative
 # Phase Book direction `Vxi`
 
 `Vxi ξ hξ` is the term-by-term phase analogue of the specified
-`realV_eq_real_column_sum`, with every D6 column replaced by the ACTUAL A5 pre-family derivative
-`preVar ξ hξ H (X, X, 0)` at the same root parameter. Proved here, for every `IsUnitPhase ξ`
-(resonant phases included):
+`realV_eq_real_column_sum`, with each of the 24 direction columns replaced by the derivative
+`preVar ξ hξ H (X, X, 0)` (`A5Defs`) of the family of the quartet with index `H`, at the same root
+parameter. Proved here, for every `IsUnitPhase ξ` (resonant phases included):
 * `Vxi_tangent`: tangency to the genuine `originalF` derivative at `Pxi ξ`;
-* `Vxi_base`: `Vxi exactPhases = realVContinuousLinearMap` (accepted D6/realV map);
-* `Vxi_fixedK`: `Vxi ξ hξ z = Re(Σ_j y_j(z) K_j · literalCfg ξ)` with the FIXED JSON operators `K_j`
-  (`kMat`, kernel-checked against the accepted Lean sheet operator), and `Vxi_fixedK_complex`: the complex
-  sum is already real (conjugation structure `K_{j̄} = −conj K_j`, `y_{j̄} = −conj y_j`);
+* `Vxi_base`: `Vxi exactPhases = realVContinuousLinearMap` (the map at the base parameter);
+* `Vxi_fixedK`: `Vxi ξ hξ z = Re(Σ_j y_j(z) K_j · literalCfg ξ)` with the fixed stored operators
+  `K_j` (`kMat`, kernel-checked against the Lean family operator), and `Vxi_fixedK_complex`: the
+  complex sum is already real (conjugation structure `K_{j̄} = −conj K_j`, `y_{j̄} = −conj y_j`);
 * `Vxi_native`: the same with the fixed native Albert operators `kRe`, `kIm`.
 First-party.
 -/
@@ -35,7 +35,7 @@ open scoped ComplexConjugate
 /-- The literal phase point in the 1053 original coordinates. -/
 abbrev Pxi (ξ : Fin 4 → ℂ) : Fin 1053 → ℝ := PartialAction.pack (literalCfg ξ)
 
-/-- Real coefficient functional `z ↦ Re (realCoordinates z j)` (accepted Book substitution). -/
+/-- Real coefficient functional `z ↦ Re (realCoordinates z j)` (Book substitution). -/
 def coordRe (j : Fin 24) : BookHT.Blocks →L[ℝ] ℝ :=
   LinearMap.toContinuousLinearMap
     { toFun := fun z => ((realCoordinatesLinearMap z).val j).re
@@ -49,7 +49,7 @@ def coordIm (j : Fin 24) : BookHT.Blocks →L[ℝ] ℝ :=
       map_add' := by intro z w; simp [map_add]
       map_smul' := by intro a z; simp [map_smul] }
 
-/-- Phase column for the real part of Book coordinate `j`: the actual A5 family variation. -/
+/-- Phase column for the real part of Book coordinate `j`: the family derivative `preVar`. -/
 def colRe (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (j : Fin 24) : Fin 1053 → ℝ :=
   PartialAction.pack (preVar ξ hξ (d6Sheet (eigenIndex j))
     (rootRealParam ⟨(eigenIndex j).val % 6, by omega⟩,
@@ -136,7 +136,7 @@ theorem Vxi_native (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (z : BookHT.Block
   rw [Pi.sub_apply, Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul,
     colRe_native, colIm_native]
 
-/-- The complex weight `(K_j · literalCfg ξ)` at packed coordinate `v`, with the JSON matrices. -/
+/-- The complex weight `(K_j · literalCfg ξ)` at packed coordinate `v`, with the tabulated matrices. -/
 def kWeight (ξ : Fin 4 → ℂ) (j : Fin 24) (v : Fin 1053) : ℂ :=
   ∑ c : Fin 27, Q12.toComplex (kMat j ⟨v.val % 27, by omega⟩ c) *
     (literalCfg ξ ⟨v.val / 27, by omega⟩ c : ℂ)
@@ -157,7 +157,7 @@ theorem kWeight_im (ξ : Fin 4 → ℂ) (j : Fin 24) (v : Fin 1053) :
   rw [Complex.im_mul_ofReal, kMat_eq_q12Op]
   rfl
 
-/-- The brief's candidate, exactly: `Vxi ξ z = Re(K(y(z)) · literalCfg ξ)` with the FIXED JSON `K_j`. -/
+/-- `Vxi ξ z = Re(K(y(z)) · literalCfg ξ)` with the fixed stored operators `K_j`. -/
 theorem Vxi_fixedK (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (z : BookHT.Blocks) (v : Fin 1053) :
     Vxi ξ hξ z v = (∑ j : Fin 24, Dictionary.realCoordinates z j * kWeight ξ j v).re := by
   rw [Vxi_native, Complex.re_sum]

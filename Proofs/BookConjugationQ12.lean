@@ -3,11 +3,12 @@ module
 public import BookTangentQ12
 
 /-!
-Literal Q12 coordinate formula for hidden simultaneous conjugation. This is
-the coefficient formula to be compared with the unchanged D6 payload; its
-identification with the accepted native Tits maps is a separate proof obligation.
-The x22 sign follows native octonionFromTitsRow, not the erroneous producer
-markdown row. No originalF or tangent assertion is made in this data formula.
+Coordinate formula over `Q12`, the field `ℚ(i, √3)`, for simultaneous conjugation of
+the component `B`. This is the coefficient formula to be compared with the direction
+columns `d6Entries`; its identification with the native Tits coordinates is proved in
+BookConjugationNative.lean (`q12HiddenCoordinates_native`).
+The x22 sign follows native octonionFromTitsRow. No originalF or tangent assertion is made in this
+data formula.
 -/
 
 @[expose] public section

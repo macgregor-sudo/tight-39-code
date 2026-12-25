@@ -2,7 +2,7 @@
   "version": "v0.4",
   "project": {
     "name": "On the local geometry of the tight 39-point code in 𝕆P²",
-    "description": "Cohn, Kumar and Minton constructed a universally optimal code of thirty-nine points in the octonionic projective plane 𝕆P², whose existence was conjectured by Hoggar. Its points form thirteen mutually unbiased Jordan frames, and a four-parameter phase family deforms the code through such configurations. This Lean development describes their local geometry under the automorphism group F₄. At every nonresonant phase, every nearby real solution of the defining equations belongs to one of four smooth families of labelled configurations. In a local slice for F₄, their union has normal form R⁴ × ⋃ᵢ₌₁⁴ R⁶ᵢ, with the R⁶ᵢ in direct sum. The distance to the localized family union is bounded by a phase-dependent constant times the square root of the residual, and the exponent 1/2 is sharp in the ambient configuration space. On an explicit open dense subset of the nonresonant phases, the complexified families are exactly the top-dimensional components of the complex solution germ, each generically reduced. Every neighbourhood of the original code in the space of unlabelled tight 39-point codes modulo F₄ contains points of local dimension 10.\n\nThe results are local, the resonant germ at the original code is not classified, and lower-dimensional complex components are not excluded. For exact frames and strongly convex C² overlap potentials, we prove a two-sided comparison of the energy gap with squared overlap errors and, near each nonresonant orbit, a quartic lower bound in distance to the localized family union. Except for attributed third-party material, all text and code are AI-generated under Robert R. MacGregor’s direction. Robert is an amateur who welcomes collaboration (macgregor@gmail.com).",
+    "description": "Cohn, Kumar and Minton constructed the tight 39-point code in the octonionic projective plane 𝕆P² conjectured by Hoggar, and a four-parameter family containing it. This development describes their local geometry under the automorphism group F₄.\n\nThirty-nine is the sharp bound for points with pairwise overlaps at most 1/3, attained exactly by thirteen mutually unbiased Jordan frames. SU(3) describes the points and frames unbiased to a fixed frame quartet, and its pointwise stabilizer; a normalized family of nine such frames is an embedded PSU(3)×T². The linearized equations are solved at every parameter, with their symmetry representation modulo F₄.\n\nAt nonresonant parameters (least-dimensional linearized solution space), all nearby real solutions form four smooth families of labeled configurations, with local model R⁴ × ⋃ᵢ₌₀³ R⁶ᵢ in an F₄-slice. By a stress criterion, the squared distance to their F₄-orbits near such a code is at most a parameter-dependent constant times the error in the equations; this exponent is sharp in ambient space.\n\nOn an open dense parameter set, the complexified families are exactly the top-dimensional components of the complex solution germ, each generically reduced, and the unlabeled code space modulo F₄ has local (small inductive) dimension 10. Such parameters accumulate at the original code, which has no 24-dimensional manifold neighborhood, contrary to the Cohn–Kumar–Minton conjecture. Its germ is unclassified.\n\nLet φ be C² with 0<m≤φ″≤M on an open interval containing 1/3. For thirteen Jordan frames with cross-frame overlaps there, the total potential exceeds its value at the code by m/2 to M/2 times the sum of squared overlap errors, and near nonresonant orbits by at least a positive multiple of the fourth power of the distance to the families’ orbits.\n\nExcept for attributed third-party material, all text and code are AI-generated under Robert R. MacGregor’s direction. Robert is an amateur who welcomes collaboration (https://orcid.org/0009-0003-1734-8054).",
     "authors": [
       "Robert R. MacGregor"
     ],
@@ -27,8 +27,19 @@
       "type": "original-proof",
       "title": "On the local geometry of the tight 39-point code in 𝕆P²",
       "relationship": "other",
-      "location": "README.md and the separately implemented Solution.lean proof closure",
-      "note": "This development presents the local deformation arguments and their formalization. This source classification is not a novelty certification. Established mathematical inputs and borrowed formal implementations are attributed separately."
+      "location": "README.md and the modules imported by Solution.lean",
+      "note": "Formal proofs of the 29 compared statements. The complex component theorem, the local dimension theorem in small inductive dimension and the bounds for overlap potentials are proved here and are not in the paper listed next. This source classification is not a novelty certification. Established mathematical inputs and borrowed formal implementations are attributed separately."
+    },
+    {
+      "type": "paper",
+      "title": "On the local geometry of the tight 39-point code in the octonionic projective plane",
+      "authors": [
+        "Robert R. MacGregor"
+      ],
+      "relationship": "formalizes",
+      "id": "https://hexagonmath.org/abs/2611.00340v3",
+      "location": "Table 2 in Section 9 gives the status of every numbered statement and the corresponding Lean declarations",
+      "note": "Version 3, 24 December 2026. The Lean code is that of revision 46f01c135aacea9003435e7f1dc99b4a69568e83, which the paper names. Some numbered statements are proved only in the text of the paper; Table 2 and the three comments after it say which, and where a formal statement is narrower than the printed one."
     },
     {
       "type": "paper",
@@ -39,9 +50,54 @@
         "Gregory Minton"
       ],
       "relationship": "background",
-      "id": "https://arxiv.org/abs/1308.3188",
-      "location": "Section 8.2, configuration, phase family and Conjecture 8.4",
-      "note": "Source of the configuration and conjecture; the formalized local deformation conclusions are not attributed to the conjecture as proved results."
+      "id": "https://arxiv.org/abs/1308.3188v4",
+      "location": "Section 8.2, Theorem 8.3 (configuration), the four-parameter family and Conjecture 8.4 (p. 50); Proposition 2.5 (the bound of 39 points)",
+      "note": "Source of the configuration, the family and the conjecture. The compared statements exclude the conjectured 24-dimensional manifold neighborhood of the original code."
+    },
+    {
+      "type": "paper",
+      "title": "Parameters of t-designs in FP^{d-1}",
+      "authors": [
+        "S. G. Hoggar"
+      ],
+      "relationship": "background",
+      "id": "https://doi.org/10.1016/S0195-6698(84)80015-3",
+      "location": "European J. Combin. 5 (1984), 29–36, Table 2, p. 32, and p. 35",
+      "note": "Conjectured the existence of a tight code of 39 points in the octonionic projective plane."
+    },
+    {
+      "type": "paper",
+      "title": "t-designs in projective spaces",
+      "authors": [
+        "S. G. Hoggar"
+      ],
+      "relationship": "background",
+      "id": "https://doi.org/10.1016/S0195-6698(82)80035-8",
+      "location": "European J. Combin. 3 (1982), 233–254, Table 2, p. 246, and Theorem 5.2(ii)–(iii), p. 249",
+      "note": "Gives the bound of 39 points. Theorem 5.2 states Neumaier’s theorem, from which the partition into thirteen triples also follows."
+    },
+    {
+      "type": "paper",
+      "title": "From GF(27) to a tight 2-design in the Cayley plane",
+      "authors": [
+        "B. Nasmith"
+      ],
+      "relationship": "background",
+      "id": "https://arxiv.org/abs/2612.35542v1",
+      "location": "Sections 4.2–4.3, Lemmas 4.2–4.4, pp. 8–9",
+      "note": "A later construction of thirteen mutually unbiased Jordan frames, one for each line through zero in AG(3,3). Not used in the proofs."
+    },
+    {
+      "type": "paper",
+      "title": "Why two qubits are special",
+      "authors": [
+        "K. G. H. Vollbrecht",
+        "R. F. Werner"
+      ],
+      "relationship": "background",
+      "id": "https://arxiv.org/abs/quant-ph/9910064v1",
+      "location": "Equation (3.6)",
+      "note": "The shift-and-multiply construction, of which the matrix family used here is an instance."
     },
     {
       "type": "paper",
@@ -50,8 +106,76 @@
         "Reinhard F. Werner"
       ],
       "relationship": "background",
-      "id": "https://arxiv.org/abs/quant-ph/0003070",
-      "note": "Shift-and-multiply unitary error bases; a construction input, not classification of all bases."
+      "id": "https://arxiv.org/abs/quant-ph/0003070v1",
+      "note": "Shift-and-multiply unitary error bases; a construction input, not classification of all bases.",
+      "location": "Definition 8, Proposition 9 and equation (23)"
+    },
+    {
+      "type": "paper",
+      "title": "Exceptional Lie groups",
+      "authors": [
+        "I. Yokota"
+      ],
+      "relationship": "background",
+      "id": "https://arxiv.org/abs/0902.0431v1",
+      "location": "Proof of Theorem 1.9.4 and Theorem 2.12.2",
+      "note": "Classical source for the SU(3) actions on the pairs of complex matrices and for the automorphisms fixing the quartet."
+    },
+    {
+      "type": "book",
+      "title": "A Taste of Jordan Algebras",
+      "authors": [
+        "K. McCrimmon"
+      ],
+      "relationship": "background",
+      "id": "https://doi.org/10.1007/b97489",
+      "location": "Universitext, Springer, 2004; II.4.5.3, C.4.4, Theorem 8.1.2 and 8.1.4",
+      "note": "The second Tits construction and the Peirce decomposition."
+    },
+    {
+      "type": "paper",
+      "title": "The octonions",
+      "authors": [
+        "J. C. Baez"
+      ],
+      "relationship": "background",
+      "id": "https://arxiv.org/abs/math/0105155v4",
+      "location": "Bull. Amer. Math. Soc. 39 (2002), 145–205, Section 2.2",
+      "note": "The Cayley–Dickson product."
+    },
+    {
+      "type": "paper",
+      "title": "Universally optimal distribution of points on spheres",
+      "authors": [
+        "H. Cohn",
+        "A. Kumar"
+      ],
+      "relationship": "background",
+      "id": "https://doi.org/10.1090/S0894-0347-06-00546-7",
+      "location": "J. Amer. Math. Soc. 20 (2007), 99–148, Theorem 8.2, p. 131",
+      "note": "Universal optimality of the code. That global statement is not formalized here; the compared bounds concern configurations of thirteen Jordan frames."
+    },
+    {
+      "type": "paper",
+      "title": "Definite integral Albert algebras: arithmetic and finite geometry",
+      "authors": [
+        "G. Höhn"
+      ],
+      "relationship": "background",
+      "id": "https://arxiv.org/abs/2609.27550v1",
+      "location": "Section 7.2, Remark 7.3",
+      "note": "Related work, not used in the proofs."
+    },
+    {
+      "type": "paper",
+      "title": "The unique extremal threemodular lattice of rank 26, the generalized hexagon (2,8), and the tight Cayley-plane 5-design",
+      "authors": [
+        "G. Höhn"
+      ],
+      "relationship": "background",
+      "id": "https://arxiv.org/abs/2609.25086v1",
+      "location": "Lemmas 5.2–5.3 and equation (53)",
+      "note": "Related work on the 819-point design, not used in the proofs."
     },
     {
       "type": "book",
@@ -62,7 +186,7 @@
       ],
       "relationship": "background",
       "location": "Section 9.1.2, equations (9.8) and (9.13)",
-      "note": "Taylor/strong-convexity comparison used in the exact-frame consequence."
+      "note": "Taylor/strong-convexity comparison used in the consequence for configurations of thirteen Jordan frames."
     },
     {
       "type": "book",
@@ -77,35 +201,105 @@
   ],
   "related_formalizations": [
     {
+      "id": "https://github.com/macgregor-sudo/tight-39-code/tree/46f01c135aacea9003435e7f1dc99b4a69568e83",
+      "relationship": "supersedes",
+      "note": "PALOMAR-2026-10-29-000034, version 1. The present version has the same Lean code, compared statements, build configuration and dependency pins. Its comments, prose and metadata are revised to follow version 3 of the paper."
+    },
+    {
       "id": "https://github.com/macgregor-sudo/compact-albert-recognition/tree/40d3b344180d9ddb78aaa2876873377c1e631515",
       "relationship": "builds-on",
-      "note": "Finite Observations and Recognition of the Compact Albert Algebra. Reuses the native real division-octonion/Albert carrier, product and trace, Hermitian coordinate and sector-action adapters, and adapted algebra-law, cubic-identity, inner-derivation and flow lemmas. Selected components are extracted and adapted to this project’s module layout and conventions; this does not import the prior recognition conclusions as assumptions. Exact component mappings, modifications and Apache-2.0 notices are retained in THIRD_PARTY_NOTICES.md and source headers."
+      "note": "Finite Observations and Recognition of the Compact Albert Algebra (PALOMAR-2026-10-16-000013, version 1, https://palomar-registry.org/entry?id=PALOMAR-2026-10-16-000013&version=1), by the same author. Reuses the native real division-octonion/Albert carrier, product and trace, Hermitian coordinate and sector-action adapters, and adapted algebra-law, cubic-identity, inner-derivation and flow lemmas. Selected components are extracted and adapted to this project’s module layout and conventions; this does not import the prior recognition conclusions as assumptions. Exact component mappings, modifications and Apache-2.0 notices are retained in THIRD_PARTY_NOTICES.md and source headers."
     },
     {
       "id": "https://github.com/macgregor-sudo/albert-frame-triple-invariants/tree/dd06ef5d423a0e4a5d814d2c221e999b98887ee1",
       "relationship": "adapts",
-      "note": "Rational invariants of three frames in the split Albert algebra (PALOMAR-2026-09-13-000001, version 1). The general cubic-trace-identity implication in AlbertLean/CubicJordan.lean is an ancestor of Proofs/NativeTrialityReuseCubicJordan.lean, adapted through compact-albert-recognition from rational to real scalar/API form and renamed for this closure. The native compact cubic identity is proved separately; neither the split-Albert invariant-field result nor its model-identification theorem is reused as a compact-Albert result. Apache-2.0 ancestry and retained notices are described in THIRD_PARTY_NOTICES.md."
+      "note": "Rational invariants of three frames in the split Albert algebra (PALOMAR-2026-09-13-000001, version 1), by the same author. The general cubic-trace-identity implication in AlbertLean/CubicJordan.lean is an ancestor of Proofs/NativeTrialityReuseCubicJordan.lean, adapted through compact-albert-recognition from rational to real scalar/API form and renamed for this closure. The native compact cubic identity is proved separately; neither the split-Albert invariant-field result nor its model-identification theorem is reused as a compact-Albert result. Apache-2.0 ancestry and retained notices are described in THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "id": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000165&version=1",
+      "relationship": "other",
+      "note": "projective-face-lattices, version 1, a later package by the same author. It copies the fixed-point and topology files of this package, with compatibility changes."
+    },
+    {
+      "id": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000073&version=1",
+      "relationship": "other",
+      "note": "cartan-cubic-planes, version 1, a later package by the same author. It specializes the coordinates TitsS.titsOfNative of Proofs/TitsForm.lean."
+    },
+    {
+      "id": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000118&version=1",
+      "relationship": "other",
+      "note": "entangled-quantum-loops, version 1, a later package by the same author. It uses those coordinates through cartan-cubic-planes."
+    },
+    {
+      "id": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000005&version=2",
+      "relationship": "other",
+      "note": "albert-sequential-measurements, version 2, a later package by the same author. No code in this package comes from it."
+    },
+    {
+      "id": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-10-000057&version=1",
+      "relationship": "other",
+      "note": "quaternionic-mub-bound, version 1, a later package by the same author. No code in this package comes from it."
+    },
+    {
+      "id": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-11-000005&version=1",
+      "relationship": "other",
+      "note": "finite-quantum-memory, version 1, a later package by the same author. No code in this package comes from it."
+    },
+    {
+      "id": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000130&version=1",
+      "relationship": "other",
+      "note": "cartan-cubic-rigidity, version 1, a later package by the same author. No code in this package comes from it."
+    },
+    {
+      "id": "https://github.com/bjbraams/lean-SCV/tree/50392764ae64d75779abbea1396fe93d80b677cc",
+      "relationship": "adapts",
+      "note": "Several complex variables and complex analysis, by Bastiaan J. Braams, Apache-2.0. Adapted files, licence and changes are listed in THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "id": "https://github.com/ImperialCollegeLondon/FLT/tree/923d45174c500aa1d994ba973bac38ea39eacbf7",
+      "relationship": "adapts",
+      "note": "Three files on dimension and growth, by Akhil Mathew, Apache-2.0. Adapted files, licence and changes are listed in THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "id": "https://github.com/Xmask19/mathlib4/tree/230d75acb32d80e7d7c4f4cd028b139f3dc28be7",
+      "relationship": "adapts",
+      "note": "Invariance of domain, by Kai Lam, Apache-2.0. Adapted files, licence and changes are listed in THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "id": "https://github.com/harfe/fixed-point-theorems-lean4/tree/770940ddf9878cf61952ed53d910b92bca841838",
+      "relationship": "adapts",
+      "note": "Fixed-point theorems, by harfe, MIT. Adapted files, licence and changes are listed in THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "id": "https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a",
+      "relationship": "adapts",
+      "note": "Excerpts on multiplicity, and a compatibility patch for the fixed-point files, by OpenAI, Apache-2.0. The original files name no individual author. Adapted files, licence and changes are listed in THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "id": "https://github.com/archernikov/abel-formalization/tree/acf1a5a138aa966e1380e4af3100e6c286d00fe6",
+      "relationship": "adapts",
+      "note": "One factorization lemma, by archernikov, Apache-2.0. The original file names no individual author. Adapted files, licence and changes are listed in THIRD_PARTY_NOTICES.md."
     }
   ],
   "automation": {
     "methods": [
       {
-        "method": "AI-assisted mathematical argument development and Lean proof authoring",
-        "note": "Except for attributed third-party material, text and code were generated by AI systems under Robert R. MacGregor’s direction."
+        "method": "agent",
+        "note": "Mathematical argument development and Lean proof authoring. Except for attributed third-party material, text and code were generated by AI systems under Robert R. MacGregor’s direction. The AI Statement of the paper says that the text, mathematics and original Lean 4 code were prepared with Claude (Fable 5.2, Opus 5.5) and GPT (Astra 6). Claude Opus 5.6 revised comments and documents for this version; no Lean code."
       },
       {
-        "method": "Independent automated source and claim-to-code review",
-        "note": "Separate reviewers assessed native meanings, assumptions, scope and prose; recorded findings were reconciled. No independent human mathematical verification is asserted."
+        "method": "agent",
+        "note": "Source and claim-to-code review by separate AI reviewers. They assessed native meanings, assumptions, scope and prose; recorded findings were reconciled. No independent human mathematical verification is asserted."
       },
       {
-        "method": "Pinned Lean compilation",
-        "note": "Full official preflight and Palomar mechanical verification passed for commit 5c32905c537928d749b2e9b7440baf7bbeb93ee0, covering all 29 selected targets, exact Challenge–Solution statement/definition comparison, permitted-axiom checks, and Lean plus NanoDa replay. Con-ron recorded an allowed capacity decline. This revision changes only prose/metadata; its own full preflight is pending. The earlier reports do not certify this revised metadata."
+        "method": "other",
+        "note": "Compilation and checking with pinned Lean and Mathlib. Commit 46f01c135aacea9003435e7f1dc99b4a69568e83, registered as PALOMAR-2026-10-29-000034, version 1, passed the full official preflight and the registry’s mechanical verification. They covered all 29 selected targets, with exact Challenge–Solution statement and definition comparison, permitted-axiom checks, and replay by Lean and NanoDa. Con-ron stopped at its resource ceiling, and no acceptance by it is claimed. The present version changes only comments in Lean files, prose and metadata. Those reports are for the earlier commit; each commit needs its own preflight."
       }
     ]
   },
   "review": {
     "status": "agent-reviewed",
-    "notes": "Independent source and mathematical-prose reviews completed and findings were reconciled. The 29 selected targets at commit 5c32905c537928d749b2e9b7440baf7bbeb93ee0 subsequently passed official mechanical verification with Lean and NanoDa. This prose/metadata revision retains those Lean sources but requires its own preflight and editorial review. No registration or independent human mathematical verification is claimed."
+    "notes": "Independent automated reviews of the sources and of the mathematical prose were completed for the registered version and their findings reconciled. The revised comments and prose of the present version were read by a separate AI reviewer, whose findings were checked and applied. Commit 46f01c135aacea9003435e7f1dc99b4a69568e83 passed official mechanical verification of the 29 selected targets with Lean and NanoDa and was registered as PALOMAR-2026-10-29-000034, version 1. The present version leaves the Lean code outside comments unchanged. No independent human mathematical verification is claimed."
   },
   "status": {
     "scope": "29 comparator-selected statements; see README theorem map and exact Challenge hypotheses.",
@@ -114,7 +308,7 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "proof_axiom_audit": "All 29 selected targets at commit 5c32905c537928d749b2e9b7440baf7bbeb93ee0 passed official checks with permitted axioms propext, Classical.choice and Quot.sound. Lean sources and comparator configuration are unchanged in this prose/metadata revision; the revised-commit preflight is pending.",
+    "proof_axiom_audit": "All 29 selected targets at commit 46f01c135aacea9003435e7f1dc99b4a69568e83 passed the official checks with permitted axioms propext, Classical.choice and Quot.sound. The comparator configuration and the Lean code outside comments are unchanged in the present version.",
     "challenge_placeholders": "Designated Challenge theorem holes specify the targets; Solution does not import Challenge.",
     "main_results": [
       {
@@ -236,6 +430,6 @@
     ]
   },
   "fidelity": {
-    "divergences": "The real conclusion uses IsGoodPhase. Complex component and quotient-dimension conclusions use the explicitly defined replacement dense locus; no inclusion/equality with the older determinant-defined locus is asserted. Largest-dimensional complex components do not classify all components. Sharpness is ambient, not asserted within exact frames. No nonlinear classification of the original resonant germ, global classification, uniform estimate at excluded phases, or physical theory is claimed."
+    "divergences": "The compared statements are not all the statements of the paper: Table 2 of the paper lists what is a compared statement, what is proved in this library without being compared, and what is proved only in the text. The real conclusion holds at nonresonant parameters (IsGoodPhase). Complex component and quotient-dimension conclusions hold on the explicitly defined open dense set replacementLocus of nonresonant parameters at which a selected Jacobian minor is nonzero. Largest-dimensional complex components do not classify all components. Sharpness is ambient, not asserted within configurations of thirteen Jordan frames. No nonlinear classification of the original resonant germ, global classification, uniform estimate at excluded parameters, or physical theory is claimed."
   }
 }

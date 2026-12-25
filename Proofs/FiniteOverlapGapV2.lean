@@ -14,8 +14,8 @@ public import Mathlib.Tactic.Ring
 # Optional finite-overlap scalar gap from actual curvature
 
 Dependency pin: Lean 4.35.0-rc2 / Mathlib
-065356127b1dc0016f66b7283ce0ce2c4055aa55. This file has no core-prototype
-dependency and imports no integral Taylor theorem. No native overlaps,
+065356127b1dc0016f66b7283ce0ce2c4055aa55. This file
+imports no integral Taylor theorem. No native overlaps,
 quartic distance floor, probability statement or sharpness are asserted.
 -/
 

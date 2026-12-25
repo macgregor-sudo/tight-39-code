@@ -5,7 +5,7 @@ public import NativeOrbitTraceMetric
 
 @[expose] public section
 
-/-! All-good-phase native normal-to-orbit composition. Every analytic premise
+/-! Native normal-to-orbit composition at all good (nonresonant) phases. Every analytic premise
 of the existing orbit transfer is discharged by the actual nonlinear chart,
 original residual and native four-family union. -/
 set_option Elab.async false
@@ -44,8 +44,8 @@ theorem normal_control_inside (Vraw : Fin 4 → Set SliceParam) (hraw : ∀ i, V
   have he := (hz n (lt_of_lt_of_le hn (min_le_right rb rz))).2
   simpa only [actualFamilyUnion_eq_sliceUnion] using And.intro hb he
 
-/-- Every good phase has a full native-orbit neighborhood estimate and exact
-raw-family zero germ. Constants may depend on the phase; no sharpness is asserted. -/
+/-- Every good phase has a full native-orbit neighborhood estimate and its exact
+zero germ, the four raw families. Constants may depend on the phase; no sharpness is asserted. -/
 theorem phase_orbit_bound :
     ∃ (Uraw : Fin 4 → Set RawParam62) (Vraw : Fin 4 → Set SliceParam),
       (∀ i, Uraw i ∈ 𝓝 0) ∧ (∀ i, Vraw i ∈ 𝓝 0) ∧

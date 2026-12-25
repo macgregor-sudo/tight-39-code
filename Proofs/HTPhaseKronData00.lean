@@ -4,10 +4,10 @@ public import NativeHEquilibriumCore
 
 @[expose] public section
 
-/-! Pure T covector for Book T component 00 with its Laurent phase tags (first-party data).
-Source: agents/PHASE/py/T_pure_covectors.json sha256 c1a14a205203f9443f103b1f5152be4bd9566085e93483ac96637b689f0658e0.
-Entry = original typed row label + literal coefficient (A+Bi+C√3+Di√3)/N; tag = exponent of u = ξ/ξ_base.
-No property is asserted here. -/
+/-! Covector for Book T component 00 with its Laurent phase tags (first-party data).
+The paper's ancillary file native-data.json holds the same coefficients.
+Entry = original typed row label + stored coefficient (A+Bi+C√3+Di√3)/N;
+tag = exponent of u = ξ/ξ_base. No property is asserted here. -/
 
 set_option autoImplicit false
 set_option maxRecDepth 8192

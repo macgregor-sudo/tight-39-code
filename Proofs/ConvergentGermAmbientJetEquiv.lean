@@ -8,9 +8,10 @@ public import ConvergentGermPolynomialRepresentatives
 /-!
 # The canonical ambient finite-jet equivalence
 
-First-party composition, 2026-10-23. No outgoing project license is selected.
+First-party composition.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 The kernel theorem is proved from actual germ derivatives in the imported module;
-surjectivity is the accepted Hadamard proof. This file keeps the original quotient
+surjectivity is the Hadamard proof. This file keeps the original quotient
 definitions and exposes the existing jet map as an equivalence. No additional
 analytic, Noetherian, branch-existence or Taylor-equivalence premise is introduced.
 -/

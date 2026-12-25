@@ -11,7 +11,7 @@ Explicit topological parameter identifications for the actual normalized family.
 The imported topology and continuity results provide the parameter identifications.
 
 The matrix factor is explicitly the original special-unitary matrix subtype
-modulo cubic scalar multiplication. No name alone identifies it with a separate
+modulo multiplication by scalar cube roots of unity. No name alone identifies it with a separate
 standard PSU(3) object. The phase factor is identified with mathlib's standard
 Circle × Circle by an actual homeomorphism. No immersion, native-frame topology,
 analytic structure or exhaustion is claimed. First-party composition of retained
@@ -39,7 +39,7 @@ private theorem fixedPhase_fibres (Q Q' : SpecialUnitaryParameter) :
   simpa [matrixCentralRelation] using
     normalizedFamily_eq_iff Q.val Q'.val constantPhase constantPhase Q.property Q'.property
 
-/-- The explicit cubic-scalar equivalence, without an opaque kernel relation. -/
+/-- The explicit equivalence by scalar cube roots of unity, without an opaque kernel relation. -/
 def matrixCentralSetoid : Setoid SpecialUnitaryParameter where
   r := matrixCentralRelation
   iseqv := by
@@ -76,7 +76,7 @@ def centralQuotientToProduct : CentralQuotient → MatrixCentralQuotient × Phas
     intro x y h
     exact Prod.ext (Quotient.sound h.2) h.1)
 
-/-- Join a cubic-scalar matrix class and its phase triple. -/
+/-- Join a matrix class modulo scalar cube roots of unity and a phase triple. -/
 def productToCentralQuotient (x : MatrixCentralQuotient × PhaseTriple) : CentralQuotient :=
   Quotient.lift (fun Q => Quotient.mk centralSetoid (Q, x.2))
     (fun Q Q' h => Quotient.sound (show centralRelation (Q, x.2) (Q', x.2) from ⟨rfl, h⟩)) x.1

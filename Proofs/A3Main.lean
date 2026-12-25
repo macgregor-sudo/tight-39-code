@@ -19,11 +19,11 @@ residual rows, in all 1053 real coordinates, at the literal configuration `P(ξ)
 `80 + 2 Σ_H r_H(ξ)`, where `r_H(ξ)` counts the entries of the native phase triple `d_H(ξ)` whose cube is
 one. No genericity, rank, transport or equivariance hypothesis enters.
 
-Proof (MASTER §6.4–6.5): the tangent space is the native first-order system of `P(ξ)`; the compensated
-generators `R0`, `R1` generate a `C₃ × C₃` action on it; finite averaging gives
-`dim T = Σ_H dim T^H − 3 dim T^K`; each `T^H` is eliminated, through the anchor binding, to the quartet
-first-order space (dimension 8) times the accepted matrix first-order space (dimension `18 + 2 r_H`);
-and `dim T^K = 8`.
+Proof (as for Proposition 5.8 of the paper): the tangent space is the native first-order system of
+`P(ξ)`; the compensated generators `R0`, `R1` generate a `C₃ × C₃` action on it; finite averaging
+gives `dim T = Σ_H dim T^H − 3 dim T^K`; each `T^H` is eliminated, through the anchor binding, to
+the quartet first-order space (dimension 8) times the matrix first-order space (dimension
+`18 + 2 r_H`); and `dim T^K = 8`.
 -/
 
 noncomputable section
@@ -108,7 +108,7 @@ theorem coe_restrict_pow {M : Type*} [AddCommGroup M] [Module ℝ M] (f : Module
 local instance : FiniteDimensional ℝ Glennie.Albert :=
   LinearEquiv.finiteDimensional upperCoordinateEquiv.symm
 
-/-- **MASTER §4.3.** At any real configuration, the kernel of the Fréchet derivative of all 2184 original
+/-- At any real configuration, the kernel of the Fréchet derivative of all 2184 original
 rows equals the kernel of their degree-one coefficient matrix after translation to the point. -/
 theorem mem_ker_fderiv_originalF_iff_linearCoefficients (C u : PartialAction.Configuration ℝ) :
     u ∈ LinearMap.ker (fderiv ℝ Option2.NativeStress.AnalyticDerivative.originalF C).toLinearMap ↔
@@ -131,9 +131,9 @@ theorem anchorBinding_nonempty (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (H : 
     anchorBinding3_nonempty ξ hξ]
 
 /-- **Fixed-tangent equivalence.** For each anchor `H` and every unit phase, the `H`-fixed native first-order
-space of the literal family is real-linearly equivalent to the first-order space of a labelled complex quartet
-(of dimension eight) times the accepted unrestricted first-order space of nine special unitaries, whose dimension
-is `18 + 2 r_H`. -/
+space of the literal family is real-linearly equivalent to the first-order space of a labeled complex quartet
+(of dimension eight) times the unrestricted first-order space of nine special unitaries, whose
+dimension is `18 + 2 r_H`. -/
 theorem anchorFixed_equiv (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (H : Fin 4) :
     ∃ (q : Fin 4 → Fin 3 → CompactAlbert.TitsComplexMatrix) (W : UnitaryErrorBases.Family),
       Module.finrank ℝ (quartetFirstOrder q) = 8 ∧

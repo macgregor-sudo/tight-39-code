@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Complex.Basic
 @[expose] public section
 
 /-!
-Compactness and the exact central quotient of the accepted normalized family.
+Compactness and the exact central quotient of the normalized family.
 This module does not identify the quotient with a
 separately defined standard PSU(3) times T², prove an immersion, transport the
 topology to native frames, or claim exhaustion. All labels remain clock-first.
@@ -93,7 +93,7 @@ theorem family_eq_iff_central (x y : Parameters) :
     normalizedFamily x.1.val x.2 = normalizedFamily y.1.val y.2 ↔ centralRelation x y :=
   normalizedFamily_eq_iff _ _ _ _ x.1.property y.1.property
 
-/-- The explicit central relation is an equivalence, by the accepted exact fibres. -/
+/-- The explicit central relation is an equivalence, by the exact fibres. -/
 def centralSetoid : Setoid Parameters where
   r := centralRelation
   iseqv := {
@@ -105,7 +105,7 @@ def centralSetoid : Setoid Parameters where
 /-- Concrete quotient by the displayed central relation, without a group-name alias. -/
 abbrev CentralQuotient := Quotient centralSetoid
 
-/-- The actual labelled normalized family descended through its exact fibres. -/
+/-- The actual labeled normalized family descended through its exact fibres. -/
 def descendedNormalizedFamily : CentralQuotient → Family :=
   Quotient.lift (fun x : Parameters => normalizedFamily x.1.val x.2)
     (fun x y h => (family_eq_iff_central x y).mpr h)

@@ -7,10 +7,10 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-!
 Concrete tangent/normal coordinates on the actual ambient Mat, with the literal
-kernel and range of the frozen constraint differential. The normal section is
+kernel and range of the constraint differential. The normal section is
 the existing explicit formula, now represented as a real continuous-linear map.
 No splitting premise, new constraint, determinant reproof, IFT or chart is used.
-First-party composition of the source-admitted splitting and pinned linear APIs;
+First-party composition of the source-splitting and pinned linear APIs;
 no upstream implementation copied. Thanks to their contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac
 Newton, 1676. https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
@@ -35,7 +35,7 @@ theorem constraintNormalCLM_apply (p : Mat × ℝ) :
   simp only [Complex.real_smul, Complex.ofReal_mul, Complex.ofReal_one, div_eq_mul_inv]
   ring
 
-/-- The normal section is a right inverse on the literal range of D. -/
+/-- The normal section is a right inverse on the range of `constraintDifferential`. -/
 theorem constraintNormalCLM_rightInverse
     (N : LinearMap.range constraintDifferential.toLinearMap) :
     constraintDifferential (constraintNormalCLM N.val) = N.val := by
@@ -100,7 +100,7 @@ theorem tangentNormalCoordinates_fst (A : Mat) :
   change A - constraintNormalCLM (constraintDifferential A) = _
   rw [constraintNormalCLM_apply]
 
-/-- The forward normal coordinate is exactly D A in its literal range. -/
+/-- The forward normal coordinate of `A` is `constraintDifferential A`, in its range. -/
 theorem tangentNormalCoordinates_snd (A : Mat) :
     (tangentNormalCoordinates A).2.val = constraintDifferential A := rfl
 

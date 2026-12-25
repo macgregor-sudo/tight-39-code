@@ -9,11 +9,12 @@ public import KfixSixDim
 @[expose] public section
 
 /-!
-# KFIX helper: the jointly fixed space in the standard anchor-0 picture
+# The jointly fixed space in the standard form at quartet 0
 
 On `stdAnchored stdQuartet (kfW ξ)`, the second generator `R1` acts with the shift `kfShift1`
 (frame 0: 0; frames 1–3: 1; 4–6: 0; 7–9: 1; 10–12: 2). Through `elimForward`, the space fixed by both
-compensated generators is the product of `quartetClockFixed` and `kfS6 ξ`.
+compensated generators is the product of `quartetClockFixed` and `kfS6 ξ`. A compensated generator
+is `R0` or `R1` combined with the relabeling of the 39 points that undoes it on the configuration.
 -/
 
 noncomputable section
@@ -26,7 +27,7 @@ open UnitaryErrorBases.ComplexQuartet
 local notation "ω" => UnitaryErrorBases.ThreeCycleFourier.omega
 local notation "χ" => UnitaryErrorBases.ThreeCycleFourier.character
 
-/-- Outcome shift of `R1` in the outcome-negated anchor-0 picture. -/
+/-- Outcome shift of `R1` in the standard form at quartet 0, with outcomes negated. -/
 def kfShift1 (f : Fin 13) : Fin 3 :=
   if f.val = 0 then 0 else if f.val < 4 then 1 else if f.val < 7 then 0 else if f.val < 10 then 1 else 2
 

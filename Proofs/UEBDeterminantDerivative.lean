@@ -1,13 +1,13 @@
 /-
 First-party determinant differential over the original matrix residual.
-The exact original definitions are imported through the accepted shared owner.
+The exact original definitions are imported through the shared module.
 Classical determinant differentiation uses mathlib's continuous multilinear
 derivative and determinant row replacement. No upstream proof body is copied.
 Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55 (Apache-2.0);
 Lean v4.35.0-rc2. Thanks to the Lean and Mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke, 1676.
-No first-party release license is assigned by this prototype.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 module
 

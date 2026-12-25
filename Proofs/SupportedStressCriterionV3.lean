@@ -12,11 +12,11 @@ public import Mathlib.Tactic.Module
 @[expose] public section
 
 /-!
-# Quantitative supported-stress local criterion
-
-Source-only assembly of the original FULL-CRITERION-CONTRACT.md target.
-FirstBlockLimitV3, NearestBlockGeometry and SecondNormalLimitV2 supply the
-two limit arguments and nearest-block geometry. No native chart is assumed implicitly.
+# A stress criterion for the distance bound
+This is the lemma of that name in Section 6 of the paper, for any normed parameter and target
+spaces.
+FirstBlockLimitV3, NearestBlockGeometry and SecondNormalLimitV2 supply the two limits and the
+geometry of the nearest summand `W i`. No native chart is assumed implicitly.
 -/
 
 open Filter

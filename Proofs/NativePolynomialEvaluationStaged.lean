@@ -150,7 +150,7 @@ namespace NativePolynomial
 open scoped BigOperators
 open MvPolynomial
 
-/-- Literal frozen upper-coordinate order of the existing native carrier. -/
+/-- Literal upper-coordinate order of the existing native carrier. -/
 def upperCoordinates (x : Glennie.Albert) : Fin 27 → ℝ :=
   ![x.d0, x.d1, x.d2,
     x.o01.1.re, x.o01.1.imI, x.o01.1.imJ, x.o01.1.imK,

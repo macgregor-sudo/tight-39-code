@@ -7,10 +7,10 @@ public import Mathlib.Analysis.Complex.Basic
 @[expose] public section
 
 /-!
-The literal four-complex-triple identity in BOOK-PROOF (12) and
-notes/MASTER-IDENTITY, Appendix, 2026-10-25. All scalars for quadratic maps
-are real; the three-coordinate norm is Euclidean, not the Pi supremum norm.
-This proves no original-row covector, native eigenbasis or metric binding.
+The paper's Lemma "Quartic identity", for the maps `H`, `T` of its appendix on the quadratic maps.
+In names and comments "Book" means these maps, their coordinates `u` and the base `P(ξ_*)`
+(`exactPhases`). All scalars for quadratic maps are real; the three-coordinate norm is Euclidean,
+not the Pi supremum norm. This proves no original-row covector, native eigenbasis or metric binding.
 -/
 
 noncomputable section
@@ -23,7 +23,7 @@ open WithLp
 abbrev Triple := EuclideanSpace ℂ (Fin 3)
 abbrev Blocks := Fin 4 → Triple
 
-/-- The Book's polynomial gradient, not its real metric gradient. -/
+/-- The gradient of the polynomial `v₀v₁v₂` (the paper's `σ`), not a real metric gradient. -/
 def sigmaValue (v : Triple) : Triple :=
   toLp 2 ![v 1 * v 2, v 2 * v 0, v 0 * v 1]
 
@@ -74,7 +74,7 @@ private theorem ofReal_re_eq (v : ℂ) : (v.re : ℂ) = (v + conj v) / 2 := by
   push_cast at h
   linear_combination -h / 2
 
-/-- The all-input real quartic identity for the literal Appendix formulas. -/
+/-- The paper's quartic identity, for all inputs, with the formulas `HValue` and `TValue`. -/
 theorem quartic_identity_values (z : Blocks) :
     FourBlock.delta z = FourBlock.totalSquaredLength (HValue z) +
       (1 / 2 : ℝ) * FourBlock.totalSquaredLength (TValue z) +
@@ -163,11 +163,11 @@ def sigma : QuadraticMap ℝ Triple Triple := QuadraticMap.ofPolar sigmaValue
 @[simp] theorem T_apply (z : Blocks) : T z = TValue z := rfl
 @[simp] theorem sigma_apply (z : Triple) : sigma z = sigmaValue z := rfl
 
-/-- The abstract identity premise is discharged for the literal Book quadrics. -/
+/-- The maps `H` and `T` satisfy the abstract quartic identity. -/
 theorem quartic_identity : FourBlock.QuarticIdentity H T (fun _ => sigma) :=
   quartic_identity_values
 
-/-- Book (12), with conjugate-linear first slot and explicit Hermitian sums. -/
+/-- The quartic identity, with conjugate-linear first slot and explicit Hermitian sums. -/
 theorem quartic_identity_hermitian (z : Blocks) :
     FourBlock.delta z = (∑ i, ‖H z i‖ ^ 2) +
       (1 / 2 : ℝ) * (∑ i, ‖T z i‖ ^ 2) +

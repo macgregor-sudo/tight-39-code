@@ -7,14 +7,15 @@ public import A6LinChecks
 @[expose] public section
 
 /-!
-# Lane LIN: the tie of the literal rows `lRow r` to the actual Jacobian of `translatedRowModP`
+# The tie of the literal rows `lRow r` to the Jacobian of `translatedRowModP`
 
-Route (no Jacobian data from package Q): Q's lane-B2 lemma `RowBridge.equationLinearMatrix_translate_fRow` (generic over a
-commutative ring) gives `equationLinearMatrix (translate P ∘ fRow h t) r a = sparseLookup (jacobianRow h t r P) a`,
-a computable sparse list built from the row's shape table. We replace `pointModP` by the literal `ptLit` (one kernel
-check, `pointModP_eq_ptLit`) and `2⁻¹` by `524287`, and compare `jacobianRow` with `lRow r` by the packed-slot engine
-(`tieCheck`, kernel runs in `A6LinRunTie*`). Soundness: `sparseLookup_eq_of_tieCheck`.
-First-party code.
+Route (no stored Jacobian data is imported): the lemma
+`RowBridge.equationLinearMatrix_translate_fRow` (generic over a commutative ring) gives
+`equationLinearMatrix (translate P ∘ fRow h t) r a = sparseLookup (jacobianRow h t r P) a`, a
+computable sparse list built from the row's shape table. We replace `pointModP` by the literal
+`ptLit` (one kernel check, `pointModP_eq_ptLit`) and `2⁻¹` by `524287`, and compare `jacobianRow`
+with `lRow r` by the packed-slot engine (`tieCheck`, kernel runs in `A6LinRunTie*`). Soundness:
+`sparseLookup_eq_of_tieCheck`. First-party code.
 -/
 
 namespace A6Compact.LinTie

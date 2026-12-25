@@ -9,7 +9,7 @@ public import A3Quartet
 /-!
 # Anchor H3: `T₃⁻¹` on the four kinds of literal points, at every unit phase
 
-* frame 0 (coordinate projectors) stays visible: `g E_t gᴴ = E_t`;
+* frame 0 (coordinate idempotents) stays visible: `g E_t gᴴ = E_t`;
 * frames 1–3 (phase projectors) become `p(ω^a W(0,s))` at outcome `-a`;
 * frames 4–6 (`hiddenMatrix ξ 0 s`) become `p(ω^a W(1,s))` at outcome `a`;
 * frames 7–9 (`hiddenMatrix ξ 1 s`) become `p(ω^a W(2,s))` at outcome `-a`;
@@ -179,7 +179,7 @@ theorem tinv_hidden0 (ξ : Fin 4 → ℂ) (s a : ZMod 3) :
       (try simp only [omega_cube, omega_pow_four, omega_pow_five, omega_pow_six,
         omega_pow_eight])
 
-/-- Literal frame 0: the coordinate projectors stay visible. -/
+/-- Literal frame 0: the coordinate idempotents stay visible. -/
 theorem tinv_coord (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (t : Fin 3) :
     transportTinv 2 (includeHermitianMatrix (stdQuartet 0 t)) = includeHermitianMatrix (q3 ξ 0 t) := by
   rw [includeHermitianMatrix, transportTinv_two_fromTits, includeHermitianMatrix]

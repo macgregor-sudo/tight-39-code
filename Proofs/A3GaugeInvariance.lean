@@ -7,10 +7,10 @@ public import ThreeCycleUnitaryErrorBasis
 @[expose] public section
 
 /-!
-# Gauge, relabelling and central invariance of the unrestricted first-order space
+# Gauge, relabeling and central invariance of the unrestricted first-order space
 
-For the accepted `UnitaryErrorBases.firstOrderSpace`, a family obtained
-from a unitary error basis by constant unitary left/right multiplication, a relabelling of the nine labels
+For `UnitaryErrorBases.firstOrderSpace`, a family obtained
+from a unitary error basis by constant unitary left/right multiplication, a relabeling of the nine labels
 and unit scalar factors has a real-linearly equivalent first-order space, via `V ↦ c p • (L * V (σ p) * R)`.
 -/
 
@@ -146,7 +146,7 @@ theorem finrank_firstOrderSpace_of_gauge (U U' : Family) (hU : IsUnitaryErrorBas
   obtain ⟨e⟩ := firstOrderSpace_equiv_of_gauge U U' hU hU' L R hL hR c hc σ h
   exact e.finrank_eq.symm
 
-/-- A gauge image of the normal-form family has the accepted dimension `18 + 2r`. -/
+/-- A gauge image of the normal-form family has dimension `18 + 2r`. -/
 theorem finrank_firstOrderSpace_of_gauge_monomial (d : PhaseTriple) (U' : Family)
     (hU' : IsUnitaryErrorBasis U') (L R : Mat) (hL : L.conjTranspose * L = 1)
     (hR : R * R.conjTranspose = 1) (c : Label → ℂ) (hc : ∀ p, Complex.normSq (c p) = 1)

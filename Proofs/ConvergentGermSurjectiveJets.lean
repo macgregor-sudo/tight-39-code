@@ -9,7 +9,8 @@ public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 /-!
 # Jets of a quotient given by a surjective actual-germ map
 
-First-party composition, 2026-10-23. No outgoing project license is selected.
+First-party composition.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 The map and its surjectivity are explicit inputs; this does not construct a
 project branch or assume an unnamed chart. The actual analytic carriers and
 their existing maximal ideals are unchanged. No Noetherian premise is needed.
@@ -20,7 +21,7 @@ Chris Hughes, Mario Carneiro); Ideal.map_pow, comap_map_of_surjective, and
 quotientMap_injective'/surjective (Ideal/Maps.lean and Ideal/Quotient/Operations.lean).
 Mathlib4 https://github.com/leanprover-community/mathlib4 at
 065356127b1dc0016f66b7283ce0ce2c4055aa55, Apache-2.0. Thank you to the
-Mathlib, SCV and accepted analytic-germ contributors.
+Mathlib, SCV and analytic-germ contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke, 1676.
 -/

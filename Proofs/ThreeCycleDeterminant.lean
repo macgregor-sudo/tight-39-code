@@ -7,7 +7,8 @@ public import ThreeCycleKernelToFourier
 
 These proofs use the original shift, clock and product-one PhaseTriple, rather
 than a special-unitary compatibility hypothesis. First-party proof; imported
-mathlib provenance is unchanged. No release license is assigned here.
+mathlib provenance is unchanged.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 @[expose] public section

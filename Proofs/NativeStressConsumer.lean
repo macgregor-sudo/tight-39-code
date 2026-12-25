@@ -9,9 +9,9 @@ public import Mathlib.Algebra.MvPolynomial.PDeriv
 /-!
 Conditional literal-original-F consumer. `seed_residual_zero` supplies the
 native base-point identity. Every quadratic/column/support hypothesis is
-visible. No H/T covector, phase identity or analytic derivative is manufactured.
-First-party composition; unchanged native and mathlib imports retain their
-existing licenses and source attribution.
+visible. No covector for H or T, phase identity or analytic derivative is manufactured.
+First-party composition; native imports (unchanged outside comments) and mathlib imports retain
+their existing licenses and source attribution.
 -/
 
 noncomputable section

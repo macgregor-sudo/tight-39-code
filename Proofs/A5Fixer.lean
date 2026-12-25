@@ -5,15 +5,18 @@ public import A5Gauge
 @[expose] public section
 
 /-!
-# The pointwise quartet fixer is the right gauge (piece FIXER)
+# The pointwise quartet fixer is the infinitesimal right gauge
 
 `rightDer Z : (a, B) ↦ (0, B Z)` is a Jordan derivation for `Z ∈ su(3)` (derivative at `t = 0` of
-the accepted automorphisms `nativeRightMultiply (exp (t Z))`, or directly from the product formula).
+the automorphisms `nativeRightMultiply (exp (t Z))`, or directly from the product formula).
 A derivation vanishing on the twelve quartet points of anchor `H` vanishes on their real span, which
-is the whole fixed subalgebra `anchorFixedAlg H` (for anchor 0: `{B = 0} ≅ H₃(ℂ)`, spanned by a
+is the whole marked subalgebra `anchorFixedAlg H` (for anchor 0: `{B = 0} ≅ H₃(ℂ)`, spanned by a
 complete quartet; transported by `anchorΨ`), so it lies in A4's eight-dimensional `pointwiseFactor H`;
-the injective eight-dimensional right gauge `gaugeDer H` lies there too, hence fills it.
-Classical: Yokota, arXiv:0902.0431, proof of Thm 1.9.4 and Thm 2.12.2 (fixer convention swapped).
+the injective eight-dimensional infinitesimal right gauge `gaugeDer H` lies there too, hence fills
+it. The quartet fixer is the Lie algebra of the pointwise stabilizer of the quartet in Lemma 4.3 of
+the paper.
+Classical: Yokota, arXiv:0902.0431, proof of Thm 1.9.4 and Thm 2.12.2 (in the latter
+the factor that fixes the quartet acts on the left; here it acts on the right).
 -/
 
 noncomputable section
@@ -74,7 +77,7 @@ theorem fixer_adj_polar {R : Type*} [CommRing R] (B D Z : Matrix (Fin 3) (Fin 3)
     Matrix.one_apply] <;> ring
 
 /-- `rightDer Z` is a Jordan derivation for traceless skew-Hermitian `Z`, checked directly on the
-accepted second Tits product formula `native_tits_product_pair`. -/
+second Tits product formula `native_tits_product_pair`. -/
 theorem fixer_rightDer_mem_jordanDerivations {Z : TitsComplexMatrix} (hZ : Zᴴ = -Z)
     (htr : Z.trace = 0) : rightDer Z ∈ CKM.NativeDerivationTriality.jordanDerivations := by
   rw [CKM.NativeDerivationTriality.mem_jordanDerivations]
@@ -182,12 +185,13 @@ theorem fixer_std_succ (k t : Fin 3) :
 theorem fixer_std_zero (t : Fin 3) :
     (stdQuartet 0 t).val = UnitaryErrorBases.ComplexQuartet.coordinateProjector t := rfl
 
-/-- Coefficients of a matrix in the standard quartet (readouts, corrected on the coordinate frame). -/
+/-- Coefficients of a matrix in the standard quartet: `Re tr(a q)` for each projector `q`, minus
+`Re tr a` on the coordinate frame. -/
 def fixer_stdCoeff (a : TitsComplexMatrix) (k : Fin 4) (t : Fin 3) : ℝ :=
   (a * (stdQuartet k t).val).trace.re - if k = 0 then a.trace.re else 0
 
 /-- Every Hermitian matrix is a real combination of the twelve standard quartet projectors
-(complete set of mutually unbiased bases in `ℂ³`; the accepted `literal_quartet_reconstruction`).
+(complete set of mutually unbiased bases in `ℂ³`; `literal_quartet_reconstruction`).
 Classical: Wootters–Fields, Ann. Phys. 191 (1989) 363, eq. (9). -/
 theorem fixer_span_std (a : TitsComplexMatrix) (ha : a.IsHermitian) :
     ∃ c : Fin 4 → Fin 3 → ℝ, a = ∑ k, ∑ t, c k t • (stdQuartet k t).val := by
@@ -274,7 +278,7 @@ theorem fixer_R0_fixed (x : Glennie.Albert) (hx : R0 x = x) :
   apply nativeTitsMatrixPair_injective
   rw [includeHermitianMatrix_pair, ← hB]
 
-/-- The anchor-`H` fixed subalgebra is carried by `anchorΨ H` into `{B = 0}`. -/
+/-- The marked subalgebra of anchor `H` is carried by `anchorΨ H` into `{B = 0}`. -/
 theorem fixer_anchorFixed (H : Fin 4) (x : Glennie.Albert)
     (hx : x ∈ CKM.NativeIntrinsicTriality.anchorFixedAlg H) :
     ∃ a : {a : TitsComplexMatrix // a.IsHermitian}, anchorΨ H x = includeHermitianMatrix a := by

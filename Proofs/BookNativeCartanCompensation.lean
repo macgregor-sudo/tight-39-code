@@ -8,7 +8,7 @@ public import A5SliceB
 /-! Strengthened actual four-anchor compensation. The unchanged first-party
 A5Comp witness and per-anchor identities are reproduced with the Cartan support
 retained in the public conclusion; no stronger statement is extracted from an
-opaque weaker existential. Accepted sources remain untouched. -/
+opaque weaker existential. -/
 set_option Elab.async false
 noncomputable section
 open CKM.NativeFirstOrder CKM.NativeGroupSlice CompactAlbert UnitaryErrorBases

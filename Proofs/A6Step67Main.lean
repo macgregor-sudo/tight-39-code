@@ -8,20 +8,22 @@ public import A6Step67Data01
 @[expose] public section
 
 /-!
-# STEP67: the 24-variable Hilbert-function bound (D7) for MONO's trinomials — lane STEP67 top module
+# The 24-variable Hilbert-function bound `StmtD7` for the trinomials `MonoSound.t` (top module)
 
 `A6Compact.step67_bound : A6Compact.StmtD7`, i.e. for every `m`,
 `finrank F (F[Fin 24]_m ⧸ ChainMid.quadricRelations MonoSound.t m) ≤ 4·C(m+5,5) + 1540·C(m+4,4)`.
 
-* MONO side (`LeadingMonomialBound`, `MonoSound`, base): every record in `subData` (MONO's leading-monomial certificates for
-  exactly the 765 generators of COUNT's `CertL2g`) passes the kernel checker `MonoKV.checkV` (`A6Step67DataKK`), so its key
-  decodes to the leading exponent of an element of the relation span (`MonoSound.leadCert_of_checkV`), and
-  `Mono.finrank_le_card_of_leadCerts` bounds the finrank by the number of degree-`m` exponents divisible by none of them.
-* COUNT side (`StdCount`, `StdCert`, base; `A6Step67Count`): COUNT's split tree, relabelled into MONO's coordinates and
-  re-checked by the kernel, bounds that number for every `m` (`Step67.std_count_bound`).
+* Leading monomials (`LeadingMonomialBound`, `MonoSound`): every record in `subData`
+  (leading-monomial certificates for exactly the 765 generators `rootGens`) passes the kernel
+  checker `MonoKV.checkV` (`A6Step67DataKK`), so its key decodes to the leading exponent of an
+  element of the relation span (`MonoSound.leadCert_of_checkV`), and
+  `Mono.finrank_le_card_of_leadCerts` bounds the finrank by the number of degree-`m` exponents
+  divisible by none of them.
+* Counting (`StdCount`, `StdCert`, `A6Step67Count`): a split tree, checked by the kernel, bounds
+  that number for every `m` (`Step67.std_count_bound`).
 * Bridge (here): the count's generator list is literally the digit list of the certified keys (`gens_keys`, kernel-checked),
   and `Finsupp.equivFunOnFinite` identifies the two exponent types.
-Provenance: project-internal reuse of lanes MONO and COUNT (base imports; certificate data selected by STEP67 py/gen.py).
+The certificate data were written by a script that is not in this package; Lean checks them.
 -/
 
 open MvPolynomial Module
@@ -29,7 +31,7 @@ open MvPolynomial Module
 namespace A6Compact.Step67
 open MonoSound MonoKV StdCount
 
-/-- MONO's records for the 765 generators, in COUNT's generator order. -/
+/-- The records for the 765 generators, in the order of `rootGens`. -/
 def subData : List (Nat × Nat × Nat × Nat) := d00 ++ d01
 
 theorem subData_ok : subData.all (fun x => Nat.ble x.1 7 && checkV x.1 x.2.1 x.2.2.1 x.2.2.2) = true := by
@@ -69,7 +71,7 @@ end A6Compact.Step67
 namespace A6Compact
 open MonoSound StdCount Step67
 
-/-- **D7** for MONO's trinomials `MonoSound.t` (lane STEP67 deliverable). -/
+/-- **`StmtD7`**, the bound for the trinomials `MonoSound.t`. -/
 theorem step67_bound : StmtD7 := by
   intro m
   classical

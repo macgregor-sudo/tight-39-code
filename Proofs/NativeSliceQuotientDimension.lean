@@ -5,9 +5,9 @@ public import FiniteOrbitDimensionUpper
 
 @[expose] public section
 
-/-! Native finite-quotient upper-bound contract. The antecedent is the actual
+/-! Native finite-quotient upper bound. The antecedent is the actual
 slice-zero small-inductive dimension bound; no bound on that slice is assumed
-proved by this module. The action, finite stabilizer, metric topology and frozen
+proved by this module. The action, finite stabilizer, metric topology and
 native quotient correspondence are discharged by existing explicit declarations. -/
 noncomputable section
 namespace CKM.NativeTraceMetricBinding
@@ -24,7 +24,7 @@ theorem native_slice_quotient_dimension_le
     (sliceAction_isIsometricSMul ξ W hW) inferInstance n hdim
   exact ((sliceOrbitHomeomorph ξ W hW).hasSmallInductiveDimensionLE n).mp hq
 
-/-- The exact dimension-ten upper-bound implication needed by retained A7. -/
+/-- The exact dimension-ten upper-bound implication needed for the local dimension theorem. -/
 theorem native_slice_quotient_dimension_le_ten
     (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (W : Set Cfg)
     (hW : ∀ γ ∈ stab ξ, ∀ C : Cfg, γ • C ∈ W ↔ C ∈ W)

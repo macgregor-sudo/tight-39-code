@@ -5,11 +5,11 @@ public import NativeActualStateEquivalence
 @[expose] public section
 
 /-!
-The complement of the actual canonical native anchors 0–11.
-This composes accepted actual/literal label identities, Hermitian trace reality
-and the literal quartet reconstruction; no new native points or purity premises.
-First-party proof composition; inherited source attribution remains in the
-accepted owners and pinned Mathlib (065356127b1dc0016f66b7283ce0ce2c4055aa55).
+The elements orthogonal to the twelve points of quartet 0 (points 0–11). For a pair (a, B), a is
+called the visible and B the hidden component. This composes the identities between the points and
+their literal formulas, Hermitian trace reality and the literal quartet reconstruction; no new
+native points or purity premises. First-party proof composition; inherited source attribution
+remains in the imported files and pinned Mathlib (065356127b1dc0016f66b7283ce0ce2c4055aa55).
 Thanks to their contributors. “If I have seen further it is by standing on the
 sholders of Giants.” — Isaac Newton, 1676.
 https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
@@ -45,8 +45,8 @@ private theorem visible_zero_of_zero_readouts (A : TitsComplexMatrix)
   simpa only [hEc, hPc, zero_smul, Finset.sum_const_zero, zero_add,
     htrace, add_zero] using hrec.symm
 
-/-- Orthogonality to precisely the original first twelve canonical labels is
-equivalent to zero visible Hermitian component. No idempotency or trace premise. -/
+/-- Orthogonality to the twelve points of quartet 0 is
+equivalent to zero visible (Hermitian) component. No idempotency or trace premise. -/
 theorem actual_anchor_orthogonal_iff_visible_zero (x : Glennie.Albert) :
     (∀ i : Fin 39, i.val < 12 →
       Glennie.trace (Glennie.jordan x (nativePoint i)) = 0) ↔
@@ -85,8 +85,8 @@ theorem actual_anchor_orthogonal_iff_visible_zero (x : Glennie.Albert) :
       rw [native_trace_jordan_includeHermitianMatrix, hzero]
       simp
 
-/-- A real-linear map preserving the displayed native trace pairing and fixing
-the actual twelve anchors preserves their hidden complement. Pairing preservation
+/-- A real-linear map preserving the trace form and fixing the twelve points of
+quartet 0 preserves the elements with zero visible component. Pairing preservation
 is an explicit premise, not a consequence asserted for arbitrary automorphisms. -/
 theorem visible_zero_preserved_of_trace_pairing_and_actual_anchor_fixing
     (f : Glennie.Albert →ₗ[ℝ] Glennie.Albert)

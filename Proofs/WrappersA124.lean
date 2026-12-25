@@ -77,7 +77,7 @@ theorem quartet_fixer_classification
   rw [fixesQuartet_iff_actual]
   exact native_anchor_fixer_classification f hprod
 
-/-- Every determinant-one right unitary is realized by an actual automorphism. -/
+/-- Each `R` in SU(3) gives an automorphism `(a, B) ↦ (a, B R)` that fixes the quartet pointwise. -/
 theorem quartet_fixer_converse (R : TitsComplexMatrix)
     (hR : R * R.conjTranspose = (1 : TitsComplexMatrix)) (hdet : R.det = 1) :
     ∃ f : Glennie.Albert ≃ₗ[ℝ] Glennie.Albert,
@@ -92,8 +92,8 @@ theorem quartet_fixer_converse (R : TitsComplexMatrix)
 end Option2StatementA1
 
 -- Existing declarations from A1NineFrameCompatibility.lean
-/- Inline after A1 definitions; native Solution side imports NativeActualNineFrameDictionary
-and NativeActualStateEquivalence. The theorem signature is the standalone target. -/
+/- `nine_frame_array`: nine Jordan frames unbiased to the quartet and to each other are exactly the
+central triples, in either cyclic order, of nine pairwise trace-orthogonal matrices in SU(3). -/
 namespace Option2StatementA1
 open CompactAlbert
 

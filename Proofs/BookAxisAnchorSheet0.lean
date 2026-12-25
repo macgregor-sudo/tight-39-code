@@ -8,7 +8,7 @@ set_option Elab.async false
 
 namespace Option2.NativeStress.BookHT.TangentCoordinates
 
-/-- Every supplied entry in D6 sheet zero avoids its literal four anchor frames. -/
+/-- Every entry of the six direction columns of quartet 0 avoids the four frames of quartet 0. -/
 theorem sheet0_entries_avoid (k : Fin 6) :
     EntriesAvoidAnchor 0 (d6Entries ⟨k.val, by omega⟩) := by
   revert k

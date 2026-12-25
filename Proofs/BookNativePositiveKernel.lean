@@ -48,7 +48,7 @@ theorem orthogonal_block_zero (i : Fin 4) (n : BookOrthogonal.E)
   have h := congrArg (fun x : BookOrthogonal.E => x (i,a)) hzero
   simpa [blockPart] using h
 
-/-- The actual half-Hessian is a smooth bilinear diagonal on E. -/
+/-- The quadratic part of `fE` is smooth on `E`. -/
 theorem transverseQuadraticPart_contDiff :
     ContDiff ℝ ∞ (SupportedStress.transverseQuadraticPart fE) := by
   let B := fderiv ℝ (fderiv ℝ fE) (0 : EuclideanModel)
@@ -81,8 +81,9 @@ variable
 
 include hreproH hreproT
 
-/-- Differentiate the two actually derived contractions; the full polar terms
-have no factor one-half. No polar-kernel conclusion is assumed. -/
+/-- Assume the two reproduction identities `hreproH` and `hreproT`: `h(F(P + Vu)) = H(u)` and
+`t(F(P + Vu)) = T(u)` for all `u`. Differentiating them gives the two polar terms, with no factor
+one-half. No polar-kernel conclusion is assumed. -/
 theorem derivative_kernel_to_polar (w n : BookOrthogonal.E)
     (hk : (fderiv ℝ (SupportedStress.transverseQuadraticPart fE) w) n = 0) :
     QuadraticMap.polar H (toBlocks w) (toBlocks n) = 0 ∧
@@ -107,8 +108,8 @@ theorem derivative_kernel_to_polar (w n : BookOrthogonal.E)
       (contDiff_T.differentiable (by simp)).differentiableAt hT hk
     rwa [fderiv_T_apply] at h
 
-/-- Conditional only on the two exact native reproductions, the actual fE
-quadratic has precisely the actual four orthogonal W axes as its zero set. -/
+/-- Assuming the two reproduction identities `hreproH` and `hreproT`, the quadratic
+part of `fE` has the union of the four subspaces `W i` as its zero set. -/
 theorem actual_fE_quadratic_zero_cone (x : BookOrthogonal.E) :
     SupportedStress.transverseQuadraticPart fE x = 0 ↔
       x ∈ SupportedStress.blockUnion W := by
@@ -116,8 +117,9 @@ theorem actual_fE_quadratic_zero_cone (x : BookOrthogonal.E) :
   exact (ReducedQuadratic.actual_reduced_zero_cone_of_reproduction
     hreproH hreproT (toBlocks x)).trans (mem_blockUnion_iff x).symm
 
-/-- Book's positive kernel identity now applies to the actual fE derivative
-kernel, with its support, norm and polar hypotheses discharged. -/
+/-- Assuming the two reproduction identities `hreproH` and `hreproT`, the positivity
+statement `kernel_stress_pos` applies to the kernel of the derivative of the quadratic
+part of `fE`; its support, norm and polar hypotheses are proved here. -/
 theorem positive_Book_kernel (i : Fin 4) (w : W i) (hw : ‖w‖ = 1)
     (n : BookOrthogonal.E) (hn : n ∈ (W i).orthogonal) (hne : n ≠ 0)
     (hk : (fderiv ℝ (SupportedStress.transverseQuadraticPart fE) (w : BookOrthogonal.E)) n = 0) :
@@ -136,7 +138,8 @@ theorem positive_Book_kernel (i : Fin 4) (w : W i) (hw : ‖w‖ = 1)
     ((mem_W_iff_onAxis i (w : BookOrthogonal.E)).mp w.property)
     (orthogonal_block_zero i n hn) hw0 hn0 hp.1 hp.2
 
-/-- Explicit complex-Hermitian form of the same real pairing. -/
+/-- Explicit complex-Hermitian form of the same real pairing, under the same two identities
+`hreproH` and `hreproT`. -/
 theorem positive_hermitian_kernel (i : Fin 4) (w : W i) (hw : ‖w‖ = 1)
     (n : BookOrthogonal.E) (hn : n ∈ (W i).orthogonal) (hne : n ≠ 0)
     (hk : (fderiv ℝ (SupportedStress.transverseQuadraticPart fE) (w : BookOrthogonal.E)) n = 0) :
@@ -146,8 +149,9 @@ theorem positive_hermitian_kernel (i : Fin 4) (w : W i) (hw : ‖w‖ = 1)
   rw [← he]
   exact positive_Book_kernel hreproH hreproT i w hw n hn hne hk
 
-/-- The exact base H functional used by the native field is positive on the
-actual fE quadratic, with no desired positivity hypothesis. -/
+/-- Assuming the two reproduction identities `hreproH` and `hreproT`, the functional
+`realStressFunctional i w` is positive on the quadratic part of `fE` at every nonzero `n`
+orthogonal to `W i` in the kernel of its derivative at `w`. Positivity is not assumed. -/
 theorem positive_native_base_H (i : Fin 4) (w : W i) (hw : ‖w‖ = 1)
     (n : BookOrthogonal.E) (hn : n ∈ (W i).orthogonal) (hne : n ≠ 0)
     (hk : (fderiv ℝ (SupportedStress.transverseQuadraticPart fE) (w : BookOrthogonal.E)) n = 0) :

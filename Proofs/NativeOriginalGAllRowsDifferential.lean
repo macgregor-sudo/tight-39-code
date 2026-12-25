@@ -3,7 +3,7 @@ module
 public import NativeOriginalGCrossDifferential
 
 /-!
-# All3159 original G rows bind to the four actual native differentials
+# All 3159 rows of the system G (`gNumber`) bind to the four actual native differentials
 
 The target is the unchanged original translated3159-row,1053-column matrix
 at h=1/2,t=1/3, acting on an arbitrary real tangent array u at arbitrary p.
@@ -12,13 +12,14 @@ the established block iff results give exactly the actual native idempotency,
 within-frame product, frame-sum and cross-frame trace differentials.
 There is no anchor, concrete lift, solution or geometric hypothesis.
 
-First-party finite case assembly; existing row/coordinate/native owners are
+First-party finite case assembly; existing row/coordinate/native modules are
 imported without redefining their residuals, indexing or carrier. Imported
 compact-albert-recognition, https://github.com/macgregor-sudo/compact-albert-recognition,
 commit40d3b344180d9ddb78aaa2876873377c1e631515, and Mathlib,
 https://github.com/leanprover-community/mathlib4,
 commit065356127b1dc0016f66b7283ce0ce2c4055aa55, retain Apache-2.0 notices
-in their owners. No third-party proof copied; no release license assigned.
+in their modules. No third-party proof copied.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 Thanks to their contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke,1676.

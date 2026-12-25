@@ -15,7 +15,7 @@ authors, Frédéric Dupuis, Heather Macbeth); Dimension/RankNullity (Andrew
 Yang); RingTheory/Finiteness/Basic (Johan Commelin). These file headers and
 the root LICENSE specify Apache-2.0. APIs are imported and called by name,
 not copied. Existing monomial-section and actual ideal-power provenance is
-retained in the unchanged passed predecessors and attribution ledger.
+retained in PolynomialJetPrerequisitesModule.
 Thank you to these authors and all Lean/mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke, 1676.
@@ -33,9 +33,9 @@ variable-ideal power. Canonical projection kernels are derived, not assumed.
 The finite coefficient-domain surjection proves finiteness without treating
 the ambient polynomial ring or an ideal power as finite-dimensional.
 
-No point, quadratic-degree, annihilator, rank, terminal-plane or geometric
-hypothesis enters this filtration. The eventual covering-relation bound is
-a separate application of these exact dimension identities.
+No point, quadratic-degree, annihilator, rank, terminal-quotient or geometric
+hypothesis enters this filtration. The bound by the homogeneous relation quotients
+is a separate application of these exact dimension identities.
 -/
 
 namespace PolynomialJets

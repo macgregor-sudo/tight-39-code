@@ -24,7 +24,7 @@ theorem finrank_quartetFirstOrder_std :
     Module.finrank ℝ (quartetFirstOrder fun k t => (stdQuartet k t).val) = 8 := by
   exact QuartetAux.finrank_std
 
-/-- Unitary conjugation and frame/outcome relabelling preserve the quartet first-order dimension. -/
+/-- Unitary conjugation and frame/outcome relabeling preserve the quartet first-order dimension. -/
 theorem finrank_quartetFirstOrder_conj (q : Fin 4 → Fin 3 → TitsComplexMatrix) (g : TitsComplexMatrix)
     (hg : g * g.conjTranspose = 1) (fperm : Equiv.Perm (Fin 4)) (τ : Fin 4 → Equiv.Perm (Fin 3)) :
     Module.finrank ℝ (quartetFirstOrder fun k t => g * q (fperm k) (τ k t) * g.conjTranspose) =

@@ -19,10 +19,10 @@ is supplied. The polynomial and every coordinate remain explicit.
 
 First-party elementary polynomial proof; no novelty claim. Imported
 mathlib Basic/Eval APIs are Apache-2.0 at
-065356127b1dc0016f66b7283ce0ce2c4055aa55, Lean4.35.0-rc2. Upstream
+065356127b1dc0016f66b7283ce0ce2c4055aa55, Lean 4.35.0-rc2. Upstream
 implementations are not copied. Thanks to the Lean and mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac
-Newton, letter to Robert Hooke,1676.
+Newton, letter to Robert Hooke, 1676.
 Quotation source: https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
 -/
 

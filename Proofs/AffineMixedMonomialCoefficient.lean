@@ -14,7 +14,7 @@ This is the scalar step for the actual coordinate-product contractions,
 not a native row or numerical certificate binding.
 
 The proof script is first-party elementary polynomial arithmetic, with no
-novelty claim. Mathlib at065356127b1dc0016f66b7283ce0ce2c4055aa55 supplies
+novelty claim. Mathlib at 065356127b1dc0016f66b7283ce0ce2c4055aa55 supplies
 Basic.lean's C_mul_X_eq_monomial, monomial_mul_monomial, lcoeff and
 coeff_monomial. The Apache-2.0 implementation is imported, not copied.
 Thanks to the Lean and mathlib contributors.

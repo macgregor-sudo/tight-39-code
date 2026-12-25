@@ -6,20 +6,21 @@ public import NativeOriginalGIdempotencyDifferential
 /-!
 # Original G idempotency, within-frame and sum values from actual CKM frames
 
-The accepted nativePoint_all_frames theorem supplies the actual frame fields;
+The nativePoint_all_frames theorem supplies the actual frame fields;
 no frame or residual-zero premise is added. The existing original point
 packing, real coordinate product dictionary and gRow evaluation identify all
 1053idempotency,1053within-frame and351sum scalar rows at pointCoordinates.
 The original h=1/2,t=1/3, row labels, framePointIndex and unit subtraction
-remain unchanged. Cross rows and final all-G dispatch are separate owners.
+remain unchanged. Cross rows and final all-G dispatch are separate modules.
 
-First-party accepted theorem composition; no replacement product, point or
-residual. Native/mathlib Apache-2.0 pins remain in imported owners:
+First-party theorem composition; no replacement product, point or
+residual. Native/mathlib Apache-2.0 pins remain in imported modules:
 compact-albert-recognition40d3b344180d9ddb78aaa2876873377c1e631515;
 mathlib065356127b1dc0016f66b7283ce0ce2c4055aa55. No third-party proof copied.
 Thanks to their contributors and the original CKM construction.
 “If I have seen further it is by standing on the sholders of Giants.”
-— Isaac Newton, letter to Robert Hooke,1676. No release license assigned.
+— Isaac Newton, letter to Robert Hooke,1676.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 @[expose] public section

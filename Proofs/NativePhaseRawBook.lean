@@ -5,11 +5,11 @@ public import HTPhaseCompleteGeometry
 @[expose] public section
 
 /-!
-Full raw tangent coordinates at good phases, preserving the actual Book map Vxi.
-The orbit correction occurs only in the surjectivity proof; the forward map is
-exactly o+c+unpackNative(Vxi z), with no normal projection on its Book component.
-The raw-family geometry is imported.
-No H/T values, mixed terms, Laurent coefficients or uniform bounds are asserted.
+Full raw tangent coordinates at good (nonresonant) phases, before projection to the slice.
+Vxi is the tangent map from the 24 transverse real coordinates. The orbit correction occurs
+only in the surjectivity proof; the forward map is exactly o+c+unpackNative(Vxi z), with no
+normal projection on its last component. The raw-family geometry is imported.
+No values of H and T, mixed terms, Laurent coefficients or uniform bounds are asserted.
 -/
 
 noncomputable section
@@ -27,7 +27,7 @@ theorem unpack_Vxi_mem_tangent {ξ : Fin 4 → ℂ} (hξ : IsUnitPhase ξ) (z : 
   rw [← phaseV_eq_Vxi, unpack_phaseV]
   exact familyDirection_mem_tangent hξ z
 
-/-- The actual raw ambient map; the Book component is not projected. -/
+/-- The actual raw ambient map; the component Vxi z is not projected. -/
 def rawBookAmbient {ξ : Fin 4 → ℂ} (hξ : IsUnitPhase ξ) : Model ξ →L[ℝ] Cfg :=
   ((orbitC ξ).subtypeL.coprod (fixQK ξ).subtypeL).coprod (unpackNative.comp (Vxi ξ hξ))
 
@@ -43,7 +43,7 @@ theorem rawBookMap_coe {ξ : Fin 4 → ℂ} (hξ : IsUnitPhase ξ)
     (rawBookMap hξ ((o,c),z) : Cfg) =
       (o : Cfg) + (c : Cfg) + unpackNative (Vxi ξ hξ z) := rfl
 
-/-- The normal component of the raw map is exactly the proved normal Book equivalence. -/
+/-- The normal component of the raw map is exactly the proved equivalence `bookPhaseEquiv`. -/
 theorem rawBookMap_project {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ)
     (o : orbitC ξ) (c : fixQK ξ) (z : Blocks) :
     (normalProjXi ξ hξ.1 (rawBookMap hξ.1 ((o,c),z) : Cfg) : Cfg) =

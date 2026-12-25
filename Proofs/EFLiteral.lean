@@ -6,10 +6,10 @@ public import TCSharp
 @[expose] public section
 
 /-!
-# The accepted literal code at unit phases
+# The code `P(ξ)` at unit phases
 
 The label equivalence `literalLabel i = (i / 3, i % 3)`, inverse `framePointIndex`, makes the frames
-of `literalPoint ξ` exactly the accepted `CKM.NativeFirstOrder.literal_frame ξ hξ`. With the accepted
+of `literalPoint ξ` (the paper's `P(ξ)`) those of `CKM.NativeFirstOrder.literal_frame ξ hξ`. With
 `CKM.NativeTightCode.literalPoint_overlapBound`, the equality theorem gives the baseline energy at
 every unit phase (including the resonant `ξ = 1`) for every admissible `φ`, with the domain condition
 discharged from `1/3 ∈ U`. No new tightness or reproduction hypothesis.
@@ -22,7 +22,7 @@ namespace CKM.NativeExactFrameEnergy
 open Glennie SupportedStress.NativeFrames CKM.NativeTightCode CKM.NativeFirstOrder
   NativePolynomial.ConfigurationResiduals
 
-/-- Literal labels `i ↦ (i / 3, i % 3)`, with inverse the accepted `framePointIndex`. -/
+/-- Literal labels `i ↦ (i / 3, i % 3)`, with inverse `framePointIndex`. -/
 def literalLabel : Fin 39 ≃ Fin 13 × Fin 3 where
   toFun i := (⟨i.val / 3, by omega⟩, ⟨i.val % 3, by omega⟩)
   invFun x := framePointIndex x.1 x.2
@@ -54,7 +54,8 @@ theorem literal_energy_eq_baseline (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ)
   rw [literal_cross ξ hξ k]
   exact hbase
 
-/-- The literal code minimizes the indexed energy on the exact-frame/domain-restricted class. -/
+/-- `P(ξ)` minimizes the energy `E39` among exact-frame configurations (39 points forming thirteen
+Jordan frames) whose cross overlaps lie in `U`. -/
 theorem literal_minimum (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ)
     (P : Fin 39 → Albert) (e : Fin 39 ≃ Fin 13 × Fin 3)
     (hframe : ∀ h, Frame (framesOf e P h))

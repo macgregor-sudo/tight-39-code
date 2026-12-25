@@ -1,14 +1,14 @@
 /-
-# Original native complex anchors and their coordinate binder
+# The twelve points of quartet 0 and their identity with the included matrices
 
 The selected phase points below use the original native vv*/3 field expansion
 for v=(1,u,w), together with the three coordinate points. They do not call a
 Tits map, inverse coordinates, or the included-point definitions.
 The universal helper is a fixed-scale outer product, not a normalized
 projector for arbitrary u,w: its norm-square diagonals are retained.
-The packet2.2 definition assumes unit u,w and fixes denominator3; MASTER6.3
-uses denominator 1+normSq(u)+normSq(w) for a general ray. The separate
-character-unit-norm identity identifying those denominators is not asserted here.
+The definition in the paper assumes unit u,w and fixes denominator 3; a general
+ray has denominator 1+normSq(u)+normSq(w). The separate character-unit-norm
+identity identifying those denominators is not asserted here.
 The raw complex
 points use a=t,b=s-t, exactly the original frame/outcome convention; the
 finite raw-label table is checked separately from the point equalities.
@@ -16,8 +16,8 @@ finite raw-label table is checked separately from the point equalities.
 The proof only uses binary complex multiplication/conjugation inside the
 actual quaternion-pair octonions. No RingHom into all octonions, global
 associativity, idempotency, orthogonality or MUB statement is asserted.
-The literal formulas are original packet2.2/10.1 and CKM arXiv:1308.3188v4
-Section8.2; the complex type's a+b=s grouping agrees with these labels.
+The literal formulas are those of the paper (equation (7)) and CKM arXiv:1308.3188v4
+Section 8.2; the complex type's a+b=s grouping agrees with these labels.
 These locally authored finite coordinate proofs make no novelty claim.
 Inherited native-model and mathlib notices remain in the imported sources.
 Thanks to the original mathematical authors and the Lean/mathlib contributors.
@@ -48,20 +48,20 @@ def nativeOuterProductThird (u w : Glennie.Octonion) : Glennie.Albert :=
     (1 / 3 : ℝ) • Glennie.octConj w,
     (1 / 3 : ℝ) • Glennie.octMul u (Glennie.octConj w)⟩
 
-/-- The original coordinate anchor, defined directly in native fields. -/
+/-- The points of frame 0 (coordinate idempotents), defined directly in native fields. -/
 def literalNativeCoordinatePoint (t : Fin 3) : Glennie.Albert :=
   ⟨if t = 0 then 1 else 0, if t = 1 then 1 else 0,
     if t = 2 then 1 else 0, 0, 0, 0⟩
 
-/-- Raw type zero at the original independent exponent labels a,b. -/
+/-- The point with exponents a, b, numbered 3 + 3a + b in the original order. -/
 def literalNativeRawComplexPoint (a b : PhaseIndex) : Glennie.Albert :=
   nativeOuterProductThird (complexOctonion (character a)) (complexOctonion (character b))
 
-/-- Original frame 1+s, outcome t, through raw(0,t,s-t). -/
+/-- Frame 1+s, outcome t: the point with exponents t, s-t. -/
 def literalNativePhasePoint (s t : PhaseIndex) : Glennie.Albert :=
   literalNativeRawComplexPoint t (s - t)
 
-/-- The integer raw-type-zero index in the original thirty-nine-point order. -/
+/-- The number of the point with exponents a, b in the original thirty-nine-point order. -/
 def literalNativeRawComplexIndex (a b : PhaseIndex) : ℕ := 3 + 3 * a.val + b.val
 
 private theorem matrix_index_cases (i : Fin 3) : i = 0 ∨ i = 1 ∨ i = 2 := by
@@ -151,7 +151,7 @@ private theorem literalNativeCoordinatePoint_pair (t : Fin 3) :
       simp [literalNativeCoordinatePoint, toTitsCoordinates, octonionToTitsRow,
         Glennie.octConj] <;> apply Complex.ext <;> rfl
 
-/-- The original native coordinate anchors agree with the included matrices. -/
+/-- The points of frame 0 agree with the included matrices. -/
 theorem literalNativeCoordinatePoint_eq_included (t : Fin 3) :
     literalNativeCoordinatePoint t = includedCoordinatePoint t := by
   apply nativeTitsMatrixPair_injective
@@ -159,7 +159,7 @@ theorem literalNativeCoordinatePoint_eq_included (t : Fin 3) :
   exact (includeHermitianMatrix_pair
     ⟨coordinateProjector t, coordinateProjector_isHermitian t⟩).symm
 
-/-- The original raw(t,s-t) native anchors agree with the included phase matrices. -/
+/-- The points with exponents t, s-t agree with the included phase matrices. -/
 theorem literalNativePhasePoint_eq_included (s t : PhaseIndex) :
     literalNativePhasePoint s t = includedPhasePoint s t := by
   apply nativeTitsMatrixPair_injective
@@ -169,7 +169,7 @@ theorem literalNativePhasePoint_eq_included (s t : PhaseIndex) :
   exact (includeHermitianMatrix_pair
     ⟨phaseProjector s t, phaseProjector_isHermitian s t⟩).symm
 
-/-- The original complex raw labels in frame/outcome order, checked separately. -/
+/-- The numbers of the first twelve points in frame/outcome order, checked separately. -/
 theorem literalNative_first_twelve_raw_labels :
     [0, 1, 2,
       literalNativeRawComplexIndex 0 0, literalNativeRawComplexIndex 1 (0 - 1),

@@ -6,7 +6,7 @@ public import NativeTrialityRestriction
 # The cyclic Peirce-slot convention
 
 With `K` octonion conjugation, the cyclic slot coordinates of `x` are
-`(x₁, x₂, x₃) = (o12, K o02, o01)` (MASTER §6.6). A related triple `(A, B, C)` acts on them, through its
+`(x₁, x₂, x₃) = (o12, K o02, o01)`. A related triple `(A, B, C)` acts on them, through its
 extension, by `(B, K C K, A)`. Consequently the cyclic seed of `T_u = (L_u, R_u, L_u + R_u)` is
 `(R_u, -L_u - R_u, L_u)`, and the first cyclic Peirce space `E₂₃` (entry `o12`) carries the **second**
 projection of the related triple.

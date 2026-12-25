@@ -7,8 +7,8 @@ norm is one. The resulting native norm and denominator identities concern
 only these characters. No arbitrary fixed-scale outer product is asserted
 to be a normalized projector.
 
-These locally authored elementary adapters connect the original packet2.2
-unit-phase vv*/3 formula to the denominator in MASTER6.3. They use the
+These locally authored elementary adapters connect the formula vv*/3 for unit
+phases (equation (7) of the paper) to the denominator 1+|u|^2+|w|^2 of a general ray. They use the
 actual quaternion-pair octonion norm, without an inverse coordinate map,
 phase case expansion, new abstract structure or novelty claim. Mathematical
 and Lean/mathlib attribution remains in the imported first-party sources.
@@ -59,7 +59,7 @@ theorem complexOctonion_character_normSq_eq_one (t : PhaseIndex) :
     _ = 1 := character_normSq_eq_one t
 
 /-- On the selected original phase rays, the general squared-ray-norm
-denominator is exactly the packet's fixed denominator three. -/
+denominator is exactly the fixed denominator three of vv*/3. -/
 theorem literalNativePhasePoint_denominator_eq_three (s t : PhaseIndex) :
     1 + Glennie.octNormSq (complexOctonion (character t)) +
         Glennie.octNormSq (complexOctonion (character (s - t))) = (3 : ℝ) := by

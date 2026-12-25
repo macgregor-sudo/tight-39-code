@@ -8,11 +8,11 @@ public import BookSheetRealStructure
 
 @[expose] public section
 
-/-! Kernel check: the JSON family operators are exactly the accepted Lean Q12 sheet operators.
-The JSON literals are read in two ways: `kMat` (Q12, the five-integer literal semantics `(A+Bi+C√3+Di√3)/N`,
+/-! Kernel check: the operators of `DirKData` (the table) are exactly the Lean Q12 sheet operators.
+The literals of the table are read in two ways: `kMat` (Q12, the five-integer literal semantics `(A+Bi+C√3+Di√3)/N`,
 `K_a = ½(K_rd − i K_is)`, `K_ā = −½(K_rd + i K_is)` for `eigen_pair [a, ā]`) and `kZ` (twice the same matrix in
 the Gaussian integers); `kMat_eq_kZ` proves they agree, `kZ_check_*` compare `kZ` with the generic operator over
-ℤ[i] in the kernel, and `kMat_eq_q12Op` transfers to the accepted `q12Op` (DirOpG). First-party. -/
+ℤ[i] in the kernel, and `kMat_eq_q12Op` transfers to `q12Op` (DirOpG). First-party. -/
 
 set_option Elab.async false
 namespace Option2.NativeStress.HTPhaseComplete
@@ -23,7 +23,7 @@ def findLit (l : List KLit) (k c : Fin 27) : Option KLit :=
 
 def litVal (e : KLit) : Q12 := Q12.lit e.2.2.1 e.2.2.2.1 e.2.2.2.2.1 e.2.2.2.2.2.1 e.2.2.2.2.2.2
 
-/-- JSON entry at `(k, c)` as a Q12 literal (positions are unique: `kData_wellFormed`). -/
+/-- Table entry at `(k, c)` as a Q12 literal (positions are unique: `kData_wellFormed`). -/
 def litAt (l : List KLit) (k c : Fin 27) : Q12 := ((findLit l k c).map litVal).getD 0
 
 /-- The same entry's integer `A` field. -/
@@ -31,11 +31,11 @@ def litZ (l : List KLit) (k c : Fin 27) : ℤ := ((findLit l k c).map fun e => e
 
 def kHalf : Q12 := Q12.ofRat (1/2)
 
-/-- The certificate pair carrying Book eigen coordinate `j`. -/
+/-- The pair of `kPairs` that contains the label `j`. -/
 def kPairOf (j : Fin 24) : Option (ℕ × ℕ × ℕ × List KLit × List KLit) :=
   kPairs.find? (fun pr => pr.2.1 == j.val || pr.2.2.1 == j.val)
 
-/-- The complex fixed family operator `K_j`, entry `(k, c)`, read from the JSON literals. -/
+/-- The complex fixed family operator `K_j`, entry `(k, c)`, read from the table. -/
 def kMat (j : Fin 24) (k c : Fin 27) : Q12 :=
   match kPairOf j with
   | none => 0
@@ -51,8 +51,9 @@ def kZ (j : Fin 24) (k c : Fin 27) : GaussianInt :=
     if pr.2.1 = j.val then ⟨litZ pr.2.2.2.1 k c, -litZ pr.2.2.2.2 k c⟩
     else ⟨-litZ pr.2.2.2.1 k c, -litZ pr.2.2.2.2 k c⟩
 
-/-- Data integrity: every literal is `(±1, 0, 0, 0, 1)`-shaped (`B = C = D = 0`, `N = 1`), positions in each
-list are unique, and the 24 labels of the twelve pairs are exactly `0..23`. -/
+/-- The entry has the form `(A, 0, 0, 0, 1)` (`B = C = D = 0`, `N = 1`). That this holds for all
+entries, that positions are unique and that the labels are `0..23` is the theorem
+`kData_wellFormed`. -/
 def entryOk (e : KLit) : Bool :=
   e.2.2.2.1 == 0 && e.2.2.2.2.1 == 0 && e.2.2.2.2.2.1 == 0 && e.2.2.2.2.2.2 == 1
 

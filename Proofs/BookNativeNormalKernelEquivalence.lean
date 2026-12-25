@@ -4,8 +4,9 @@ public import BookNativeAxisBridge
 
 @[expose] public section
 
-/-! Actual fixed-seed common tangent × unchanged Book blocks ≃L native normal kernel.
-The four family images cover by the accepted total span, with dimensions 4+24=28.
+/-! At `P(ξ_*)`, the common tangent space times the coordinate space `Blocks` is linearly
+equivalent to the space `tanN exactPhases` of first-order deformations in the slice.
+The tangent spaces of the four families span it (`iSup_fixQ`), with dimensions 4+24=28.
 No rank, complementarity, character intertwining, or surrogate-matrix premise. -/
 set_option Elab.async false
 noncomputable section
@@ -63,7 +64,8 @@ theorem familyCommonMap_injective (H : Fin 4) : Function.Injective (familyCommon
     simpa using he
   exact Prod.ext hc0 rfl
 
-/-- Each native family is exactly its common tangent plus the actual six real Book axis directions. -/
+/-- The tangent space of family `H` in the slice is the direct sum of the common tangent space and
+the six real directions given by the triple `u_H`. -/
 theorem familyCommonMap_bijective (H : Fin 4) : Function.Bijective (familyCommonMap H) := by
   have hd : Module.finrank ℝ (fixQK exactPhases × Triple) =
       Module.finrank ℝ (fixQ exactPhases H) := by
@@ -73,7 +75,7 @@ theorem familyCommonMap_bijective (H : Fin 4) : Function.Bijective (familyCommon
     (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hd).1
       (familyCommonMap_injective H)⟩
 
-/-- The accepted total four-family span proves joint surjectivity, not merely pairwise separation. -/
+/-- The total four-family span proves joint surjectivity, not merely pairwise separation. -/
 theorem bookCommonMap_surjective : Function.Surjective bookCommonMap := by
   let M : (fixQK exactPhases × Blocks) →L[ℝ] Cfg :=
     (tanN exactPhases).subtypeL.comp bookCommonMap
@@ -119,7 +121,7 @@ theorem projectedBook_injective : Function.Injective projectedBook := by
     rw [hxy]
   exact congrArg Prod.snd (bookCommonMap_bijective.1 h)
 
-/-- The full native normal-kernel decomposition exists uniquely. -/
+/-- Every first-order deformation in the slice has a unique such decomposition. -/
 theorem unique_book_common_decomposition (n : tanN exactPhases) :
     ∃! p : fixQK exactPhases × Blocks, bookCommonMap p = n := by
   obtain ⟨p, hp⟩ := bookCommonMap_surjective n

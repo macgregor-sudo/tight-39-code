@@ -5,10 +5,11 @@ public import A3Interfaces
 @[expose] public section
 
 /-!
-# KFIX helper: the coordinate and Tits forms of `R1 = T₁ R₀ T₁⁻¹`
+# The coordinate and Tits forms of `R1 = T₁ R₀ T₁⁻¹`
 
-`R1` acts on the 27 upper coordinates by an explicit rotation, and in Tits matrix-pair coordinates
-by `(a, B) ↦ (g a gᴴ, g B hᴴ)` with `g = diag(1, ω², ω)`, `h = diag(ω, ω², 1)`.
+In the paper `R0`, `R1` and `T₁` are `θ₀`, `θ₁` and `ι₁`. `R1` acts on the 27 upper coordinates by
+an explicit rotation, and in Tits matrix-pair coordinates by `(a, B) ↦ (g a gᴴ, g B hᴴ)` with
+`g = diag(1, ω², ω)`, `h = diag(ω, ω², 1)`.
 -/
 
 
@@ -42,7 +43,7 @@ theorem kf_omega_sq_im : (ω ^ 2).im = -(Real.sqrt 3 / 2) := by
   rw [pow_two, Complex.mul_im, kf_omega_re, kf_omega_im]
   ring
 
-/-- The explicit coordinate rotation of `R1` (development numerics: kfix/py/gen_r1.py). -/
+/-- The explicit coordinate rotation of `R1` (`kf_upper_R1`). -/
 def kfR1coord (v : Fin 27 → ℝ) : Fin 27 → ℝ :=
   let c := Real.sqrt 3 / 2
   ![v 0,
@@ -589,7 +590,7 @@ theorem kf_GH_conj (a : TitsComplexMatrix) :
     (try simp only [kf_omega_cube, kf_omega_four, kf_omega_five, kf_omega_six, one_mul])
 
 
-/-- MASTER §6.5: `R1` acts in Tits coordinates as `(a, B) ↦ (g a gᴴ, g B hᴴ)`. -/
+/-- `R1` acts in Tits coordinates as `(a, B) ↦ (g a gᴴ, g B hᴴ)`. -/
 theorem kf_pair_R1 (x : Glennie.Albert) :
     nativeTitsMatrixPair (R1 x) =
       (kfG * (nativeTitsMatrixPair x).1 * kfG.conjTranspose,

@@ -11,16 +11,15 @@ public import Mathlib.Analysis.Calculus.Deriv.Prod
 /-!
 # Differential injectivity of the actual lifted normalized family
 
-This proves the finite-matrix zero-derivative argument in
-MASTER section 6.7 for the exact `normalizedFamily`, actual PhaseTriple curves,
-and explicitly skew-Hermitian, trace-zero conjugation velocities. It does not
+This proves the zero-derivative argument in the proof of the lemma "The normalized
+family" (Section 4 of the paper) for the exact `normalizedFamily`, actual PhaseTriple curves,
+and explicitly anti-Hermitian, trace-zero conjugation velocities. It does not
 declare a quotient manifold, analytic immersion, or native differential result.
 
 The short private clock/shift calculation adapts the first-party private proof
-in ThreeCycleNormalizedParameterRecovery, SHA256
-cd0d23199cc53cd9e8a6add3e0cd1c99df949122d973a7163e3bd8a4f4326320.
+in ThreeCycleNormalizedParameterRecovery.
 No upstream proof body is copied. Pinned mathlib calculus APIs are imported;
-their original owners retain their licenses and attribution.
+their original modules retain their licenses and attribution.
 Thanks to the native-model, CKM, Lean and mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac
 Newton, letter to Robert Hooke, 1676.
@@ -38,7 +37,7 @@ def monomialVelocity (v : Index → ℂ) (p : Label) : Mat :=
   shift ^ p.2.val * Matrix.diagonal (fun j => if p.2 = 2 then v j else 0) *
     clock ^ p.1.val
 
-/-- The lifted differential at right-trivialized conjugation velocity `Q * A`.
+/-- The lifted differential when the conjugating matrix `Q` has velocity `Q * A`.
 No tangent or manifold structure is defined by this formula. -/
 def normalizedVelocity (Q : Mat) (d : PhaseTriple) (A : Mat) (v : Index → ℂ) : Family :=
   fun p => Q * (A * monomialFamily d p - monomialFamily d p * A +
@@ -93,7 +92,7 @@ theorem monomialFamily_hasDerivAt (d : ℝ → PhaseTriple) (v : Index → ℂ) 
     (hasDerivAt_const t (clock ^ p.1.val))
   simpa only [monomialFamily, monomialVelocity, zero_mul, mul_zero, zero_add, add_zero] using h
 
-/-- Actual derivative formula along a real curve; the skew condition is explicit.
+/-- Actual derivative formula along a real curve; the anti-Hermitian condition is explicit.
 The phase constraint is retained by the original PhaseTriple subtype. -/
 theorem normalizedFamily_hasDerivAt (Q : ℝ → Mat) (d : ℝ → PhaseTriple)
     (A : Mat) (v : Index → ℂ) (t : ℝ)

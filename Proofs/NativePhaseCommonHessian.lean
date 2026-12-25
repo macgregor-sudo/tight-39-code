@@ -8,7 +8,7 @@ public import StressHessianPullback
 
 /-! The original residual's stress Hessian vanishes along each actual zero family.
 The stress annihilation hypothesis removes nonlinear chart acceleration.
-No H/T values or complex quadratic-coefficient identities are assumed here. -/
+No values of the maps H and T or complex quadratic-coefficient identities are assumed here. -/
 
 noncomputable section
 set_option maxRecDepth 2000

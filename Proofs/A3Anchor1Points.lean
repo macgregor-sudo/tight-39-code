@@ -183,7 +183,7 @@ macro "cube_close" : tactic => `(tactic| first
   | (field_simp; (try ring_nf); (try simp only [hu, hv, u4, u5, u6, u7, u8, u9, u10, u11, u12, v4, v5, v6, v7,
       v8, v9, v10, v11, v12]); (try ring_nf); done))
 
-/-! ## The quartet: original frames 0 and 4–6 -/
+/-! ## The quartet: literal frames 0 and 4–6 -/
 
 /-- The diagonal conjugation `g = diag(1, −1, −1)` of the H1 quartet. -/
 def gQ : TitsComplexMatrix := Matrix.diagonal ![1, -1, -1]

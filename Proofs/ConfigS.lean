@@ -6,14 +6,17 @@ public import NativeConfigurationIdealEquality
 @[expose] public section
 
 /-!
-# Configurations of 39 native points and the G/F row equations (brief C5)
+# Configurations of 39 native points and the rows of `F` and `G`
 
 `Cfg S := Fin 39 → Fin 27 → S`; `pack C : Fin 1053 → S` is the point-first packing with
 `pointValues (pack C) i = C i`.  `ConfigEquations h t C` are the native Jordan equations
 (idempotency, trace one, within-frame products zero, frame sums = unit, cross-frame pairing = t).
 Theorem: they force every numbered G row (`valueRow`, `gRow`) and every F row to vanish at `pack C`.
-Automorphisms (product/unit/trace/pairing-preserving additive maps) applied pointwise preserve
-`ConfigEquations`.  First-party composition over the imported native definitions.
+`F` is the paper's system of 2184 equations; `G` has 3159: 1053 for idempotency, 1053 for the zero
+products of two points of a frame, 351 for the frame sums and 702 for the overlaps between frames
+(`fNumber` and `gNumber` in `ConfigurationResidualIndices.lean`).
+One automorphism (a product/unit/trace/pairing-preserving additive map) applied to all 39 points
+preserves `ConfigEquations`.  First-party composition over the imported native definitions.
 -/
 
 namespace TitsS
@@ -139,8 +142,7 @@ theorem ConfigEquations.map {φ : (Fin 27 → S) → (Fin 27 → S)} (hφ : IsAu
   sum f := by rw [← hφ.map_add, ← hφ.map_add, hC.sum, hφ.map_unit]
   cross f g hfg a b := by rw [hφ.map_pairing, hC.cross f g hfg]
 
-/-- Applying automorphisms point by point (possibly different per point is NOT allowed here;
-this is the diagonal action). -/
+/-- Applying one automorphism to all 39 points preserves the equations. -/
 theorem ConfigEquations.map_pointwise {φ : (Fin 27 → S) → (Fin 27 → S)} (hφ : IsAut h φ)
     (hC : ConfigEquations h t C) : ConfigEquations h t (φ ∘ C) :=
   hC.map hφ

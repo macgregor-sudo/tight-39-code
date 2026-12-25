@@ -3,10 +3,10 @@ module
 public import NativeExactCKMConfiguration
 
 /-!
-Small source-only path test for the exact CKM shared frames0–3. It reuses
-only the accepted native coordinate points and the unchanged original point
-packing. The phase-family binder fixes the original outcome order before
-any further frame proof. No cross-frame or solution assertion is made.
+Frame 0 of the configuration is a Jordan frame, and the points of frames 1–3 are
+given by the phase formula `literalNativePhasePoint`. Only the native coordinate
+points and the original point packing are used. The original outcome order is
+fixed here, before any further frame proof. No cross-frame assertion is made.
 First-party proof; no third-party proof body copied. Imported native/mathlib
 notices and pins remain in their source modules.
 -/

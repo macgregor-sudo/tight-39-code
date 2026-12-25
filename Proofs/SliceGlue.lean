@@ -18,11 +18,11 @@ Let `W` (`cutLinearSpace`) be the span of these linear forms.
 Given a pivoted slice matrix `B : Matrix (Fin n) (Fin m) K` on which every element of `W`
 vanishes, and `dim W ≥ n - m`, we obtain:
 * `finrank_equationCutPiece_le`: every degree piece of the cut quotient has dimension at most
-  `multichoose m d = (m + d - 1).choose d` (the shape of the Hilbert-function premise);
+  `multichoose m d = (m + d - 1).choose d` (a bound on the Hilbert function);
 * `equationIteratedCutRelations_sup_eq_top`: if a family `A` of degree-`(e+1)` forms
   restricts onto all degree-`(e+1)` forms on the slice, then the relations together with `A`
-  span everything (the shape of the spanning premise).
-For the quartic certificate: `n = 1053`, `m = 19`, `K = ℂ`, spanning in degree `4`.
+  span everything.
+For the certificate in degree 4: `n = 1053`, `m = 19`, `K = ℂ`, spanning in degree `4`.
 -/
 
 open MvPolynomial Module
@@ -139,7 +139,7 @@ theorem cutLinearSpace_eq_linearAnnihilator {B : Matrix (Fin n) (Fin m) K}
     cutLinearSpace g E cuts = linearAnnihilator B :=
   eq_linearAnnihilator_of_le_of_finrank_le hB hvanish hdim
 
-/-- Premise-5 shape, positive degrees: if the linear parts of the selected rows and the cuts
+/-- Hilbert-function bound, positive degrees: if the linear parts of the selected rows and the cuts
 vanish on a pivoted slice of dimension `m` and span a space of dimension at least `n - m`,
 then the cut quotient in degree `e + 1` has dimension at most `multichoose m (e + 1)`. -/
 theorem finrank_equationCutPiece_succ_le {B : Matrix (Fin n) (Fin m) K}
@@ -157,7 +157,7 @@ theorem finrank_equationCutPiece_succ_le {B : Matrix (Fin n) (Fin m) K}
   exact (LinearMap.finrank_le_finrank_of_surjective hsurj).trans
     (finrank_quotient_sliceRelations_le hB hW e)
 
-/-- Premise-5 shape, degree zero: the degree-zero piece has dimension at most one. -/
+/-- Hilbert-function bound, degree zero: the degree-zero piece has dimension at most one. -/
 theorem finrank_equationCutPiece_zero_le (g : ι → MvPolynomial (Fin n) K) (E : ε → ι)
     (weights : κ → ι → K) (cuts : List (homogeneousSubmodule (Fin n) K 1)) :
     finrank K (equationCutPiece g E weights cuts 0) ≤ Nat.multichoose m 0 := by
@@ -165,7 +165,7 @@ theorem finrank_equationCutPiece_zero_le (g : ι → MvPolynomial (Fin n) K) (E 
   rw [finrank_homogeneousSubmodule] at h
   simpa using h
 
-/-- Premise-5 shape in every degree: `dim (S_d / relations_d) ≤ (m + d - 1).choose d`. -/
+/-- Hilbert-function bound in every degree: `dim (S_d / relations_d) ≤ (m + d - 1).choose d`. -/
 theorem finrank_equationCutPiece_le {B : Matrix (Fin n) (Fin m) K}
     {piv : Fin m → Fin n} (hB : IsPivot B piv) {g : ι → MvPolynomial (Fin n) K} {E : ε → ι}
     (weights : κ → ι → K) {cuts : List (homogeneousSubmodule (Fin n) K 1)}
@@ -177,8 +177,8 @@ theorem finrank_equationCutPiece_le {B : Matrix (Fin n) (Fin m) K}
   | zero => exact finrank_equationCutPiece_zero_le g E weights cuts
   | succ e => exact finrank_equationCutPiece_succ_le hB weights hvanish hdim e
 
-/-- Premise-5 shape with the slice dimension written `k + 1`:
-`dim (S_d / relations_d) ≤ (k + d).choose k`; for the quartic certificate `k = 18`. -/
+/-- Hilbert-function bound with the slice dimension written `k + 1`:
+`dim (S_d / relations_d) ≤ (k + d).choose k`; for the certificate in degree 4, `k = 18`. -/
 theorem finrank_equationCutPiece_le_choose {k : ℕ} {B : Matrix (Fin n) (Fin (k + 1)) K}
     {piv : Fin (k + 1) → Fin n} (hB : IsPivot B piv) {g : ι → MvPolynomial (Fin n) K}
     {E : ε → ι} (weights : κ → ι → K) {cuts : List (homogeneousSubmodule (Fin n) K 1)}
@@ -188,7 +188,7 @@ theorem finrank_equationCutPiece_le_choose {k : ℕ} {B : Matrix (Fin n) (Fin (k
   have h := finrank_equationCutPiece_le hB weights hvanish hdim d
   rwa [show k + 1 + d - 1 = k + d by omega, ← Nat.choose_symm_add] at h
 
-/-- Premise-4 shape: if a family `A` of degree-`(e+1)` forms restricts onto all degree-`(e+1)`
+/-- Spanning statement: if a family `A` of degree-`(e+1)` forms restricts onto all degree-`(e+1)`
 forms on the slice, the relations together with `A` are everything in degree `e + 1`. -/
 theorem equationIteratedCutRelations_sup_eq_top {B : Matrix (Fin n) (Fin m) K}
     {piv : Fin m → Fin n} (hB : IsPivot B piv) {g : ι → MvPolynomial (Fin n) K} {E : ε → ι}

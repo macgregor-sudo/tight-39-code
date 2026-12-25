@@ -5,8 +5,8 @@ public import EuclideanUpperBoundActual
 
 @[expose] public section
 
-/-! Dimension upper bound for the complete native normal zero germ. Each
-closed model sheet has the actual Common/axis inherited norm and linear
+/-! Dimension upper bound for the complete native normal zero germ. Each closed model
+sheet, the linear model of one family, has the actual Common/axis inherited norm and linear
 dimension ten; finite closed sum and the exact nonlinear zero homeomorphism
 transfer the bound to all sufficiently small prescribed normal neighborhoods. -/
 set_option Elab.async false

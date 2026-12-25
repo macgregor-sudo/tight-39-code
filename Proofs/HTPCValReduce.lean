@@ -15,11 +15,12 @@ columns at `Pξ = pack (literalCfg ξ)`:
 
   `Σ_r ell_r · F_r(Pξ + Vξ z) = Σ_r ell_r · Q_r( N(y) · Pξ )`,   `y = realCoordinates z`,
 
-where `N(y) = Σ_j y_j (A_j − K_j)` (`nOp`; `A_j` the certificate's derivation extensions, `K_j` the specified
-fixed operators) acts state-wise. Chain: `F(Pξ) = 0` (accepted `literalCfg_all_original_F`), tangency
-(`Vxi_tangent`, through the accepted derivative `originalF_hasFDerivAt` / `original_column_cast`), the gauge lemma
-with `D = Σ_j y_j A_j` (`dirDer_props`), and `Vξ z = Re(K(y)·literalCfg ξ)` (`Vxi_fixedK_complex`).
-No hypothesis on the phase beyond `IsUnitPhase`.
+where `N(y) = Σ_j y_j (A_j − K_j)` (`nOp`; `A_j` the certificate's derivation extensions, `K_j` the
+specified fixed operators) acts on each of the 39 points separately. Chain: `F(Pξ) = 0`
+(`literalCfg_all_original_F`), tangency (`Vxi_tangent`, through the derivative
+`originalF_hasFDerivAt` / `original_column_cast`), the gauge lemma with `D = Σ_j y_j A_j`
+(`dirDer_props`), and `Vξ z = Re(K(y)·literalCfg ξ)` (`Vxi_fixedK_complex`). No hypothesis on the
+phase beyond `IsUnitPhase`.
 -/
 
 set_option autoImplicit false
@@ -42,7 +43,7 @@ theorem Xc_vi (ξ : Fin 4 → ℂ) (i : Fin 39) (k : Fin 27) :
     Xc ξ (variableIndex i k) = ((literalCfg ξ i k : ℝ) : ℂ) := by
   simp only [Xc, Pxi, PartialAction.pack_variableIndex]
 
-/-- `Vξ z`, complexified, is `K(y)` applied state-wise to the literal point. -/
+/-- `Vξ z`, complexified, is `K(y)` applied to each point of the literal configuration. -/
 theorem vxi_op (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (z : BookHT.Blocks) :
     (fun v => ((Vxi ξ hξ z v : ℝ) : ℂ)) =
       opApply (fun k c => ∑ j, BookHT.Dictionary.realCoordinates z j * Q12.toComplex (kMat j k c)) (Xc ξ) := by

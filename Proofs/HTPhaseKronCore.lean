@@ -16,7 +16,7 @@ def Ex.add (x y : Ex) : Ex := (x.1 + y.1, x.2.1 + y.2.1, x.2.2.1 + y.2.2.1, x.2.
 def Ex.neg (x : Ex) : Ex := (-x.1, -x.2.1, -x.2.2.1, -x.2.2.2)
 
 /-- Literal character exponent of the α-line (`x - i y`) of plane `j` (coordinates `3+2j, 4+2j`):
-windows 2 (planes 2, 7, 9) and 3 (planes 3, 5, 10) move, all other planes are fixed. -/
+the planes belonging to quartets 2 (2, 7, 9) and 3 (3, 5, 10) move, all other planes are fixed. -/
 def planeExp : ℕ → Option Ex
   | 2 => some (-1, 0, 0, 0)
   | 7 => some (0, 1, 0, 0)

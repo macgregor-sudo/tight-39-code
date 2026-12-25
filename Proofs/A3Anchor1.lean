@@ -11,7 +11,7 @@ public import A3Anchor1Gauge
 /-!
 # Anchor H1: the native binding at every unit phase
 
-Construct the transport, relabelling, quartet and nine representative matrices for anchor H1 and prove
+Construct the transport, relabeling, quartet and nine representative matrices for anchor H1 and prove
 every `AnchorBinding` field, at arbitrary unit phases (resonant ones included).
 -/
 
@@ -24,19 +24,19 @@ open UnitaryErrorBases.ComplexQuartet
 
 namespace Anchor1
 
-/-! ## Relabelling data -/
+/-! ## Relabeling data -/
 
-/-- Standard frame ↦ original frame: quartet frames `1,2,3 ↔ 4,5,6`, all others fixed. -/
+/-- Standard frame ↦ literal frame: quartet frames `1,2,3 ↔ 4,5,6`, all others fixed. -/
 def fperm1 : Equiv.Perm (Fin 13) := Equiv.swap 1 4 * Equiv.swap 2 5 * Equiv.swap 3 6
 
-/-- Standard outcome ↦ original outcome. -/
+/-- Standard outcome ↦ literal outcome. -/
 def tau1 (F : Fin 13) : Equiv.Perm (Fin 3) :=
   if F.val = 0 then Equiv.refl _
   else if F.val < 7 then Equiv.neg PhaseIndex
   else if F.val < 10 then Equiv.subRight (((F.val - 7 : ℕ)) : PhaseIndex)
   else Equiv.subLeft (((F.val - 10 : ℕ)) : PhaseIndex)
 
-/-! ## Reading the standard anchored form and the literal family frame by frame -/
+/-! ## Reading the standard anchored configuration and the literal family frame by frame -/
 
 theorem stdAnchored_quartet (q : Fin 4 → Fin 3 → {a : TitsComplexMatrix // a.IsHermitian})
     (W : UnitaryErrorBases.Family) (F : Fin 13) (k : Fin 4) (hF : F.val = k.val) (a : Fin 3) :
@@ -91,7 +91,7 @@ theorem stdQuartet_succ (s : PhaseIndex) (k : Fin 4) (hk : k.val = s.val + 1) (t
   rw [show k = ⟨s.val + 1, by have := ZMod.val_lt s; omega⟩ from Fin.ext hk]
   simp [stdQuartet]
 
-/-! ## The form, group by group -/
+/-! ## The form, lobe by lobe -/
 
 theorem form_zero (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (a : Fin 3) :
     transportTinv 0 (literalPoint ξ (framePointIndex (fperm1 0) (tau1 0 a))) =
@@ -99,7 +99,7 @@ theorem form_zero (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (a : Fin 3) :
   rw [show fperm1 0 = 0 by decide, show tau1 0 a = a by simp [tau1],
     lit_quartet ξ 0 0 rfl, quartet_frame_zero, stdAnchored_quartet _ _ 0 0 rfl]
 
-/-- Standard frames `1 + s`: original quartet frames `4 + s`, outcome `t ↦ −t`. -/
+/-- Standard frames `1 + s`: literal quartet frames `4 + s`, outcome `t ↦ −t`. -/
 theorem form_quartet (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (s : PhaseIndex) (F : Fin 13) (k : Fin 4)
     (hF : F.val = s.val + 1) (hk : k.val = s.val + 1) (hperm : (fperm1 F).val = 4 + 3 * 0 + s.val)
     (hτ : ∀ a : Fin 3, idx (tau1 F a) = -idx a) (a : Fin 3) :
@@ -113,7 +113,7 @@ theorem form_quartet (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (s : PhaseIndex
   rw [stdQuartet_succ s k hk]
   rfl
 
-/-- Standard frames `4 + s`: original frames `1 + s` (phase projectors), outcome `t ↦ −t`. -/
+/-- Standard frames `4 + s`: literal frames `1 + s` (phase projectors), outcome `t ↦ −t`. -/
 theorem form_A (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (s : PhaseIndex) (F : Fin 13) (k : Fin 4)
     (hF : hiddenFrame (0, s) = F) (hk : k.val = s.val + 1) (hperm : (fperm1 F).val = k.val)
     (hτ : ∀ a : Fin 3, idx (tau1 F a) = -idx a) (a : Fin 3) :
@@ -129,7 +129,7 @@ theorem form_A (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (s : PhaseIndex) (F :
   rw [hP, hidden_frames_A ξ hξ s (idx a)]
   rfl
 
-/-- Standard frames `7 + s`: original frames `7 + s`, outcome `t ↦ t − s`. -/
+/-- Standard frames `7 + s`: literal frames `7 + s`, outcome `t ↦ t − s`. -/
 theorem form_B (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (s : PhaseIndex) (F : Fin 13)
     (hF : hiddenFrame (1, s) = F) (hperm : (fperm1 F).val = 4 + 3 * 1 + s.val)
     (hτ : ∀ a : Fin 3, idx (tau1 F a) = idx a - s) (a : Fin 3) :
@@ -139,7 +139,7 @@ theorem form_B (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (s : PhaseIndex) (F :
     stdAnchored_hidden _ _ (1, s) F hF a]
   rfl
 
-/-- Standard frames `10 + s`: original frames `10 + s`, outcome `t ↦ s − t`. -/
+/-- Standard frames `10 + s`: literal frames `10 + s`, outcome `t ↦ s − t`. -/
 theorem form_C (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (s : PhaseIndex) (F : Fin 13)
     (hF : hiddenFrame (2, s) = F) (hperm : (fperm1 F).val = 4 + 3 * 2 + s.val)
     (hτ : ∀ a : Fin 3, idx (tau1 F a) = s - idx a) (a : Fin 3) :

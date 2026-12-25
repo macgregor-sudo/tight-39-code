@@ -11,10 +11,10 @@ public import NativeTResidualQuadratic
 # Complex interpretation: native and Book H/T components
 
 First-party code. Over `ℂ` (via `toC`) the quadratic forms
-`engR`, `bookR` are the accepted native homogeneous forms and the accepted Book components, each
+`engR`, `bookR` are the native homogeneous forms and the Book components, each
 multiplied by the nonzero literal scale `fullScale d = 2 d 384540²`. With `component_identity`
 this gives, from the kernel facts `hValue i a = hBookValue i a` / `tValue i a = tBookValue i a`
-and the bound checks, the two target identities through the accepted bridges
+and the bound checks, the two target identities through the bridges
 `native_H_quadratic_variation` and `native_T_quadratic_variation`.
 -/
 

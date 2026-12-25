@@ -7,12 +7,12 @@ public import A5Analytic
 set_option backward.proofsInPublic true
 
 /-!
-# Accumulation in the literal labelled configuration
+# Accumulation in the literal labeled configuration
 
-`ξ ↦ literalCfg ξ` is continuous (it is real-analytic coordinatewise, A5's `faman_ana_literalPoint`),
-so the punctured phase sequences of `GPPhase` give configurations of the original zero set
-(`originalF (literalCfg ξ) = 0`, accepted `originalF_literalCfg`) converging to the literal
-configuration at the limiting phase. This module does not import the unlabelled tight-code quotient.
+`ξ ↦ literalCfg ξ` is continuous (it is real-analytic coordinatewise, `faman_ana_literalPoint` in
+`A5Analytic`), so the punctured phase sequences of `GPPhase` give configurations of the original
+zero set (`originalF (literalCfg ξ) = 0`, `originalF_literalCfg`) converging to the literal
+configuration at the limiting phase. This module does not import the unlabeled tight-code quotient.
 -/
 
 noncomputable section
@@ -23,7 +23,7 @@ open Option2.NativeStress.AnalyticDerivative (originalF)
 namespace CKM.NativeGoodPhase
 
 theorem continuous_literalCfg : Continuous literalCfg := by
-  -- Each coordinate `ξ ↦ upperCoordinates (literalPoint ξ i)` is real-analytic (A5), with
+  -- Each coordinate `ξ ↦ upperCoordinates (literalPoint ξ i)` is real-analytic (`A5Analytic`), with
   -- `ξ = id` and the coordinate projections as the analytic phase inputs.
   have hcoord : ∀ (x : Fin 4 → ℂ) (a : Fin 4), AnalyticAt ℝ (fun y : Fin 4 → ℂ => y a) x :=
     fun x a => (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 4 => ℂ) a).analyticAt x
@@ -36,12 +36,12 @@ theorem continuous_literalCfg : Continuous literalCfg := by
 theorem continuous_literalCfg_phase : Continuous fun u : PhaseTorus => literalCfg u.1 :=
   continuous_literalCfg.comp continuous_subtype_val
 
-/-- **Labelled accumulation.** -/
+/-- **Labeled accumulation.** -/
 theorem exists_seq_goodAvoid_labelled {p : MvPolynomial (Fin 4) ℂ} (hp : p ≠ 0) (u₀ : PhaseTorus) :
     ∃ u : ℕ → PhaseTorus, (∀ n, u n ∈ GoodAvoid p) ∧ (∀ n, u n ≠ u₀) ∧
       Tendsto u atTop (𝓝 u₀) ∧ (∀ n, originalF (literalCfg (u n).1) = 0) ∧
       Tendsto (fun n => literalCfg (u n).1) atTop (𝓝 (literalCfg u₀.1)) := by
-  -- The punctured phase sequence, pushed through the continuous labelled configuration.
+  -- The punctured phase sequence, pushed through the continuous labeled configuration.
   obtain ⟨u, hu, hne, ht⟩ := exists_seq_goodAvoid_tendsto hp u₀
   exact ⟨u, hu, hne, ht, fun n => CKM.NativeGroupSlice.originalF_literalCfg (u n).1 (u n).2,
     (continuous_literalCfg_phase.tendsto u₀).comp ht⟩

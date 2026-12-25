@@ -252,7 +252,7 @@ theorem adj_of_connectedComponentMk_eq (H : SimpleGraph V) [DecidableRel H.Adj]
 /-! ### The thirteen triples -/
 
 /-- A real symmetric `39 × 39` matrix with unit diagonal, off-diagonal entries in `{0, 1/3}`,
-all row sums `13` and rank at most `27` is, after relabelling, block-structured by thirteen
+all row sums `13` and rank at most `27` is, after relabeling, block-structured by thirteen
 triples: distinct indices have entry `0` exactly when they lie in the same triple. -/
 theorem exists_equiv_triples (G : Matrix (Fin 39) (Fin 39) ℝ) (hsymm : G.IsSymm)
     (hdiag : ∀ i, G i i = 1) (hoff : ∀ i j, i ≠ j → G i j = 0 ∨ G i j = (1 / 3 : ℝ))

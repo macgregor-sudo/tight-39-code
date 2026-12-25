@@ -4,7 +4,8 @@ public import BookNativeSheetChart
 
 @[expose] public section
 
-/-! Actual range elimination in the simultaneous Book sheet chart, preserving all four sheets. -/
+/-! Range elimination in the simultaneous chart of the four families, preserving all four.
+Sheet `i` is the family of quartet `i`. -/
 set_option Elab.async false
 noncomputable section
 namespace Option2.NativeStress.BookHT.SheetReduction
@@ -100,7 +101,7 @@ theorem rangeSheetPH_symm_derivative : HasFDerivAt rangeSheetPH.symm
     rangeSheetPH zero_mem_rangeSheetPH_target (f' := rangeSheetDerivative)
   simpa only [rangeSheetPH_symm_zero, rangeSheetPH_coe] using rangeSheetMap_derivative
 
-/-- Genuine local coordinates on the actual normal space after range elimination. -/
+/-- Local coordinates on the slice after range elimination. -/
 def reducedPH : OpenPartialHomeomorph ReducedCoordinates Normal := rangeSheetPH.symm.trans sheetPH
 
 @[simp] theorem reducedPH_apply (q : ReducedCoordinates) :
@@ -212,7 +213,7 @@ theorem eliminated_family_germ (H : Fin 4) :
   change sheetMap (rangeSheetPH.symm ((p.1, Pi.single H p.2), 0)) = familySheet H p
   rw [← hm, rangeSheetPH.left_inv hp, he]
 
-/-- Every one of the four actual native sheet germs survives range elimination. -/
+/-- Each of the four families still solves the reduced equations near the base point. -/
 theorem sheetResidual_family_zero (H : Fin 4) :
     ∀ᶠ p in 𝓝 (0 : Common × Triple), sheetResidual (p.1, Pi.single H p.2) = 0 := by
   filter_upwards [eliminated_family_germ H, familySheet_originalF_germ H] with p hp hz

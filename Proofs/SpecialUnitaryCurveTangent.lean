@@ -10,16 +10,15 @@ public import Mathlib.Analysis.Calculus.Deriv.Comp
 # Recovering actual special-unitary curve tangents
 
 Differentiate the original unitary and determinant-one
-equations, then reuse the frozen actual normalized-family differential. The
+equations, then reuse the actual normalized-family differential. The
 curve domain is the original special-unitary subtype at every real time.
-No skew, trace, represented-velocity, solution or manifold premise is supplied.
+No anti-Hermitian, trace, represented-velocity, solution or manifold premise is supplied.
 No quotient charts or analytic immersion are declared.
 
-First-party composition of the frozen ThreeCycleNormalizedDifferential and
-the cached UEBDeterminantDerivative owner (source SHA256
-5ba3ab08dc051b57f985258e9f88eb3a5c4b277a63288ac70b96298bdc145dee).
+First-party composition of ThreeCycleNormalizedDifferential and
+UEBDeterminantDerivative.
 Only public declarations are used; no upstream proof body is copied.
-Imported owners retain their provenance and licenses. Thanks to the native-model,
+Imported modules retain their provenance and licenses. Thanks to the native-model,
 CKM, Lean and mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac
 Newton, letter to Robert Hooke, 1676.
@@ -46,7 +45,7 @@ private lemma gramCurve_hasDerivAt {Q : ℝ → Mat} {V : Mat} {t : ℝ}
     Finset.sum_add_distrib, Pi.mul_apply] using h
 
 /-- Every actual special-unitary curve derivative has the uniquely represented
-form `Q * A` with `A = Q† * V`, and its skew/trace constraints are consequences
+form `Q * A` with `A = Q† * V`, and its anti-Hermitian and trace constraints are consequences
 of the original equations rather than additional caller hypotheses. -/
 theorem specialUnitaryCurve_tangent
     (Q : ℝ → {M : Mat // IsSpecialUnitary M}) (V : Mat) (t : ℝ)
@@ -90,7 +89,7 @@ theorem normalizedFamily_hasDerivAt_of_specialUnitaryCurve
   rwa [← hrep]
 
 /-- Zero family derivative forces both actual coordinate velocities to vanish.
-All former skew/trace/represented-velocity premises have been derived above. -/
+All former anti-Hermitian, trace and represented-velocity premises have been derived above. -/
 theorem normalizedFamily_zero_derivative_of_specialUnitaryCurve
     (Q : ℝ → {M : Mat // IsSpecialUnitary M}) (d : ℝ → PhaseTriple)
     (V : Mat) (v : Index → ℂ) (t : ℝ)

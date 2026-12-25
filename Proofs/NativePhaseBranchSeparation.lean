@@ -4,8 +4,8 @@ public import NativePhaseAnalyticBranches
 
 @[expose] public section
 
-/-! Distinct actual A5 branches at a good phase have incomparable pullback
-kernels. Separation comes from the accepted ten-dimensional normal family
+/-! Distinct branches, the germs of the four families, at a good (nonresonant) phase have
+incomparable pullback kernels. Separation comes from the ten-dimensional normal family
 tangents with four-dimensional pairwise intersection. -/
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -95,7 +95,7 @@ theorem branch_range_not_le {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ)
   fun h => raw_range_not_le hξ hne (raw_range_le_of_branch_range_le hξ.1 H H' h)
 
 /-- Kernel inclusion reverses tangent-range inclusion, contradicting the
-actual A5 normal-tangent separation for distinct anchor labels. -/
+normal-tangent separation of the families of distinct quartets. -/
 theorem branchKernel_not_le {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ)
     {H H' : Fin 4} (hne : H ≠ H') :
     ¬ RingHom.ker (branchPullback H ξ hξ.1).toRingHom ≤

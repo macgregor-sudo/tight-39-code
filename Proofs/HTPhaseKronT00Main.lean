@@ -13,7 +13,7 @@ public import HTPhaseKronSem
 
 @[expose] public section
 
-/-! # L2 for T00: the pure T00 covector is an equilibrium covector at EVERY phase
+/-! # The T00 covector is an equilibrium covector (a stress, in the paper) at every phase
 
 `t00_phased_equilibrium`: for every commutative ring `R`, ring map `ι : Q12 →+* R` and units
 `U : Fin 4 → Rˣ`, the phased covector `ℓ(U)_pe = ι(ℓ_pe) U^(x_pe)` annihilates every original
@@ -226,7 +226,7 @@ theorem t00_colOK (c : Fin 1053) : colOK (covAt00 (c.val / 27)) c = true := by
   have := key (n / 27) (by omega) (n % 27) (by omega) (by omega)
   simpa only [e] using this
 
-/-- **L2 (T00), every phase.** -/
+/-- **T00, every phase.** -/
 theorem t00_phased_equilibrium {R : Type*} [CommRing R] (ι : Q12 →+* R) (U : Fin 4 → Rˣ) (t : R)
     (c : Fin 1053) :
     (covT00.map fun pe => ι pe.e.coefficient.toQ12 * mono U pe.x *

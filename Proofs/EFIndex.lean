@@ -83,7 +83,7 @@ theorem pairMap_bijective (e : Fin 39 ≃ Fin 13 × Fin 3) : Function.Bijective 
 def pairEquiv (e : Fin 39 ≃ Fin 13 × Fin 3) : Pair39 ≃ ThirteenPointPair :=
   Equiv.ofBijective _ (pairMap_bijective e)
 
-/-- Of the 741 index pairs, exactly 39 lie within a frame of the labelling `e`. -/
+/-- Of the 741 index pairs, exactly 39 lie within a frame of the labeling `e`. -/
 private theorem within_iff_isLeft (e : Fin 39 ≃ Fin 13 × Fin 3) (ij : Pair39) :
     (e ij.val.1).1 = (e ij.val.2).1 ↔ (pairEquiv e ij).isLeft = true := by
   change _ ↔ (pairMap e ij).isLeft = true
@@ -99,7 +99,7 @@ theorem card_within_index_pairs (e : Fin 39 ≃ Fin 13 × Fin 3) :
     ((Equiv.subtypeEquiv (pairEquiv e) (within_iff_isLeft e)).trans Equiv.sumIsLeft)).trans
     thirteen_within_pair_card
 
-/-- Of the 741 index pairs, exactly 702 join two different frames of the labelling `e`. -/
+/-- Of the 741 index pairs, exactly 702 join two different frames of the labeling `e`. -/
 theorem card_cross_index_pairs (e : Fin 39 ≃ Fin 13 × Fin 3) :
     (Finset.univ.filter fun ij : Pair39 => (e ij.val.1).1 ≠ (e ij.val.2).1).card = 702 := by
   have h := Finset.card_filter_add_card_filter_not (s := Finset.univ)
@@ -109,7 +109,7 @@ theorem card_cross_index_pairs (e : Fin 39 ≃ Fin 13 × Fin 3) :
   omega
 
 /-- **Finite-index identity.** The indexed energy equals the existing thirteen-frame energy of the
-frame array, for every `φ`, every labelling `e` and every `P` (no frame or injectivity premise). -/
+frame array, for every `φ`, every labeling `e` and every `P` (no frame or injectivity premise). -/
 theorem E39_eq_thirteenFrameEnergy (φ : ℝ → ℝ) (e : Fin 39 ≃ Fin 13 × Fin 3)
     (P : Fin 39 → Albert) : E39 φ P = thirteenFrameEnergy φ (framesOf e P) := by
   unfold E39 thirteenFrameEnergy

@@ -5,9 +5,9 @@ public import A5Main
 
 @[expose] public section
 
-/-! Local native orbit uniqueness transports sufficiently small raw family
-parameters into the SAME A5 slice-chart block. The ambient product chart then
-projects whole-solution open patches to whole-slice open patches.
+/-! Local native orbit uniqueness transports sufficiently small parameters of the raw
+family (before projection to the slice) into the slice-chart block of the same quartet. The ambient
+product chart then projects whole-solution open patches to whole-slice open patches.
  -/
 
 noncomputable section

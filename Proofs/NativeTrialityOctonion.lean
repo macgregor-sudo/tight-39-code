@@ -19,7 +19,7 @@ their native product `Glennie.octMul`, conjugation `Glennie.octConj` and positiv
 
 and states the octonion identities used later: symmetry and positivity of the pairing, norm
 adjunction, skewness of `L_u`, `R_u` for imaginary `u`, the polarized alternative (Clifford) relations,
-the linearized middle Moufang identity behind the seed triple, and `K L_u K = -R_u`.
+the linearized middle Moufang identity for the seed triple, and `K L_u K = -R_u` (`K` conjugation).
 -/
 
 @[expose] public section
@@ -223,7 +223,7 @@ theorem seed_identity (u x y : Octonion) :
   apply Prod.ext <;> apply Quaternion.ext <;>
     simp [octMul] <;> ring
 
-/-- Conjugating left multiplication by an imaginary octonion: `K L_u K = -R_u`. -/
+/-- For imaginary `u`, `K L_u K = -R_u`, where `K` is octonion conjugation. -/
 theorem conj_leftMul_conj {u : Octonion} (hu : octRe u = 0) :
     octConjLinear * leftMul u * octConjLinear = -rightMul u := by
   apply LinearMap.ext

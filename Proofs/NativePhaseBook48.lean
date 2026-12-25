@@ -8,8 +8,8 @@ public import NativePhaseDictionaryKernel
 
 @[expose] public section
 
-/-! The actual 48 Book rows from native phase stresses. H orientation and every
-signed conjugate partner are retained. No additional value or desired-span premise is introduced. -/
+/-! The 48 quadrics, that is the components of the paper's maps H and T and their conjugates up to
+sign, from native phase stresses. No additional value or desired-span premise is introduced. -/
 
 noncomputable section
 set_option maxRecDepth 2000
@@ -127,7 +127,7 @@ private theorem partner_representative (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase �
   rw [stress_scale, stress_conj, h.2, Dictionary.realCoordinates_conjugate_quadric,
     ← mul_assoc, partner_sign, one_mul]
 
-/-- All 48 literal Dictionary labels, including both signs/conjugate partners. -/
+/-- The labels of all 48 quadrics, including both signs/conjugate partners. -/
 theorem all48_representatives (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (j : Fin 48) :
     ∃ w : Weights, Represents ξ hξ j w := by
   obtain ⟨i,a,hj⟩ := Dictionary.representatives_cover j
@@ -251,7 +251,7 @@ private theorem representative_dictionary_identity {ξ : Fin 4 → ℂ} (hξ : I
     dictionaryCoordinatesMatrix_mul_inverse, ChainMid.linSubst_one, AlgHom.id_apply,
     nativeDictionaryComplexMatrix] using h
 
-/-- Actual weights for every one of the 48 unchanged Dictionary rows, with
+/-- Actual weights for every one of the 48 quadrics, with
 all native columns annihilated and exact complex polynomial identities. -/
 theorem native_book48 {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ) :
     ∃ w : Fin 48 → Weights,
@@ -262,7 +262,7 @@ theorem native_book48 {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ) :
   choose w hw using all48_representatives ξ hξ.1
   exact ⟨w, fun s => (hw s).1, fun s => representative_dictionary_identity hξ s (w s) (hw s)⟩
 
-/-- D6 with the actual normalized kernel and inverse coordinate matrices.
+/-- The 48 quadrics lie in the span, with the normalized kernel and inverse coordinate matrices.
 Each target is itself a transformed native stress quadric, hence lies in their span. -/
 theorem native_book48_D6 (u : PhasePivotLocusA6.NativePhaseTorus)
     (hξ : IsGoodPhase u.1) (hp : u ∈ PhasePivotLocusA6.nativePivotLocus) :

@@ -13,8 +13,8 @@ public import Mathlib.Tactic.Ring
 @[expose] public section
 
 /-!
-First-party algebraic-to-analytic join for the literal original real F map.
-Polynomial evaluation proves differentiability. The frozen unrestricted line
+First-party algebraic-to-analytic join for the real residual map F of the README (2184 coordinates).
+Polynomial evaluation proves differentiability. The unrestricted line
 identity then forces the actual Fréchet derivative's contraction to vanish.
 No derivative formula, unrelated linear operator or native covector certificate
 is assumed. The support and annihilation identities are imported.
@@ -32,8 +32,8 @@ open Option2.NativeStress.AnchorSupport
 abbrev RealConfiguration := Configuration ℝ
 abbrev RealResiduals := Fin 2184 → ℝ
 
-/-- The actual real residual map, retaining every original row and its
-literal half/third normalization on the native 39 by 27 configuration. -/
+/-- The real residual map F with all its 2184 rows, on 39 points of 27 coordinates each. The
+constant 1/2 is the factor in the Jordan product, 1/3 the overlap of points in different frames. -/
 def originalF (C : RealConfiguration) : RealResiduals := fun r =>
   eval (pack C)
     (NativePolynomial.ConfigurationResiduals.fRow (1 / 2 : ℝ) (1 / 3 : ℝ) r)
@@ -60,8 +60,8 @@ private theorem finiteStressCovector_apply {ι : Type*} [Fintype ι]
     (ell : ι → ℂ) (y : ι → ℝ) :
     finiteStressCovector ell y = ∑ r : ι, ell r * (y r : ℂ) := rfl
 
-/-- Complex stress coefficients define a continuous REAL-linear covector on
-the actual real residual space. Real and imaginary parts are both retained. -/
+/-- Arbitrary complex weights define a continuous real-linear functional on the real residual
+space. It is a stress at P, in the paper's sense, when `hL` below holds and P is a zero of F. -/
 @[no_expose] def stressCovector (ell : Weights) : RealResiduals →L[ℝ] ℂ := finiteStressCovector ell
 
 theorem stressCovector_apply (ell : Weights) (y : RealResiduals) :
@@ -117,8 +117,8 @@ private theorem complexPack_add_smul (C W : RealConfiguration) (t : ℝ) :
   simp only [complexPack, pack, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
     Complex.ofReal_add, Complex.ofReal_mul]
 
-/-- The frozen original-F identity, now on genuine real native configuration
-lines and with the continuous real-linear stress covector. W is unrestricted. -/
+/-- The line identity for F on real configurations, for the real-linear functional given by `ell`.
+The point C agrees with P on quartet `i`; the direction W is unrestricted. -/
 theorem real_originalF_line_contraction
     (P C W : RealConfiguration) (ell : Weights) (i : Fin 4)
     (hP : ∀ r : Fin 2184, originalF P r = 0)
@@ -174,8 +174,8 @@ private theorem covector_comp_fderiv_zero_of_quadratic_lines
     simpa using (hcast.pow 2).mul_const (q W)
   exact hline.unique hzero
 
-/-- The named actual real Fréchet derivative of the full original F is
-annihilated by the stress covector on the anchor-fixed affine slice.
+/-- The Fréchet derivative of F at C is annihilated by the functional given by `ell`, for every C in
+the affine subspace of configurations that agree with P on quartet `i`.
 Neither F(C)=0 nor a restriction on tested ambient directions is assumed. -/
 theorem stress_comp_fderiv_originalF_eq_zero
     (P C : RealConfiguration) (ell : Weights) (i : Fin 4)

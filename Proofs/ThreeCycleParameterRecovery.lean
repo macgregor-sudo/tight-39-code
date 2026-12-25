@@ -6,10 +6,11 @@ import all FourierTransport
 /-!
 # Recover actual tangent parameters
 
-The diagonal data are extracted at block label a=0. Off-diagonal data retain
+The diagonal data are read at a = 0 in each block b. Off-diagonal data retain
 the original orientation. This closes surjectivity of the explicit constructor;
-real-linearity, uniqueness and the frozen NormalForm equivalence are separate.
-First-party proof; imported mathlib provenance unchanged. No release license assigned.
+real-linearity, uniqueness and the NormalForm equivalence are separate.
+First-party proof; imported mathlib provenance unchanged.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 @[expose] public section

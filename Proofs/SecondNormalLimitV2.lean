@@ -15,13 +15,13 @@ public import Mathlib.Tactic.Ring
 @[expose] public section
 
 /-!
-# Second normal limit and the supported-stress contradiction
+# Second normal limit and the contradiction in the stress criterion
 
 Lean 4.35.0-rc2 / Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55.
 The moving-base C² estimate supplies the Taylor remainder in the second normal limit.
-The sequence premises are the output interface after nearest-block selection
-and tail restriction. No kernel limit, Taylor error limit or stress conclusion
-is assumed. The common transverse derivative-zero premise remains preparatory.
+The hypotheses on the sequences are what is left after choosing a nearest summand
+(here `K`) and passing to a tail. No kernel limit, Taylor error limit or stress conclusion
+is assumed. The vanishing of the transverse derivative along `C` is a hypothesis (`hpartial`).
 -/
 
 open Filter Asymptotics

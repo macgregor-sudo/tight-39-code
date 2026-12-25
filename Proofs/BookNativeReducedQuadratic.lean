@@ -5,7 +5,8 @@ public import ReducedQuadraticJet
 
 @[expose] public section
 
-/-! The actual reduced half-Hessian and its native embedding. No H/T reproduction is assumed here. -/
+/-! The quadratic part of the reduced equations, and its native embedding. The reproduction
+identities `h(F(P + Vu)) = H(u)` and `t(F(P + Vu)) = T(u)` are not assumed here. -/
 set_option Elab.async false
 noncomputable section
 namespace Option2.NativeStress.BookHT.ReducedQuadratic

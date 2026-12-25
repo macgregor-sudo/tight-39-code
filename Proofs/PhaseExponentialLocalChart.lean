@@ -7,12 +7,12 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 @[expose] public section
 
 /-!
-# Local coordinates for the actual exponential phase parameter
+# Exponential local coordinates on the phase triples `d`, three unit numbers of product one
 
 The forward function is the unchanged phaseExpParam used
 by the native ten-direction differential proof. The pinned Circle.exp covering
 supplies a local homeomorphism at zero, narrowed to the (-π,π) argument branch.
-The product is composed with actual fixed circle multiplication and the frozen
+The product is composed with actual fixed circle multiplication and the
 phaseTripleHomeomorph. No phase chart or inverse property is assumed.
 The inverse's actual argument formula is the restriction of a proved real-
 analytic ambient extension; analytic overlap transitions follow from it.
@@ -78,7 +78,7 @@ theorem phaseCircleTranslation_symm_apply (d₀ d : PhaseTriple) :
       ((phaseCircle d₀ 0)⁻¹ * phaseCircle d 0,
         (phaseCircle d₀ 1)⁻¹ * phaseCircle d 1) := rfl
 
-/-- A genuine local homeomorphism whose forward function is the frozen exponential phase map. -/
+/-- A genuine local homeomorphism whose forward function is the exponential phase map. -/
 def phaseExponentialLocalParam (d₀ : PhaseTriple) :
     OpenPartialHomeomorph (ℝ × ℝ) PhaseTriple :=
   (circleExpLocalParam.prod circleExpLocalParam).trans

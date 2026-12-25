@@ -7,11 +7,11 @@ public import NativeLeftPartialAction
 /-!
 # Native idempotency and metric preservation for the left partial action
 
-At visible component I/3, the imported actual-native idempotency theorem
-characterizes the hidden matrix U=3B by UUᴴ=I and det U=1. The partial action
+At first component a=I/3, the imported actual-native idempotency theorem
+characterizes the second component B through U=3B by UUᴴ=I and det U=1. The partial action
 sends U to VU, so the elementary multiplication laws for special-unitary
 matrices prove transformed idempotency. This is a proved consequence of that
-accepted classification, not an assumed preservation law for the partial map.
+classification, not an assumed preservation law for the partial map.
 
 Native trace-pairing preservation uses the actual checked Tits pairing formula
 and cyclic trace. The needed VᴴV=I is derived from VVᴴ=I and det V=1 through
@@ -21,7 +21,7 @@ coverage, dimension or exhaustion conclusion is asserted.
 
 New first-party applications of imported native classification and elementary
 matrix identities. No upstream implementation is copied. Existing native-source
-provenance, Apache-2.0 notices and mathlib pin remain in the unchanged imports.
+provenance, Apache-2.0 notices and mathlib pin remain in the imports, unchanged outside comments.
 Thanks to the native-model, Lean and mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac
 Newton, letter to Robert Hooke, 1676.
@@ -78,8 +78,8 @@ private theorem hidden_left_trace (V : TitsComplexMatrix)
     _ = (B * D.conjTranspose).trace := by
       rw [← Matrix.mul_assoc, hVleft, Matrix.one_mul]
 
-/-- Isometry of the actual native product trace, with its correct hidden
-factor two. No product-preservation law for the partial map is assumed. -/
+/-- Isometry of the actual native product trace, with its correct
+factor two on the second component B. No product-preservation law for the partial map is assumed. -/
 theorem nativePartialLeft_trace_pairing (V : TitsComplexMatrix)
     (hV : V * V.conjTranspose = (1 : TitsComplexMatrix)) (hd : V.det = 1)
     (x y : Glennie.Albert) :
@@ -89,7 +89,7 @@ theorem nativePartialLeft_trace_pairing (V : TitsComplexMatrix)
   simp only [native_trace_jordan_eq_tits_pairing, nativePartialLeft_visible,
     nativePartialLeft_hidden, hidden_left_trace V hVleft]
 
-/-- A pure-visible actual native vector is fixed. -/
+/-- An actual native vector (a,0), with zero second component, is fixed. -/
 theorem nativePartialLeft_eq_self_of_hidden_zero (V : TitsComplexMatrix)
     (x : Glennie.Albert) (hx : (nativeTitsMatrixPair x).2 = 0) :
     nativePartialLeft V x = x := by
@@ -101,7 +101,7 @@ theorem nativePartialLeft_eq_self_of_hidden_zero (V : TitsComplexMatrix)
     rw [hx, Matrix.mul_zero]
 
 /-- Special-unitary multiplication preserves native idempotency on the
-visible-I/3 slice. The proof uses the imported iff in both directions. -/
+slice a=I/3. The proof uses the imported iff in both directions. -/
 theorem nativePartialLeft_idempotent_of_visible_third (V : TitsComplexMatrix)
     (hV : V * V.conjTranspose = (1 : TitsComplexMatrix)) (hd : V.det = 1)
     (x : Glennie.Albert)
@@ -125,8 +125,8 @@ theorem nativePartialLeft_idempotent_of_visible_third (V : TitsComplexMatrix)
       _ = 1 := by rw [hU.1, Matrix.mul_one, hV]
   · rw [Matrix.det_mul, hd, hU.2, one_mul]
 
-/-- The two required point classes: fixed visible vectors and the actual
-native scalar-visible slice. Their classification is a statement about input
+/-- The two required point classes: the fixed vectors (a,0) and the actual
+native slice a=I/3. Their classification is a statement about input
 positions; transformed idempotency is proved rather than supplied. -/
 theorem nativePartialLeft_idempotent_of_position (V : TitsComplexMatrix)
     (hV : V * V.conjTranspose = (1 : TitsComplexMatrix)) (hd : V.det = 1)

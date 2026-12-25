@@ -9,16 +9,16 @@ namespace Option2StatementA3
 open CKM.NativeFirstOrder
 open scoped BigOperators
 
-/- Count all signed native anchor resonances, including resonant unit phases. -/
+/- `resonanceCount`, defined at every parameter, is in PairingDefinitions.lean. -/
 end Option2StatementA3
 
 namespace Option2StatementA3
 open CKM.NativeFirstOrder
 open scoped BigOperators
 
-/- Actual original-row derivative dimension for every unit phase, with no
-GoodPhase hypothesis and no removal of resonant phases. This does not replace
-the separate unrestricted nine-matrix first-order normal-form clause. -/
+/- The dimension of the kernel of the derivative of F at every parameter, resonant or
+not. This does not replace the separate first-order normal form for all nine
+matrices, `unrestricted_matrix_normal_form` in PairingA3Matrix.lean. -/
 theorem finrank_original_derivative_kernel (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) :
     Module.finrank ℝ
       (LinearMap.ker (fderiv ℝ Option2StatementResidual.originalF (literalCfg ξ)).toLinearMap) =

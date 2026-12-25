@@ -6,18 +6,17 @@ public import NativeExactCKMFirstHiddenFrame
 # All three raw q1 CKM frames from a uniform special-unitary matrix
 
 The uniform matrix is anti-diagonal[character(s),-star(character(s)),1].
-Raw outcome t is star(character(t)) times that matrix, hence the accepted
-reverse central order. One generic two-complex-input native readout replaces
+Raw outcome t is star(character(t)) times that matrix, hence the
+reverse central order. One coordinate formula in two complex inputs replaces
 native point expansions; the only finite arithmetic is the scalar character
-addition table and original labels. Frame4 is reused from its accepted owner.
+addition table and original labels. Frame4 is reused from its module.
 
-The earlier staged input lemmas are private. Their small first-party input
-reductions are adapted here to two independent complex inputs with public
-endpoints; no accepted source is changed. No third-party proof body copied.
+The input reductions are first-party, stated for two independent complex inputs. No third-party proof body copied.
 Inherited native/mathlib Apache-2.0 pins: compact-albert-recognition at
 40d3b344180d9ddb78aaa2876873377c1e631515 and mathlib at
 065356127b1dc0016f66b7283ce0ce2c4055aa55. Thanks to their contributors and
-the original CKM construction. No release license assigned.
+the original CKM construction.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke,1676.
 -/
@@ -103,7 +102,7 @@ private theorem character_square_star (t : PhaseIndex) :
 def twoInputMatrix (z w : ℂ) : TitsComplexMatrix :=
   !![0, 0, z*w; 0, -star w, 0; star z, 0, 0]
 
-/-- The matrix for raw frame s. No determinant gauge or permutation is inserted. -/
+/-- The matrix for raw frame s. No determinant normalization or permutation is inserted. -/
 def qOneUnitary (s : PhaseIndex) : TitsComplexMatrix :=
   !![0, 0, UnitaryErrorBases.ThreeCycleFourier.character s;
      0, -star (UnitaryErrorBases.ThreeCycleFourier.character s), 0;
@@ -240,7 +239,7 @@ theorem qOneFamily_eq_reverseCentral (s : PhaseIndex) :
       (UnitaryErrorBases.ThreeCycleFourier.omega • qOneUnitary s)
     simpa only [character_two, star_omega_sq] using qOneFamilyPoint_eq_matrix s 2
 
-/-- Three actual raw q1 frames; s0 reuses the independently accepted frame4. -/
+/-- Three actual raw q1 frames; s0 reuses frame4. -/
 theorem qOneFamily_frame (s : PhaseIndex) :
     Glennie.Frame (fun t : Fin 3 => nativeFamilyPoint 1 s (t.val : PhaseIndex)) := by
   by_cases hs : s = 0
@@ -259,7 +258,7 @@ theorem nativePoint_qOne_frame_eq_family (s : Fin 3) :
   funext t
   fin_cases s <;> fin_cases t <;> rfl
 
-/-- Whole actual shared frames4,5,6, preserving every original point label. -/
+/-- Frames 4, 5, 6 of the configuration, preserving every original point label. -/
 theorem nativePoint_qOne_frames (s : Fin 3) :
     Glennie.Frame (fun t : Fin 3 => nativePoint (framePointIndex (qOneFrameLabel s) t)) := by
   rw [nativePoint_qOne_frame_eq_family]

@@ -14,15 +14,16 @@ existing quotient module is J modulo the preimage of I under its inclusion;
 its annihilator is exactly the literal colon ideal (I : J). In the intended
 application I is contained in J, so this is the module J/I.
 
-The separately proved SCV Noetherian theorem makes J and its quotient finite.
+The Noetherian theorem of ConvergentGermSCVNoetherian makes J and its quotient finite.
 The exact annihilator-length theorem then applies without a new length,
 growth or finiteness hypothesis.
 
 First-party composition of named APIs; no upstream proof body is copied.
 Mathlib's Submodule.annihilator_quotient and mem_colon are from
 RingTheory/Ideal/Colon.lean at 065356127b1dc0016f66b7283ce0ce2c4055aa55,
-Lean v4.35.0-rc2. Imported licenses and attributions remain with the unchanged
-producers. Thank you to the annihilator, Artin–Rees, SCV, Lean and Mathlib
+Lean v4.35.0-rc2. Imported licenses and attributions remain with the
+producers, unchanged outside comments.
+Thank you to the annihilator, Artin–Rees, SCV, Lean and Mathlib
 contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke, 1676.

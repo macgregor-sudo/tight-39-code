@@ -11,10 +11,11 @@ public import NativeTWeights
 First-party code. Exact arithmetic in `ℤ[i, √3]`
 (`Z4`, four integer coordinates in the basis `1, i, √3, i√3`), a dense list holding the
 native point `V(y*)` built from the ORIGINAL `d6Entries`/`eigenIndex`, and evaluators that read
-the ORIGINAL `rawEntries`, `labelShape`, literal denominators and Book term tables. No literal
+the ORIGINAL `rawEntries`, `labelShape`, literal denominators and Book term tables
+(the terms of the paper's quadratic maps `H` and `T`, Appendix C). No literal
 data is transcribed here. Every function is written with direct `Int`/`Nat` operations or raw
 recursors so that the kernel evaluates it with GMP-backed literal arithmetic.
-Interpretation lemmas are in `HTKronSemantics`.
+Interpretation lemmas are in `HTKronLists`.
 -/
 
 set_option autoImplicit false
@@ -182,7 +183,7 @@ def orient (s : NativeH.HSpec) (x : Z4) : Z4 :=
 
 /-- Add `y * entry` into a dense accumulator, walking the accumulator from coordinate `r`.
 Each original column is strictly increasing in its row index (checked by the kernel in
-`HTKronSemantics`), so one simultaneous pass places every entry. -/
+`HTKronChecks`), so one simultaneous pass places every entry. -/
 noncomputable def addCol (y : ℤ) (acc : List Z4) : List Entry → ℕ → List Z4 :=
   List.rec (motive := fun _ => List Entry → ℕ → List Z4) (fun _ _ => [])
     (fun x xs ih es r => List.casesOn (motive := fun _ => List Z4) es (x :: xs)
@@ -250,7 +251,7 @@ def idVal (l : List Z4) (t : List (Fin 27 × Fin 27 × ℤ)) : Z4 :=
   Z4.add r.1 (Z4.neg r.2)
 
 /-- Quadratic part of one original row at the point, read through the row label exactly as
-`labelShape` does (idempotency rows use `productTable`, pairing rows the trace form; trace and
+`labelShape` does (idempotency rows use `productTable`, pair-overlap rows the trace form; trace and
 frame-sum rows have no quadratic part). -/
 noncomputable def rowVal (S : Fin 39 → List Z4) : ConfigurationResidualIndices.FLabel → Z4
   | .inl (p, k) => idVal (S p) (productTable k)

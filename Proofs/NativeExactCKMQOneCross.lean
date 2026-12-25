@@ -9,23 +9,24 @@ public import NativeExactCKMThreeHiddenFrames
 All original cross equations between the three actual j/ell frames4,5,6.
 The existing q1 matrices have a common three-entry support. Their complex
 trace pairing is1+character(s-u)+character(u-s), hence zero for distinct
-frame labels. Outcome phases preserve that complex zero. The accepted
+frame labels. The cube roots of unity of the outcomes preserve that zero. The
 actual point binder and native overlap theorem then supply every original
 cross-row value, with its original constant subtraction and same point.
 
 There are no native coordinate expansions by outcome pair and no supplied
 frame, norm, gauge or row-zero premises. The q1 frame labels, point family,
 reverse central outcome order and coefficient values remain in their
-accepted owners. Only the increasing original frame-pair index is named here.
+modules. Only the increasing original frame-pair index is named here.
 
-First-party elementary matrix/character algebra and accepted native theorem
+First-party elementary matrix/character algebra and native theorem
 composition, with no novelty claim or copied proof body. Inherited native
 Apache-2.0 provenance remains in THIRD_PARTY_NOTICES.md#native-albert-code and imports,
 https://github.com/macgregor-sudo/compact-albert-recognition at
 40d3b344180d9ddb78aaa2876873377c1e631515. Lean4.35.0-rc2; mathlib
 065356127b1dc0016f66b7283ce0ce2c4055aa55. Thanks to their contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac
-Newton, letter to Robert Hooke,1676. No release license is selected here.
+Newton, letter to Robert Hooke,1676.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 noncomputable section
@@ -163,7 +164,7 @@ theorem qOne_cross_eval_zero (s u : Fin 3) (hsu : s < u) (a b : PhaseIndex) :
   rw [gRow_eval]
   exact qOne_cross_value_zero s u hsu a b
 
-/-- The identical original evaluations reject the changed value1. -/
+/-- In particular the value is not 1 (a sanity check). -/
 theorem qOne_cross_changed_value_control (s u : Fin 3) (hsu : s < u)
     (a b : PhaseIndex) :
     MvPolynomial.eval pointCoordinates

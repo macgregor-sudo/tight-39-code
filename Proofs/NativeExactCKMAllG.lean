@@ -4,7 +4,7 @@ public import NativeExactCKMAllCross
 public import NativeExactCKMFrameValueRows
 
 /-!
-# All original G polynomials vanish at the literal CKM point
+# All original G polynomials vanish at the configuration P(ξ_*)
 
 The four cases are the unchanged original idempotency, within-frame,
 frame-sum and cross-frame labels. The two imported theorems check those
@@ -14,7 +14,7 @@ equation or point premise. It does not yet prove the F equations, a tangent
 classification or a component theorem.
 
 First-party composition only. The native/model and mathlib Apache-2.0
-provenance is retained in the imported source owners; no borrowed proof body
+provenance is retained in the imported source modules; no borrowed proof body
 is copied here. Thanks to the CKM construction and the Lean contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke, 1676.
@@ -29,8 +29,8 @@ open ConfigurationResidualIndices
 open NativePolynomial.ConfigurationResiduals.Evaluation
 open QuadraticCertificate.ExactCKMConfiguration
 
-/-- Every one of the 3,159 originally numbered G polynomials vanishes at the
-literal 39-point CKM configuration, with the original coefficients. -/
+/-- Every one of the 3,159 originally numbered G polynomials vanishes at the configuration
+P(ξ_*), ξ_* the rational base parameter (`exactPhases`), with the original coefficients. -/
 theorem all_gRow_eval_zero (r : Fin 3159) :
     MvPolynomial.eval pointCoordinates
       (NativePolynomial.ConfigurationResiduals.gRow (1/2 : ℝ) (1/3 : ℝ) r) = 0 := by
@@ -53,7 +53,7 @@ theorem all_valueRow_zero (r : Fin 3159) :
   rw [gRow_eval] at h
   exact h
 
-/-- One wrong-value control for every original row. -/
+/-- In particular the value is not 1 (a sanity check). -/
 theorem all_gRow_changed_value_control (r : Fin 3159) :
     MvPolynomial.eval pointCoordinates
       (NativePolynomial.ConfigurationResiduals.gRow (1/2 : ℝ) (1/3 : ℝ) r) ≠ 1 := by

@@ -11,7 +11,7 @@ public import A3Anchor2Form
 /-!
 # Anchor H2: the native binding at every unit phase
 
-Construct the transport, relabelling, quartet and nine representative matrices for anchor H2 and prove
+Construct the transport, relabeling, quartet and nine representative matrices for anchor H2 and prove
 every `AnchorBinding` field, at arbitrary unit phases (resonant ones included).
 -/
 

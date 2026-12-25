@@ -12,7 +12,7 @@ namespace Option2.NativeStress.BookHT.TangentCoordinates
 
 open AnchorSupport
 
-/-- The original D6 sheet order: six columns per sheet. -/
+/-- The quartet of a direction column: six columns for each quartet. -/
 def d6Sheet (b : Fin 24) : Fin 4 := ⟨b.val / 6, by omega⟩
 
 /-- Only entry positions are used; no coefficient arithmetic is required. -/

@@ -30,7 +30,7 @@ theorem anchorPhases_isPhaseTriple (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (
   · rw [hprod]
     fin_cases H <;> simp [anchorPhases] <;> field_simp
 
-/-- The anchor phase triple `d_H(ξ)` as an accepted `PhaseTriple`. -/
+/-- The anchor phase triple `d_H(ξ)` as a `PhaseTriple`. -/
 def anchorTriple (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (H : Fin 4) : UnitaryErrorBases.PhaseTriple :=
   ⟨anchorPhases ξ H, anchorPhases_isPhaseTriple ξ hξ H⟩
 

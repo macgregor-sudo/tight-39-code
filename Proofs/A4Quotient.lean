@@ -9,7 +9,7 @@ public import A4KClassify
 # The quotient `T(ξ)/O(ξ)` as a real `K`-representation
 
 By exactness of invariants (`finrank_fixH_quot`): `dim (T/O)^H = (26 + 2 r_H) − 16` and
-`dim (T/O)^K = 8 − 4`, so the classification gives `T/O ≃_K ℝ⁴_triv ⊕ ⨁_H V_H^(3 + r_H)` (MASTER (6.8)),
+`dim (T/O)^K = 8 − 4`, so the classification gives `T/O ≃_K ℝ⁴_triv ⊕ ⨁_H V_H^(3 + r_H)`,
 at every unit phase.
 -/
 
@@ -51,7 +51,7 @@ theorem finrank_tangentQuot (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) :
   rw [finrank_orbitInT ξ hξ, finrank_tangentSpace ξ hξ] at h
   omega
 
-/-- **(6.8)** `T(ξ)/O(ξ) ≃_K ℝ⁴_triv ⊕ ⨁_H V_H^(3 + r_H)`. -/
+/-- `T(ξ)/O(ξ) ≃_K ℝ⁴_triv ⊕ ⨁_H V_H^(3 + r_H)`. -/
 theorem tangentQuot_kEquiv (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) :
     Nonempty (KEquiv (tangentQuotAction ξ hξ)
       (stdAction 4 fun H => 3 + UnitaryErrorBases.resonanceCount (anchorTriple ξ hξ H))) :=

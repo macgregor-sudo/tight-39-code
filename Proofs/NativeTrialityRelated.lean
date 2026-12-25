@@ -7,7 +7,7 @@ public import NativeTrialityClifford
 
 A related infinitesimal triple is a triple `(A, B, C)` of skew real-linear maps of the native
 octonions with
-`C (x y) = (A x) y + x (B y)`   (MASTER (6.9)).
+`C (x y) = (A x) y + x (B y)`.
 Triples form a Lie algebra under the componentwise commutator (the commutator Lie algebra of the
 associative product `Module.End × Module.End × Module.End`). For imaginary `u`, the seed
 `(L_u, R_u, L_u + R_u)` is a related triple.
@@ -34,7 +34,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 /-- Triples of real-linear octonion maps `(A, B, C)`, with componentwise composition. -/
 abbrev EndTriple := Module.End ℝ Octonion × Module.End ℝ Octonion × Module.End ℝ Octonion
 
-/-- The defining relation (6.9) of a related infinitesimal triple, together with skewness. -/
+/-- The relation `C (x y) = (A x) y + x (B y)` of a related triple, with skewness of all three. -/
 def IsRelatedTriple (t : EndTriple) : Prop :=
   t.1 ∈ skewEnd ∧ t.2.1 ∈ skewEnd ∧ t.2.2 ∈ skewEnd ∧
     ∀ x y, t.2.2 (octMul x y) = octMul (t.1 x) y + octMul x (t.2.1 y)

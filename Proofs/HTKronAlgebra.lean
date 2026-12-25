@@ -9,7 +9,8 @@ public import NativeHCoefficientPolarization
 /-!
 # Polynomial structure, complex image and Kronecker exactness
 
-First-party code.
+First-party code. *Native* refers to the Lean algebra `Glennie.Albert` in its 27 real coordinates,
+*Book* to the paper's quadratic maps `H` and `T` (Appendix C).
 * `toC : Z4 →+* ℂ` sends `(a, b, c, d)` to `a + b i + c √3 + d i √3`.
 * `ptR φ y` is the native point `Σ_j y_j φ(column_j)` over any commutative ring; `engR`, `bookR`
   are the native and Book quadratic forms. Both are expanded as `Σ_j Σ_k y_j y_k φ(N j k)` with
@@ -115,7 +116,8 @@ lemma toC_orient (s : NativeH.HSpec) (c : NativeH.Literal) :
 
 /-! ## Native point and quadratic forms over any commutative ring -/
 
-/-- The `Z4` coefficient of eigencolumn `j` at coordinate `u`. -/
+/-- The `Z4` coefficient at coordinate `u` of eigencolumn `j`, the `j`-th coordinate direction
+(column `eigenIndex j` of `d6Entries`). -/
 def colZ (j : Fin 24) (u : Fin 1053) : Z4 := sparseZ (d6Entries (eigenIndex j)) u.val
 
 section Ring

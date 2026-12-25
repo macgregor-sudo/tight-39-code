@@ -16,7 +16,7 @@ trace one; no quartet, unitary parametrization or phase restriction is imposed.
 
 The only topology used is the product topology on the 27 native upper coordinates
 `NativePolynomial.upperCoordinates` (`upperCoordinateEquiv : Albert ≃ₗ[ℝ] (Fin 27 → ℝ)`), taken
-pointwise on labelled 39-point configurations. No topology or norm is put on `Glennie.Albert`.
+pointwise on labeled 39-point configurations. No topology or norm is put on `Glennie.Albert`.
 -/
 
 noncomputable section
@@ -47,22 +47,22 @@ def centeredGram {N : ℕ} (P : Fin N → Albert) : Matrix (Fin N) (Fin N) ℝ :
 normalization), built from the native trace pairing — not from any coordinate norm. -/
 def chordalDist (p q : Albert) : ℝ := Real.sqrt (inner (p - q) (p - q) / 2)
 
-/-- Labelled 39-point configurations in the 27 native upper coordinates. -/
+/-- Labeled 39-point configurations in the 27 native upper coordinates. -/
 abbrev CodeCoords := Fin 39 → Fin 27 → ℝ
 
 /-- The native point with coordinates `C i`. -/
 def codePoint (C : CodeCoords) (i : Fin 39) : Albert :=
   NativePolynomial.upperCoordinateEquiv.symm (C i)
 
-/-- The coordinates of a labelled native configuration. -/
+/-- The coordinates of a labeled native configuration. -/
 def codeCoords (P : Fin 39 → Albert) : CodeCoords :=
   fun i => NativePolynomial.upperCoordinates (P i)
 
-/-- The locus of labelled 39-point pure codes satisfying the overlap bound. -/
+/-- The locus of labeled 39-point pure codes satisfying the overlap bound. -/
 def tightLocus : Set CodeCoords :=
   {C | (∀ i, IsPure (codePoint C i)) ∧ OverlapBound (codePoint C)}
 
-/-- The labelled partition relation: equal labels, or zero overlap. -/
+/-- The labeled partition relation: equal labels, or zero overlap. -/
 def zeroRel (C : CodeCoords) (i j : Fin 39) : Prop :=
   i = j ∨ inner (codePoint C i) (codePoint C j) = 0
 

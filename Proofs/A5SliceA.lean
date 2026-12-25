@@ -9,7 +9,7 @@ public import A5KLin
 @[expose] public section
 
 /-!
-# Slice representatives of the families (piece SLICEA)
+# Slice representatives of the families
 
 `sliceRep` is the `N`-coordinate of the group/slice chart's inverse. Near `P` and for `A ∈ G` near
 `1`, `sliceRep (A • y) = sliceRep y` (compose with the local inverse of `groupChart`, uniqueness of
@@ -32,7 +32,7 @@ namespace CKM.NativeFourFamily
 /-! ## Helpers: the slice coordinate near `P` -/
 
 /-- The inverse slice chart has strict derivative `sliceDiff⁻¹` at `P` (inverse function theorem,
-`HasStrictFDerivAt.to_localInverse`; `slicePH` is GS's `ophOf` of the strict derivative). -/
+`HasStrictFDerivAt.to_localInverse`; `slicePH` is `ophOf` of the strict derivative). -/
 private theorem sliceA_hasStrictFDerivAt_symm {ξ₀ : Fin 4 → ℂ} (hξ₀ : IsUnitPhase ξ₀) :
     HasStrictFDerivAt (slicePH ξ₀ hξ₀).symm
       ((sliceDiff ξ₀ hξ₀).symm : Cfg →L[ℝ] ↥derC × ↥(normalC ξ₀)) (literalCfg ξ₀) := by

@@ -10,7 +10,7 @@ public import Mathlib.Tactic.Ring
 @[expose] public section
 
 /-!
-First-party consequences of the supplied Book quartic identity.
+First-party consequences of the paper's quartic identity (Lemma 6.2).
 The identity and axis vanishing remain explicit inputs; no native coefficients,
 stress covectors, sheet maps or metric dictionaries are certified here.
 All squared lengths of block families are explicit finite sums, not Pi norms.
@@ -46,7 +46,7 @@ def blockPair (x y : Fin 4 → V) : ℝ := ∑ i, ⟪x i, y i⟫_ℝ
 def sigmaBlocks (sigma : Fin 4 → QuadraticMap ℝ B V) (u : Fin 4 → B) :
     Fin 4 → V := fun i => sigma i (u i)
 
-/-- The exact real identity, with the Book's coefficients one, one-half, three. -/
+/-- The exact real identity, with coefficients one, one-half, three. -/
 def QuarticIdentity (H T : QuadraticMap ℝ (Fin 4 → B) (Fin 4 → V))
     (sigma : Fin 4 → QuadraticMap ℝ B V) : Prop :=
   ∀ u, delta u = totalSquaredLength (H u) +

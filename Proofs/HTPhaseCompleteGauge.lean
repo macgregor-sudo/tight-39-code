@@ -10,10 +10,10 @@ public import Mathlib.Tactic.Ring
 # Gauge lemma for the original F rows (first-party)
 
 Generic over a commutative ring `R` with `2 h = 1`. Let `X` be a zero of all 2184 original rows,
-`ℓ` an equilibrium covector at `X` (`ℓ · L_X = 0` on all 1053 columns), `v` a tangent vector
-(`L_X v = 0` on all rows) and `D` a 27 × 27 operator applied state-wise which is a derivation of the
-(doubled, symmetrised) native coordinate product, skew for the trace weights, kills the unit and
-is trace-free. Then the quadratic parts agree:
+`ℓ` an equilibrium covector at `X` (a stress, in the paper's term: `ℓ · L_X = 0` on all 1053
+columns), `v` a tangent vector (`L_X v = 0` on all rows) and `D` a 27 × 27 operator, applied to each
+of the 39 points, which is a derivation of the (doubled, symmetrised) native coordinate product,
+skew for the trace weights, kills the unit and is trace-free. Then the quadratic parts agree:
 
   `∑ r, ℓ r · Q_r(D X − v) = ∑ r, ℓ r · Q_r(v)`.
 

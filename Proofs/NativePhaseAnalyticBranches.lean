@@ -8,7 +8,7 @@ public import AssemblyPlumbing
 
 @[expose] public section
 
-/-! Actual fixed-phase A5 families give centered complex analytic germs.
+/-! The four families at a fixed phase give centered complex analytic germs, the branches.
 The original translated residual ideal is retained, without radicalization.
 This supplies branch maps, not their pairwise distinction or exhaustiveness. -/
 

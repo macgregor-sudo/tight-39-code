@@ -10,9 +10,11 @@ public import NativeExactCKMCDFrames
 # Phase-generic helpers for the literal all-phase family
 
 Everything here is proved symbolically, for arbitrary complex inputs (unit-norm hypotheses where
-needed). No identity is imported from the rational seed phases.
+needed). No identity is imported from the rational seed phases
+`exactPhases`.
 
-* character arithmetic in `ZMod 3`: `star (χ a) = χ (-a)`, `1 + χ b + χ (-b) = 0` for `b ≠ 0`;
+* character arithmetic in `ZMod 3`, with `χ a = ω^a`:
+  `star (χ a) = χ (-a)`, `1 + χ b + χ (-b) = 0` for `b ≠ 0`;
 * the three monomial hidden patterns (`twoInputMatrix`, `ellNMatrix`, `njMatrix`): explicit
   `tr (U Vᴴ)` within a pattern, and `tr (U Vᴴ) = 0` across patterns (disjoint supports);
 * the same-pattern cross sum vanishes at arbitrary unit multipliers `α, β` when the frame labels

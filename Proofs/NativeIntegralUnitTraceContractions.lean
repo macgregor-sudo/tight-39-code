@@ -12,7 +12,7 @@ on those coordinates and weight2 on the24 upper coordinates. These are direct
 identities of the existing sparse integer N, whose universal binding to twice
 the actual native structure constants is already proved in the import.
 No integer Albert carrier, table-correspondence premise or coefficient field
-is introduced. Three-term sums and the three physical slots suffice; there
+is introduced. Three-term sums and the three stored slots suffice; there
 is no enumeration of27-cubed tensor cells or octonion table products.
 
 This is classical coordinate arithmetic, with no novelty claim. The native
@@ -23,7 +23,8 @@ earlier exact law extraction remain at THIRD_PARTY_NOTICES.md#native-albert-code
 Private index proofs repeat the earlier first-party label bookkeeping because the
 preceding proof helpers are private; N and its data definitions are unchanged.
 Imported Mathlib APIs are pinned at065356127b1dc0016f66b7283ce0ce2c4055aa55.
-No outbound license is chosen. Thanks to the native-model, Lean and mathlib
+License: Apache-2.0, as declared for this package in formalization.yaml.
+Thanks to the native-model, Lean and mathlib
 contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac Newton, letter to Robert Hooke, 1676.
 Quotation source: https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018

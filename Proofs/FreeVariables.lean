@@ -5,7 +5,7 @@ public import SliceQuotient
 @[expose] public section
 
 /-!
-# CHAINMID prototype: linear change of variables and free variables (step 5)
+# Linear change of variables and free variables
 
 * `linSubst A` : `X_i ↦ ∑_j A i j • X_j` for arbitrary finite index types (`restrict B = linSubst B`).
 * `finrank_quotient_le_of_linSubst` (change of coordinates + span containment): if `M * N = 1` and

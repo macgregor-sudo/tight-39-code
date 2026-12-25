@@ -23,7 +23,8 @@ The actual model and its coordinate formulas are imported from
 compact-albert-recognition, https://github.com/macgregor-sudo/compact-albert-recognition,
 commit 40d3b344180d9ddb78aaa2876873377c1e631515. Exact upstream rights/notices
 remain as recorded in THIRD_PARTY_NOTICES.md#native-albert-code. No upstream proof body
-is copied here; no outbound license is chosen. The first-party coordinate
+is copied here. License: Apache-2.0, as declared for this package in formalization.yaml.
+The first-party coordinate
 adapter is NativePolynomialEvaluationStaged; its imported Mathlib APIs are
 at 065356127b1dc0016f66b7283ce0ce2c4055aa55.
 Thanks to the native-model, Lean and mathlib contributors.

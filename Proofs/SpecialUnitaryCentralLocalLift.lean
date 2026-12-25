@@ -8,7 +8,7 @@ public import Mathlib.Topology.Covering.Quotient
 
 /-!
 Finiteness and local lifts for the literal standard special-unitary center quotient.
-This composes the retained actual-center classification with pinned mathlib APIs;
+This composes the retained actual-center classification with pinned Mathlib APIs;
 no topology, group, center relation, analytic chart or manifold is postulated.
 First-party composition; no upstream implementation is copied.
 Thanks to the Lean and mathlib contributors; imported notices remain theirs.

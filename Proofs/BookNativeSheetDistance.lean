@@ -54,7 +54,7 @@ theorem axis_image_near (H : Fin 4) (V : Set SliceParam) (hV : V ∈ 𝓝 0) :
   rw [hpx]
 
 /-- Quantitative chart-to-actual-sheet comparison. Both distances use their
-existing norms: native coordinates and the Book outer Pi maximum norm.
+existing norms: native coordinates and the outer Pi maximum norm of the four triples.
 The parameter neighborhoods select genuine local sheet representatives. -/
 theorem local_sheet_distance (V : Fin 4 → Set SliceParam)
     (hV : ∀ H, V H ∈ 𝓝 0) :

@@ -8,9 +8,10 @@ public import HTPCValReduce
 /-!
 # Semantics of the value engine (first-party)
 
-Part A: the integer phased point (adapted from `HTPCovEngineSound`, first-party team code, renamed
-into `ValEng`), exact collection, exponent keys, sparse semantics of the certificate entries `nEnt`, and the
-diagonal Laurent lists `dPoly`.
+The integer phased point (adapted from `HTPCovEngineSound`, first-party team code, renamed
+into `ValEng`), exact collection, exponent keys, sparse semantics of the certificate entries `nEnt`,
+the diagonal Laurent lists `dPoly`, the row reduction, the block identity and the value theorem
+`engine_value`.
 -/
 
 set_option autoImplicit false

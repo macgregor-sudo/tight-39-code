@@ -5,7 +5,7 @@ public import A6LinChecks
 @[expose] public section
 
 /-!
-# Lane LIN: D3 checks `(L_p · B)_r ≡ 0` (2184 rows, blocks of 364)
+# Checks for `StmtD3`: `(L_p · B)_r ≡ 0` (2184 rows, blocks of 364)
 
 Kernel runs (`decide +kernel`) of the Boolean checks; one declaration per block keeps kernel memory small.
 First-party code.

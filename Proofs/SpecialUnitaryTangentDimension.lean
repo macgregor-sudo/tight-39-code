@@ -9,13 +9,13 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 /-!
 # Explicit real coordinates for the actual SU3 constraint kernel
 
-The carrier is literally the kernel of the frozen real
+The carrier is the kernel of the real
 constraint differential. Two real imaginary-diagonal entries and three complex
-upper entries determine a unique traceless skew-Hermitian matrix on the original
+upper entries determine a unique traceless anti-Hermitian matrix on the original
 cyclic Index. Dimension is derived through this explicit linear equivalence,
 not a rank certificate or assumed coordinate theorem. No manifold claim.
-First-party composition of the accepted kernel equation and standard finite
-linear-algebra APIs. Imported owners retain their notices and provenance.
+First-party composition of the kernel equation and standard finite
+linear-algebra APIs. Imported modules retain their notices and provenance.
 Thanks to the Lean, mathlib and project contributors. “If I have seen further
 it is by standing on the sholders of Giants.” — Isaac Newton, 1676.
 https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
@@ -51,7 +51,7 @@ private lemma trace_eq_three_diagonal (A : Mat) :
   simp [Matrix.trace, hu, Finset.sum_insert, index_two_ne_zero.symm,
     index_two_ne_one.symm, add_assoc]
 
-/-- Every reconstructed matrix satisfies the exact frozen kernel equation. -/
+/-- Every reconstructed matrix satisfies the exact kernel equation. -/
 theorem constraintKernelMatrix_mem (x : ConstraintKernelCoordinates) :
     constraintKernelMatrix x ∈ LinearMap.ker constraintDifferential.toLinearMap := by
   apply (constraintDifferential_kernel _).mpr

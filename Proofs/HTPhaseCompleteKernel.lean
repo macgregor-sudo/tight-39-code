@@ -7,21 +7,24 @@ public import HTPhaseCompleteNormal
 /-!
 # Good-phase Book/common equivalence onto the actual normal kernel
 
-For every `ξ` with `IsGoodPhase ξ`:
+For every `ξ` with `IsGoodPhase ξ` (nonresonant, in the paper); `H` is the index of a quartet:
 
 * `bookPhaseEquiv hξ : fixQK ξ × Blocks ≃L[ℝ] tanN ξ`, the concrete map
   `(c, z) ↦ c + Πξ (unpack (phaseV ξ z))` (`bookPhaseEquiv_apply`, `rfl`);
 * `bookPhaseKernelEquiv hξ : fixQK ξ × Blocks ≃L[ℝ] normalKernel ξ`, the same ambient vector through the
-  accepted `kernelEquivTanN`;
-* for every anchor `H`, a constructed parameter equivalence
+  `kernelEquivTanN`;
+* for every quartet `H`, a constructed parameter equivalence
   `axisParamEquiv hξ H : (Fin 4 → ℝ) × Triple ≃L[ℝ] SliceParam` with
   `sliceFamDer ξ H (axisParamEquiv (θ, u)) = sliceCommonDer ξ θ + Πξ (unpack (phaseV ξ (single H u)))`,
-  built from the actual all-unit Cartan compensation (`exists_compensation_cartan`) and the actual common
-  derivative; hence `range (sliceFamDer ξ H) = fixQK ξ + Πξ Vξ(axis H)`.
+  built from the common derivative and the Cartan compensation (`exists_compensation_cartan`: the
+  automorphism that carries a member of the family of quartet `H` to the literal configuration at
+  the changed phases, for every unit `ξ`); hence
+  `range (sliceFamDer ξ H) = fixQK ξ + Πξ Vξ(axis H)`.
 
 Dimension counts are used only to promote proved injectivity/surjectivity of these explicit maps. The proof is
-the fixed-seed proof pattern (BookNativeNormalKernelEquivalence) with every seed-only input replaced by
-its phase-native counterpart; no isometry, norm comparison or phase-uniform constant is assumed.
+that of BookNativeNormalKernelEquivalence at the base parameter ξ_*, with every input special to ξ_*
+replaced by its counterpart at `ξ`; no isometry, norm comparison or phase-uniform constant is
+assumed.
 -/
 
 set_option Elab.async false
@@ -40,8 +43,8 @@ open scoped Topology
 
 /-! ## 1. The actual common derivative inside each family (all unit phases) -/
 
-/-- From the accepted all-unit Cartan compensation: the actual common slice derivative is the actual family
-slice derivative at Cartan-supported left parameters. -/
+/-- From the Cartan compensation at every unit phase: the actual common slice derivative is the
+actual family slice derivative at Cartan-supported left parameters. -/
 theorem common_derivative_cartan {ξ : Fin 4 → ℂ} (hξ : IsUnitPhase ξ) (H : Fin 4) :
     ∃ (K : (Fin 4 → ℝ) →L[ℝ] (Fin 8 → ℝ)) (E : (Fin 4 → ℝ) →L[ℝ] (Fin 2 → ℝ)),
       (∀ θ m, m ≠ 2 → m ≠ 7 → K θ m = 0) ∧
@@ -188,7 +191,7 @@ theorem bookPhaseMap_coe {ξ : Fin 4 → ℂ} (hξ : IsUnitPhase ξ) (c : fixQK 
   change (c : Cfg) + (projBook ξ hξ z : Cfg) = _
   rw [projBook_coe]
 
-/-- Joint surjectivity from the accepted total span `⨆ H, fixQ ξ H = tanN ξ`. -/
+/-- Joint surjectivity from the total span `⨆ H, fixQ ξ H = tanN ξ`. -/
 theorem bookPhaseMap_surjective {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ) :
     Function.Surjective (bookPhaseMap hξ.1) := by
   let M : (fixQK ξ × Blocks) →L[ℝ] Cfg := (tanN ξ).subtypeL.comp (bookPhaseMap hξ.1)
@@ -224,7 +227,7 @@ theorem bookPhaseEquiv_apply {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ) (c : fi
       (c : Cfg) + (normalProjXi ξ hξ.1 (unpackNative (phaseV ξ hξ.1 z)) : Cfg) :=
   bookPhaseMap_coe hξ.1 c z
 
-/-- The same equivalence onto the actual normal kernel, through the accepted `kernelEquivTanN`. -/
+/-- The same equivalence onto the actual normal kernel, through `kernelEquivTanN`. -/
 def bookPhaseKernelEquiv {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ) :
     (fixQK ξ × Blocks) ≃L[ℝ] normalKernel ξ :=
   (bookPhaseEquiv hξ).trans (LinearEquiv.toContinuousLinearEquiv (𝕜 := ℝ) (E := ↥(tanN ξ))
@@ -301,7 +304,7 @@ theorem axisParamMap_injective {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ) (H : 
   rw [hθ, hu]
   rfl
 
-/-- The constructed per-anchor parameter equivalence. -/
+/-- The constructed parameter equivalence for each quartet. -/
 def axisParamEquiv {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ) (H : Fin 4) :
     ((Fin 4 → ℝ) × Triple) ≃L[ℝ] SliceParam :=
   (LinearEquiv.ofBijective (axisParamMap hξ.1 H).toLinearMap (by
@@ -325,7 +328,7 @@ theorem sliceFamDer_comp_axisParamEquiv {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase 
   sliceFamDer_axisParamMap hξ.1 H θ u
 
 /-- **Range identity**: the common-plus-axis-`H` image is exactly the derivative range of the actual
-`sliceFam ξ H` (and equals the accepted `fixQ ξ H`). -/
+`sliceFam ξ H` (and equals `fixQ ξ H`). -/
 theorem range_sliceFamDer_eq_common_axis {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ) (H : Fin 4) :
     (LinearMap.range (sliceFamDer ξ hξ.1 H : SliceParam →ₗ[ℝ] ↥(normalC ξ))).map
         (normalC ξ).subtype =
@@ -343,7 +346,7 @@ theorem range_sliceFamDer_eq_common_axis {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase
 
 /-! ## 6. The actual common derivative parametrizes the common tangent; fixQK-form of the axis equivalence -/
 
-/-- `θ ↦ sliceCommonDer ξ θ`, valued in `fixQK ξ` (accepted `range_sliceCommonDer`). -/
+/-- `θ ↦ sliceCommonDer ξ θ`, valued in `fixQK ξ` (`range_sliceCommonDer`). -/
 def commonParamMap {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ) : (Fin 4 → ℝ) →L[ℝ] fixQK ξ :=
   ((normalC ξ).subtypeL.comp (sliceCommonDer ξ hξ.1)).codRestrict (fixQK ξ) (fun θ => by
     rw [← range_sliceCommonDer hξ]
@@ -384,7 +387,7 @@ theorem sliceFamDer_axisSliceEquiv {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ) (
 
 /-! ## 7. Every unit phase (resonant included): per-family injectivity, no exhaustion -/
 
-/-- At every unit phase the constructed parameter map is injective (Cartan support + accepted injectivity). -/
+/-- At every unit phase the constructed parameter map is injective (Cartan support + injectivity). -/
 theorem axisParamMap_injective_unit {ξ : Fin 4 → ℂ} (hξ : IsUnitPhase ξ) (H : Fin 4) :
     Function.Injective (axisParamMap hξ H) := by
   refine (injective_iff_map_eq_zero _).2 ?_
@@ -411,7 +414,8 @@ theorem axisParamMap_injective_unit {ξ : Fin 4 → ℂ} (hξ : IsUnitPhase ξ) 
 
 /-- At every unit phase, the actual common derivative plus the projected `H`-axis is injective on
 `ℝ⁴ × Triple` (its image is the 10-dimensional `range sliceFamDer ξ H`). Joint injectivity over all four
-anchors and exhaustion of `tanN ξ` are NOT claimed at resonances (there `dim tanN ξ = 28 + 2 Σ r_H`). -/
+quartets and exhaustion of `tanN ξ` are NOT claimed at resonances (there
+`dim tanN ξ = 28 + 2 Σ r_H`). -/
 theorem common_axis_injective_unit {ξ : Fin 4 → ℂ} (hξ : IsUnitPhase ξ) (H : Fin 4) :
     Function.Injective fun p : (Fin 4 → ℝ) × Triple =>
       (sliceCommonDer ξ hξ p.1 : Cfg) +

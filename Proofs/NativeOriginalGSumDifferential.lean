@@ -3,7 +3,7 @@ module
 public import NativeOriginalGWithinDifferential
 
 /-!
-# Original G sum rows bind to the actual native variation sum
+# Frame-sum rows of the 3159-equation system G (`gNumber`): the actual native variation sum
 
 At h=1/2,t=1/3, canonical gNumber(gSum f k) rows of the unchanged centered
 original G matrix retain all1053 columns. Their action is coordinate k of the
@@ -11,14 +11,15 @@ actual native sum of the three decoded variations in original frame order.
 The original row number is2106+27*f+k. The base remains in the matrix target;
 the derivative of the subtracted frame unit is zero. No other block is assumed.
 
-First-party composition of the accepted coefficient and actual real-linear
-coordinate owners. No decoder, residual, row number or native carrier is
+First-party composition of the coefficient and actual real-linear
+coordinate modules. No decoder, residual, row number or native carrier is
 redefined. Imported compact-albert-recognition,
 https://github.com/macgregor-sudo/compact-albert-recognition,
 commit40d3b344180d9ddb78aaa2876873377c1e631515, and Mathlib,
 https://github.com/leanprover-community/mathlib4,
 commit065356127b1dc0016f66b7283ce0ce2c4055aa55, retain Apache-2.0 notices
-in their owners. No third-party proof copied; no release license assigned.
+in their modules. No third-party proof copied.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 Thanks to their contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke,1676.

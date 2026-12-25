@@ -5,7 +5,7 @@ public import TCDefs
 @[expose] public section
 
 /-!
-# A7: native pairing facts and nonnegative overlaps of pure points 
+# A7: native pairing facts and nonnegative overlaps of pure points
 
 Route: `L_e` is self-adjoint for the trace pairing (`inner_jordan_associative` + `jordan_comm`). For an
 idempotent `e` the polarized Jordan identity (`InnerDerivation.polar_eq_zero` with
@@ -16,7 +16,7 @@ idempotent `e` the polarized Jordan identity (`InnerDerivation.polar_eq_zero` wi
 Peirce decomposition: K. McCrimmon, *A Taste of Jordan Algebras* (Springer, 2004), Peirce
 Decomposition Theorem 8.1.2 (pp. 236–237; the remark on p. 237 that `L_e` satisfies
 `(t - 1)(t - 1/2)t = 0`) and Peirce Eigenspace Laws 8.1.4 (p. 238; eigenvalues `0, 1/2, 1`). The
-cubic is proved here from the accepted native Jordan identity, not imported.
+cubic is proved here from the native Jordan identity, not imported.
 -/
 
 noncomputable section

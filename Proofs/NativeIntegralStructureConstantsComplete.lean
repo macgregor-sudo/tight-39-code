@@ -8,23 +8,24 @@ public import NativeIntegralStructureConstants
 # Completing the actual native integer numerator binding
 
 The integer tensor N and actual native model are imported unchanged. Small
-basis conjugation/dot identities supply the remaining physical Jordan blocks;
+basis conjugation/dot identities supply the remaining stored Jordan blocks;
 coordinate_cases then proves N=2T for all indices. Octonion indices and output
 coordinates remain symbolic in the Jordan-block proofs. No 27³ table check,
 second carrier/product, or assumed coefficient correspondence is used.
 
 Classical coordinate/bilinear arithmetic is background. The exact native
 signs, slot order, factor 2 and coefficient binding are project-specific work.
-The doubled polynomial residual is the next connected composition; full 3159
-row/data binding is not asserted here.
+The binding of these data to the 3159 rows of the system G (`gNumber`) is not
+asserted here.
 
 Imported native source: compact-albert-recognition,
 https://github.com/macgregor-sudo/compact-albert-recognition, commit
 40d3b344180d9ddb78aaa2876873377c1e631515. Existing rights/notices and the exact
 prior law extraction remain recorded in THIRD_PARTY_NOTICES.md#native-albert-code.
 No upstream proof body is copied; three-line first-party label proofs are
-re-established because their preceding-module helpers are private. No outbound
-license is chosen. Imported Mathlib APIs are at 065356127b1dc0016f66b7283ce0ce2c4055aa55.
+re-established because their preceding-module helpers are private.
+License: Apache-2.0, as declared for this package in formalization.yaml.
+Imported Mathlib APIs are at 065356127b1dc0016f66b7283ce0ce2c4055aa55.
 Thanks to the native-model, Lean and mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac Newton, letter to Robert Hooke, 1676.
 Quotation source: https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
@@ -243,7 +244,7 @@ theorem jordan_upper02_upper12 (a b : Fin 8) :
   · rw [Glennie.jordan_o12, Glennie.Albert.smul_o12]
     simp [Glennie.octMul, Glennie.octConj]
 
-/-- Symmetry of the fixed integer definition, retaining physical slot order. -/
+/-- Symmetry of the fixed integer definition, retaining the stored slot order. -/
 theorem numerator_comm (i j k : Fin 27) : numerator i j k = numerator j i k := by
   rcases coordinate_cases i with ⟨r, rfl⟩ | ⟨s, a, rfl⟩
   · rcases coordinate_cases j with ⟨t, rfl⟩ | ⟨t, b, rfl⟩

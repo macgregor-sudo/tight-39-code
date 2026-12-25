@@ -1,12 +1,11 @@
 /-
-Remaining original Challenge definitions, importing the accepted six-definition
-ChallengeUEBDefinitions owner. The two blocks below are byte-identical excerpts
-from frozen ChallengeInterfaceProbe.lean (SHA256
-291001bd5d684d2c84054a2bad0e2d1aa59ff672787c9ba2e9fa90eb2ce03c0c).
+Remaining Challenge definitions for unitary error bases, importing the six definitions of
+ChallengeUEBDefinitions. The definitions below repeat those of Challenge.lean.
 Only module imports/public exposure change. No original equation, phase condition,
 ambient carrier, norm scope or endpoint definition is changed.
-First-party extraction; upstream imports retain the attribution and Apache-2.0
-provenance recorded in ChallengeUEBDefinitions. No release license is assigned.
+First-party; upstream imports retain the attribution and Apache-2.0
+provenance recorded in ChallengeUEBDefinitions.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 module
 

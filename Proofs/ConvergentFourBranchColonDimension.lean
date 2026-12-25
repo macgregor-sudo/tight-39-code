@@ -13,7 +13,7 @@ public import ConvergentResidualColonGrowth
 Each supplied surjective complex-algebra map from the actual n-variable germ
 ring to the actual 62-variable germ ring has prime kernel and the exact
 binomial jet lengths. Pairwise kernel incomparability is retained explicitly.
-The accepted finite-branch Artin–Rees theorem then supplies one shift for the
+The finite-branch Artin–Rees theorem then supplies one shift for the
 intersection of these four literal kernels.
 
 The second theorem combines that lower bound with the explicit shifted upper
@@ -23,8 +23,8 @@ incomparability, actual finite quartic premise or branch chart is constructed.
 
 First-party composition; no upstream proof body copied. Imports use the
 AI-assisted first-party BranchJetLower theorem and the
-SCV analytic-germ, exact-jet and native length proofs. Their original source,
-licenses and attributions remain unchanged. Pin: Lean v4.35.0-rc2, Mathlib
+SCV analytic-germ, exact-jet and native length proofs. Their original source
+(outside comments), licenses and attributions remain unchanged. Pin: Lean v4.35.0-rc2, Mathlib
 065356127b1dc0016f66b7283ce0ce2c4055aa55. Thank you to those authors and the
 Lean and Mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.”

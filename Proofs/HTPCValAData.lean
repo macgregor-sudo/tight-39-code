@@ -4,10 +4,10 @@ public import HTPhaseCompleteGauge
 
 @[expose] public section
 
-/-! Derivation extensions of the fixed Book family operators, verbatim from
-`partial_automorphism_certificate.json` (sha256 7168c62b7d742fa4482759162b45e50382b9673251819138556f6f74149b2c24), field `derivation_extension` of each
-`six_real_generator_pairs` entry, entries `(row, col, value)`; every JSON literal of this field is an integer
-`(A, 0, 0, 0, 1)` (asserted by the generator `VALUE/py/gen_adata.py`). JSON order as in `DirKData.kPairs`. First-party. -/
+/-! The derivation extensions `A_j` of the fixed operators `K_j` of `DirKData`, written by
+a script that is not in this package. All their entries are integers. `HTPCValGen` checks that the `A_j` are
+derivations. An entry is `(row, col, value)`; the order is that of
+`DirKData.kPairs`. Sheet `s` is the paper's family of quartet `s`. First-party. -/
 
 set_option autoImplicit false
 namespace Option2.NativeStress.HTPhaseComplete
@@ -63,7 +63,7 @@ def aRd11 : List IEnt := [(0, 9, -2), (1, 9, 2), (5, 7, 1), (6, 8, -1), (7, 5, -
 /-- sheet 3, eigen_pair [13, 20], imaginary_sum. -/
 def aIs11 : List IEnt := [(0, 10, 2), (1, 10, -2), (5, 8, 1), (6, 7, 1), (7, 6, -1), (8, 5, -1), (10, 0, -1), (10, 1, 1), (11, 18, 1), (11, 26, -1), (12, 17, 1), (12, 25, 1), (13, 24, -1), (14, 23, -1), (15, 22, 1), (16, 21, 1), (17, 12, -1), (17, 20, -1), (18, 11, -1), (18, 19, 1), (19, 18, -1), (19, 26, 1), (20, 17, 1), (20, 25, 1), (21, 16, -1), (22, 15, -1), (23, 14, 1), (24, 13, 1), (25, 12, -1), (25, 20, -1), (26, 11, 1), (26, 19, -1)]
 
-/-- (sheet, eigen a, eigen ā, real_difference, imaginary_sum), JSON order. -/
+/-- (sheet, eigen a, eigen ā, real_difference, imaginary_sum), in the order of the table. -/
 def aPairs : List (ℕ × ℕ × ℕ × List IEnt × List IEnt) := [(0, 0, 3, aRd0, aIs0), (0, 1, 5, aRd1, aIs1), (0, 2, 4, aRd2, aIs2), (1, 6, 15, aRd3, aIs3), (1, 9, 21, aRd4, aIs4), (1, 12, 18, aRd5, aIs5), (2, 8, 16, aRd6, aIs6), (2, 11, 22, aRd7, aIs7), (2, 14, 19, aRd8, aIs8), (3, 7, 17, aRd9, aIs9), (3, 10, 23, aRd10, aIs10), (3, 13, 20, aRd11, aIs11)]
 
 /-- The 24 real generators (real_difference, imaginary_sum alternating). -/

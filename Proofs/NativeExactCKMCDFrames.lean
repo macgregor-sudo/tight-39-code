@@ -7,17 +7,18 @@ public import NativeExactCKMABFrames
 
 Only original within-frames10,11,12 are concluded. For the actual C,D phases,
 U_s has rows[0,CD character(s),0],[-star(D character(s)),0,0],
-[0,0,star C]. The generic n/j matrix is the accepted e4/e6 matrix times one
+[0,0,star C]. The generic n/j matrix is the e4/e6 matrix times one
 fixed determinant-one column cycle; special unitarity is transferred without
-expanding another nine SU cells. One staged native n/j readout proves the
+expanding another nine SU cells. One staged n/j coordinate formula proves the
 actual point binder. Raw t retains REVERSE central order0,2,1.
 
-First-party native readout and accepted theorem composition. No accepted
+First-party native readout and theorem composition. No
 point or q2 source changes, no cross-frame equation or all39 solution claim.
 No third-party proof copied. Inherited native/mathlib Apache-2.0 pins:
 compact-albert-recognition40d3b344180d9ddb78aaa2876873377c1e631515;
 mathlib065356127b1dc0016f66b7283ce0ce2c4055aa55. Thanks to their
-contributors and the original CKM construction. No release license assigned.
+contributors and the original CKM construction.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke,1676.
 -/
@@ -37,12 +38,12 @@ def njMatrix (z w : ℂ) : TitsComplexMatrix :=
 /-- Fixed even column cycle old0→new1, old1→new2, old2→new0. -/
 def columnCycle : TitsComplexMatrix := !![0, 1, 0; 0, 0, 1; 1, 0, 0]
 
-/-- Exact C/D matrix for raw frame s, with no determinant gauge change. -/
+/-- Exact C/D matrix for raw frame s, with no determinant normalization. -/
 def qThreeUnitary (s : PhaseIndex) : TitsComplexMatrix :=
   njMatrix (exactPhases 2)
     (exactPhases 3 * UnitaryErrorBases.ThreeCycleFourier.character s)
 
-/-- The new matrix differs from the accepted e4/e6 matrix only by this cycle. -/
+/-- The new matrix differs from the e4/e6 matrix only by this cycle. -/
 theorem njMatrix_eq_ellN_mul_cycle (z w : ℂ) :
     njMatrix z w = ExactCKMABFrames.ellNMatrix z w * columnCycle := by
   ext i j
@@ -59,7 +60,7 @@ private theorem columnCycle_specialUnitary :
         Matrix.conjTranspose_apply, Matrix.one_apply]
   · norm_num [columnCycle, Matrix.det_fin_three]
 
-/-- Special unitarity transfers from the accepted generic q2 matrix. -/
+/-- Special unitarity transfers from the generic q2 matrix. -/
 theorem njMatrix_specialUnitary (z w : ℂ)
     (hz : z * star z = 1) (hw : w * star w = 1) :
     njMatrix z w * (njMatrix z w).conjTranspose = 1 ∧ (njMatrix z w).det = 1 := by
@@ -179,7 +180,7 @@ private theorem character_product_sum (s t : PhaseIndex) :
   simpa [ExactCKMThreeHiddenFrames.twoInputMatrix,
     ExactCKMThreeHiddenFrames.qOneUnitary, Matrix.smul_apply] using h
 
-/-- Generic input phase factor, using the already accepted q1 scalar identity. -/
+/-- Generic input phase factor, using the q1 scalar identity. -/
 theorem njMatrix_CD_character (s t : PhaseIndex) :
     njMatrix (exactPhases 2 * UnitaryErrorBases.ThreeCycleFourier.character t)
       (exactPhases 3 * UnitaryErrorBases.ThreeCycleFourier.character (s+t)) =
@@ -271,7 +272,7 @@ theorem nativePoint_qThree_frame_eq_family (s : Fin 3) :
   funext t
   fin_cases s <;> fin_cases t <;> rfl
 
-/-- Whole actual shared configuration frames10,11,12, points30..38. -/
+/-- Frames 10, 11, 12 of the configuration, points30..38. -/
 theorem nativePoint_qThree_frames (s : Fin 3) :
     Glennie.Frame (fun t : Fin 3 => nativePoint (framePointIndex (qThreeFrameLabel s) t)) := by
   rw [nativePoint_qThree_frame_eq_family]

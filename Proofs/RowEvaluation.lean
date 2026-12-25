@@ -8,7 +8,7 @@ public import NativeConfigurationPolynomialResiduals
 /-!
 # Computable evaluation of the 2184 original F rows
 
-The kernel cannot evaluate `MvPolynomial`.  This module rewrites every F row
+The Lean kernel cannot evaluate `MvPolynomial`.  This module rewrites every F row
 `NativePolynomial.ConfigurationResiduals.fRow h t r` (over an arbitrary commutative ring `R`)
 as an explicit sparse polynomial of degree at most two, described by a finite
 `RowShape`: a list of quadratic terms `(i, j, c)` meaning `c · X i · X j` (all multiplied
@@ -20,11 +20,11 @@ Main results (generic over `CommRing R`):
 * `eval_fRow : eval x (fRow h t r) = rowValue h t r x`, where `rowValue` is a computable
   ring expression with at most 27 products of coordinates;
 * `rowValue_congr`: `rowValue h t r x` only reads the coordinates of the row's point slots
-  `rowSlots r` (one slot for idempotency and trace rows, three for frame-unit rows, two
-  for pairing rows).
+  `rowSlots r` (one slot for idempotency and trace rows, three for frame-sum rows, two
+  for overlap rows).
 
 The quadratic terms of an idempotency row are the sparse output tables `tbl0 … tbl26` of the
-native coordinate product, proved against the integer structure constants in the four-sheets
+native coordinate product, proved against the integer structure constants in the
 module `NativeSparse` (`coordinateProduct_of_table`, `numerator_tbl0 … numerator_tbl26`);
 this module imports and applies them.  Nothing is assumed beyond the imported definitions.
 -/
@@ -40,7 +40,7 @@ open TitsS.Sparse
 /-! ## The sparse product tables, indexed by the output coordinate -/
 
 /-- The sparse table of the integer structure constants `numerator i j k` for output
-coordinate `k`, taken from the four-sheets module `NativeSparse`. -/
+coordinate `k`, taken from the module `NativeSparse`. -/
 def productTable : Fin 27 → List (Fin 27 × Fin 27 × ℤ) :=
   ![tbl0, tbl1, tbl2, tbl3, tbl4, tbl5, tbl6, tbl7, tbl8, tbl9, tbl10, tbl11, tbl12, tbl13,
     tbl14, tbl15, tbl16, tbl17, tbl18, tbl19, tbl20, tbl21, tbl22, tbl23, tbl24, tbl25, tbl26]
@@ -128,8 +128,8 @@ theorem eval_shapePolynomial (h t : R) (s : RowShape) (x : Fin 1053 → R) :
 /-- The shape of the F residual with a given typed label:
 * idempotency `(i, k)`: `h · ∑_{(a,b,c) ∈ tbl k} c · X(i,a) · X(i,b) - X(i,k)`;
 * trace `i`: `X(i,0) + X(i,1) + X(i,2) - 1`;
-* frame unit `(f, k)`: `∑_{a<3} X(3f+a, k) - [k < 3]`;
-* pairing `i < j`: `∑_k w_k · X(i,k) · X(j,k) - (0 if i, j lie in one frame, t otherwise)`,
+* frame sum `(f, k)`: `∑_{a<3} X(3f+a, k) - [k < 3]`;
+* overlap `i < j`: `∑_k w_k · X(i,k) · X(j,k) - (0 if i, j lie in one frame, t otherwise)`,
   with the trace weights `w_k ∈ {1, 2}`. -/
 def labelShape : FLabel → RowShape
   | .inl (i, k) =>

@@ -5,23 +5,23 @@ public import NativeLeftPartialPreservation
 @[expose] public section
 
 /-!
-# Every original row is preserved at the canonical complex anchors
+# Every row of F is preserved when quartet 0 is the standard complex quartet
 
 The input is any real solution of the literal F equations with the twelve
 canonical included anchor values at their exact first-four-frame labels.
 Original scalar pair rows give all twelve unbiased readouts of every later
-point. The accepted quartet tomography theorem forces its visible matrix I/3.
-Thus every point is either a fixed visible anchor or on the classified native
-slice, where special-unitary multiplication proves idempotency preservation.
+point. The quartet reconstruction theorem forces its visible component I/3.
+Thus every point is either a fixed point of quartet 0 or has first component
+I/3, where special-unitary multiplication proves idempotency preservation.
 Native trace-pair isometry, linearity and the fixed unit preserve every other
 original row. Neither transformed equations nor point-position coverage are
 premises. The actual fixed rational CKM point is a separate importing consumer.
 
-The short coordinate bridges below re-establish the already accepted native
+The short coordinate bridges below re-establish the native
 normalization from imported numerator/coordinate identities, avoiding heavy
 differential and frame-proof imports. No upstream implementation is copied.
-Native provenance, Apache-2.0 notices and mathlib pins remain in the unchanged
-imports. This is first-party theorem composition with no novelty, ideal,
+Native provenance, Apache-2.0 notices and mathlib pins remain in the
+imports, unchanged outside comments. This is first-party theorem composition with no novelty, ideal,
 dimension, full-group, other-anchor or exhaustion claim.
 Thanks to the native-model, Lean and mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac
@@ -71,7 +71,7 @@ theorem pairing_decode_native (x y : NativeVector ℝ) :
   rw [← coordinateTrace_product (1 / 2 : ℝ) (by norm_num) x y,
     product_half_native, trace_upper_native]
 
-/-- Conjugate the actual native real-linear partial action into upper coordinates. -/
+/-- The native real-linear map (a,B) ↦ (a,VB), written in upper coordinates. -/
 def coordinatePartialLeft (V : TitsComplexMatrix) :
     NativeVector ℝ →ₗ[ℝ] NativeVector ℝ :=
   upperCoordinateEquiv.toLinearMap.comp
@@ -107,7 +107,7 @@ theorem coordinatePartialLeft_pairing (V : TitsComplexMatrix)
   simp only [pairing_decode_native, decode_coordinatePartialLeft,
     nativePartialLeft_trace_pairing V hV hd]
 
-/-- The exact phase-frame labels 1,2,3; no relabelling of F is performed. -/
+/-- The exact phase-frame labels 1,2,3; no relabeling of F is performed. -/
 def canonicalPhaseFrame (s : Fin 3) : Fin 13 := ⟨1 + s.val, by omega⟩
 
 /-- Twelve equalities of input points at their actual first-four-frame labels. -/
@@ -157,7 +157,7 @@ private theorem phase_fin_representative (s : PhaseIndex) :
   · exact ⟨2, rfl⟩
 
 /-- An outside point's readout against any first-twelve label is an original
-scalar pair row, in its canonical increasing orientation. -/
+scalar pair row, with the smaller label first. -/
 theorem original_outside_anchor_readout {C : Configuration ℝ}
     (hC : OriginalEquations (1 / 2 : ℝ) (1 / 3 : ℝ) C)
     (i j : Fin 39) (hi : 12 ≤ i.val) (hj : j.val < 12) :
@@ -175,7 +175,7 @@ theorem original_outside_anchor_readout {C : Configuration ℝ}
     _ = (1 / 3 : ℝ) := hPair
 
 /-- All later labels have visible component I/3, derived from all twelve
-original overlaps and the accepted included-quartet tomography theorem. -/
+original overlaps and the included-quartet reconstruction theorem. -/
 theorem canonical_outside_visible_third {C : Configuration ℝ}
     (hC : OriginalEquations (1 / 2 : ℝ) (1 / 3 : ℝ) C) (hA : CanonicalAnchors C)
     (i : Fin 39) (hi : 12 ≤ i.val) :
@@ -246,8 +246,8 @@ theorem OriginalEquations.canonical_partial_left {C : Configuration ℝ}
   · intro ij
     rw [coordinatePartialLeft_pairing V hV hd, hC.pair]
 
-/-- Every literal original F row, at the original real normalizations, after
-the canonical partial action. The only geometric input is the twelve actual
+/-- Every row of F, at the original real normalizations, after the map (a,B) ↦ (a,VB).
+The only geometric input is the twelve actual
 input-anchor equalities; all39 positions and output equations are proved. -/
 theorem all_fRows_canonical_partial_left {C : Configuration ℝ}
     (hF : ∀ r : Fin 2184, MvPolynomial.eval (pack C)

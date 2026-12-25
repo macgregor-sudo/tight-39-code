@@ -105,7 +105,7 @@ theorem supported_stress_field_E (i : Fin 4) (w : W i) (U : Set EuclideanModel)
     rw [toBlocks_axis i p.2]
     exact hann (axisCoordinates i p) hp.2 (toBlocks n)
 
-/-- The precise existential continuous-field/orthogonal-annihilation part of the accepted criterion.
+/-- The precise existential continuous-field/orthogonal-annihilation part of the criterion.
 Its positive-kernel clause is deliberately not asserted. -/
 theorem criterion_stress_field (i : Fin 4) (w : W i) (U : Set EuclideanModel)
     (hU : IsOpen U) (h0 : (0 : EuclideanModel) ∈ U) :

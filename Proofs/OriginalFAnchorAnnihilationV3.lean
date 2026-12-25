@@ -8,12 +8,12 @@ public import OriginalFAnchorSupportV3
 Full ambient first-order annihilation from the actual contracted quadratic.
 
 This source composes the native original-F identity already derived in
-OriginalFAnchorSupport with polynomial translation and degree-two homogeneity.
+OriginalFAnchorSupportV3 with polynomial translation and degree-two homogeneity.
 It does not repeat the residual-case expansion. The new base point need not
-solve F, and the perturbation direction need not preserve the anchors.
+solve F, and the perturbation direction may move the points of quartet `i`.
 
-Actual weights, their full base annihilation, contracted VARIABLE support,
-phase domains and geometric reanchoring remain caller obligations. This is a conditional implication, not a native certificate.
+The weights, their annihilation of the linear part at P, the variable support of the contraction and
+the agreement of C with P on quartet `i` are hypotheses.
 -/
 
 noncomputable section
@@ -90,8 +90,8 @@ private theorem eval_homogeneous_quadratic_smul
     Finset.prod_pow_eq_pow_sum, hdegree]
   ring
 
-/-- Moving the base point within the anchor-fixed affine slice leaves the
-ENTIRE contracted translated polynomial equal to the same homogeneous quadratic.
+/-- Moving the base point within the affine subspace where quartet `i` agrees with that of P leaves
+the whole contracted translated polynomial equal to the same homogeneous quadratic.
 No solution condition at C is assumed. -/
 theorem contractedPolynomial_eq_quadratic_at_anchor
     (P : Ambient) (ell : Weights) (i : Fin 4)
@@ -116,7 +116,7 @@ theorem contractedPolynomial_eq_quadratic_at_anchor
       translate_eq_self_of_vars_zero (C - P) (contractedQuadratic P ell) hzero
 
 /-- The native scalar identity at an arbitrary ambient point is the quadratic
-evaluated on its displacement from P; anchor matching is not needed here. -/
+evaluated on its displacement from P; agreement on quartet `i` is not needed here. -/
 theorem contractedF_eq_quadratic_displacement
     (P : Ambient) (ell : Weights)
     (hP : ∀ r, eval P (row r) = 0)
@@ -127,8 +127,8 @@ theorem contractedF_eq_quadratic_displacement
   have hpoint : P + (C - P) = C := by rw [add_comm, sub_add_cancel]
   simpa only [hpoint] using contractedF_add_eq_quadratic P ell hP hL (C - P)
 
-/-- Every ambient perturbation at an anchor-matching point is governed by the
-same quadratic. In particular W may move all selected anchors. -/
+/-- Every ambient perturbation at a C that agrees with P on quartet `i` is governed by the
+same quadratic. In particular W may move all points of quartet `i`. -/
 theorem contractedF_add_eq_quadratic_at_anchor
     (P : Ambient) (ell : Weights) (i : Fin 4)
     (hP : ∀ r, eval P (row r) = 0)

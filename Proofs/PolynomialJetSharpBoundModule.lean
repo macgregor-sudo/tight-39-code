@@ -11,7 +11,7 @@ Import-only provenance at mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55,
 Lean v4.35.0-rc2: Dimension/StrongRankCondition.lean supplies
 LinearMap.finrank_le_finrank_of_surjective (file-header author Kim Morrison).
 The actual ideal-member, filtered-layer, first-isomorphism, finite-module and
-binomial-summation provenance remains in the unchanged passed predecessors.
+binomial-summation provenance remains in the imported modules.
 Inspected upstream headers and root LICENSE specify Apache-2.0; no upstream
 source is modified. Thank you to these authors and all Lean/mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
@@ -23,10 +23,10 @@ public import PolynomialJetFiltrationModule
 @[expose] public section
 
 /-!
-# Sharp bounds for the actual polynomial jets from finite terminal inputs
+# Two-binomial bounds for the polynomial jets from finite data after the last cut
 
-The same actual g generates the ideal, its linear parts, annihilator quadrics,
-covering degree relations and finite jets. Quadratic degree, zero constant
+The same g generates the ideal, its linear parts, annihilator quadrics,
+homogeneous relations and finite jets. Quadratic degree, zero constant
 term and full coefficient-level annihilation are explicit primitive inputs.
 The degree-two relation equality is still required; no restricted table or
 unverified plane identification is substituted for it.
@@ -46,8 +46,8 @@ noncomputable section
 
 variable {σ ι ε κ K : Type*} [Field K] [Finite σ] [Fintype ι]
 
-/-- Genuine primitive polynomial identities give a surjection from the actual
-uncut covering quotient to the actual degree layer, hence this inequality. -/
+/-- The hypotheses on g and the weights give a surjection from the uncut homogeneous
+relation quotient to the degree-d graded piece, hence this inequality. -/
 theorem equationDegreeLayer_finrank_le_relations
     (g : ι → MvPolynomial σ K) (E : ε → ι) (weights : κ → ι → K) (d : ℕ)
     (hQuadratic : ∀ i, (g i).totalDegree ≤ 2) (hConstant : ∀ i, (g i).coeff 0 = 0)
@@ -61,9 +61,9 @@ theorem equationDegreeLayer_finrank_le_relations
       hQuadratic hConstant hAnnihilates
   exact LinearMap.finrank_le_finrank_of_surjective hf
 
-/-- The actual finite-jet dimension is bounded by the cumulative dimensions
-of the actual uncut relation quotients. All ideal provenance is derived by
-the preceding passed factor maps and actual filtration equality. -/
+/-- The finite-jet dimension is bounded by the cumulative dimensions
+of the uncut homogeneous relation quotients. This follows from the factor
+maps and the filtration equality `equationJet_finrank_eq_sum_layers`. -/
 theorem equationJet_finrank_le_cumulative_relations
     (g : ι → MvPolynomial σ K) (E : ε → ι) (weights : κ → ι → K) (N : ℕ)
     (hQuadratic : ∀ i, (g i).totalDegree ≤ 2) (hConstant : ∀ i, (g i).coeff 0 = 0)
@@ -76,9 +76,9 @@ theorem equationJet_finrank_le_cumulative_relations
   exact Finset.sum_le_sum fun d _ =>
     equationDegreeLayer_finrank_le_relations g E weights d hQuadratic hConstant hAnnihilates
 
-/-- Exact sharp bound for the actual polynomial-ideal jets, conditional on
-explicit primitive equation identities and finite terminal h0/h1/h2 inputs.
-The infinite homogeneous tail is derived from actual degree-two fullness. -/
+/-- The two-binomial bound for the polynomial-ideal jets, conditional on the
+equation identities and on the three conditions after the last cut, in degrees 0, 1 and 2.
+Vanishing in all higher degrees is derived from fullness in degree two. -/
 theorem equationJet_finrank_sharp_bound_of_degree_two
     (g : ι → MvPolynomial σ K) (E : ε → ι) (weights : κ → ι → K)
     (cuts : List (homogeneousSubmodule σ K 1)) (u N : ℕ)

@@ -7,12 +7,12 @@ public import A5Misc
 /-!
 # The twelve native resonance tests as one polynomial
 
-`IsGoodPhase ξ` (A5) asks that `ξ` be a unit phase and that each of the twelve signed anchor phases
-`anchorPhases ξ H j` (A3, `A3Interfaces`) have cube `≠ 1`. On unit phases every coordinate is
+`IsGoodPhase ξ` (`A5Defs`) asks that `ξ` be a unit phase and that each of the twelve signed anchor
+phases `anchorPhases ξ H j` (`A3Interfaces`) have cube `≠ 1`. On unit phases every coordinate is
 nonzero, so each test clears its denominators to the nonvanishing of one ordinary complex polynomial
 `resonanceFactor H j` in the four phase variables `A, B, C, D = X 0, X 1, X 2, X 3`, and `IsGoodPhase`
 becomes the nonvanishing of their product `resonancePoly`. The product is nonzero because it does not
-vanish at the accepted nonresonant phase `xiNonres`.
+vanish at the nonresonant phase `xiNonres`.
 -/
 
 noncomputable section
@@ -95,7 +95,7 @@ theorem isGoodPhase_iff_eval_resonancePoly {ξ : Fin 4 → ℂ} (hξ : IsUnitPha
   exact ⟨fun h => h.2, fun h => ⟨hξ, h⟩⟩
 
 theorem resonancePoly_ne_zero : resonancePoly ≠ 0 := by
-  -- it does not vanish at the accepted nonresonant phase
+  -- it does not vanish at the nonresonant phase
   intro h0
   have h := (isGoodPhase_iff_eval_resonancePoly isGoodPhase_xiNonres.1).1 isGoodPhase_xiNonres
   rw [h0, map_zero] at h

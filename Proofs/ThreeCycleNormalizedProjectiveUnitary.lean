@@ -11,7 +11,7 @@ public import Mathlib.Topology.Algebra.Group.Quotient
 Concrete center and quotient bridge to mathlib's actual special-unitary group.
 The topology, parameter homeomorphism and continuity results are imported.
 The actual matrix subtype is identified by unchanged entries and equations;
-the group center is proved to be exactly the cubic scalars. Only then is its
+the group center is proved to be exactly the scalar cube roots of unity. Only then is its
 group quotient identified homeomorphically with the existing matrix quotient.
 No new differential, dimension, native-frame, exhaustion or physics claim.
 First-party composition of retained project results and pinned mathlib APIs;
@@ -44,7 +44,7 @@ def specialUnitaryParameterHomeomorph : SpecialUnitaryParameter ≃ₜ StandardS
 
 private def identityPhases : PhaseTriple := ⟨fun _ => 1, by constructor <;> simp⟩
 
-/-- The full actual special-unitary commutant, proved via the accepted family fibres. -/
+/-- The full actual special-unitary commutant, proved via the family fibres. -/
 theorem commutes_specialUnitary_iff_scalar (Q : Mat) (hQ : IsSpecialUnitary Q) :
     (∀ A : Mat, IsSpecialUnitary A → Q * A = A * Q) ↔
       ∃ c : ℂ, c ^ 3 = 1 ∧ Q = c • (1 : Mat) := by
@@ -61,7 +61,7 @@ theorem commutes_specialUnitary_iff_scalar (Q : Mat) (hQ : IsSpecialUnitary Q) :
   · rintro ⟨c, _hcube, rfl⟩ A _hA
     simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one]
 
-/-- The center of the standard group is exactly the scalar cube roots of one. -/
+/-- The center of the standard group is exactly the scalar cube roots of unity. -/
 theorem mem_standard_center_iff_scalar (Q : StandardSpecialUnitary) :
     Q ∈ Subgroup.center StandardSpecialUnitary ↔
       ∃ c : ℂ, c ^ 3 = 1 ∧ Q.val = c • (1 : Mat) := by
@@ -80,7 +80,7 @@ theorem mem_standard_center_iff_scalar (Q : StandardSpecialUnitary) :
     rw [hscalar]
     simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one]
 
-/-- The existing cyclic-scalar relation is the actual group-center coset relation.
+/-- The existing relation by scalar cube roots of unity is the actual group-center coset relation.
 The same scalar c occurs in Q'=cQ and Q⁻¹Q'=cI; its cube remains one. -/
 theorem standard_center_relation_iff (Q Q' : SpecialUnitaryParameter) :
     QuotientGroup.leftRel (Subgroup.center StandardSpecialUnitary)

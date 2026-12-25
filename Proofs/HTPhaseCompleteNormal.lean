@@ -11,12 +11,14 @@ public import NativeSliceNormalSplitting
 At an arbitrary unit phase `ξ`:
 
 * `normalProjXi ξ hξ` is the actual projection of `Cfg` onto `normalC ξ` along the actual orbit tangent
-  `orbitC ξ` (the same construction as the fixed-seed `normalProjection`, now at `ξ`); it is the normal component
-  of the inverse slice differential, so it is the strict derivative of `sliceRep ξ hξ` at `literalCfg ξ`.
-* `familyDirection ξ hξ : Blocks →L[ℝ] Cfg` sends a Book block vector `z` to the sum over anchors `H` of the
-  actual A5 family derivative `preDer ξ hξ H (X, X, 0)` with `X = axisParameters H (z H)` (the accepted Book axis
-  parameters; `X = Y` is simultaneous hidden conjugation, `preVar_same_conjugation`). `phaseV = pack ∘ familyDirection`
-  is the packed real direction in `Fin 1053 → ℝ`.
+  `orbitC ξ` (the construction of `normalProjection` at the base parameter ξ_*, now at `ξ`); it is
+  the normal component of the inverse slice differential, so it is the strict derivative of
+  `sliceRep ξ hξ` at `literalCfg ξ`.
+* `familyDirection ξ hξ : Blocks →L[ℝ] Cfg` sends a Book block vector `z` to the sum over the
+  quartets, indexed by `H`, of the family derivative `preDer ξ hξ H (X, X, 0)` (`A5Defs`) with
+  `X = axisParameters H (z H)` (the Book axis parameters; `X = Y` is simultaneous conjugation of the
+  hidden component `B` of the pair `(a, B)`, `preVar_same_conjugation`).
+  `phaseV = pack ∘ familyDirection` is the packed real direction in `Fin 1053 → ℝ`.
 * Each Book axis is, after the actual normal projection, exactly the actual slice-family derivative
   `sliceFamDer ξ hξ H (axisParameters H u, 0)` (`projBook_axis`), with no data computation.
 
@@ -87,7 +89,8 @@ theorem sliceRep_hasStrictFDerivAt_normalProjXi (ξ : Fin 4 → ℂ) (hξ : IsUn
     (F := ↥derC × ↥(normalC ξ)) (G := ↥(normalC ξ)) (literalCfg ξ)
     (hasStrictFDerivAt_snd (𝕜 := ℝ) (E := ↥derC) (F := ↥(normalC ξ))) hi
 
-/-- The actual slice-family derivative is `Πξ` of the actual raw-family derivative. -/
+/-- The actual slice-family derivative is `Πξ` of the derivative of the raw family, that is, of the
+family before projection to the slice. -/
 theorem sliceFamDer_eq {ξ : Fin 4 → ℂ} (hξ : IsUnitPhase ξ) (H : Fin 4) :
     sliceFamDer ξ hξ H = (normalProjXi ξ hξ).comp ((preDer ξ hξ H).comp rootFamilyEmbed) := by
   have hpre : HasStrictFDerivAt (fun p : SliceParam => preMap ξ hξ H (rootFamilyEmbed p))
@@ -149,7 +152,8 @@ theorem projSimFam_eq_left {ξ : Fin 4 → ℂ} (hξ : IsUnitPhase ξ) (H : Fin 
     show (X, X, (0 : Fin 2 → ℝ)) = (X, 0, 0) + (0, X, 0) by simp, map_add, map_add, hright,
     add_zero]
 
-/-- The actual A5 raw-kernel characterization makes each projected family injective (every unit phase). -/
+/-- The kernel of `rawDer` (`rawDer_eq_zero_iff`) makes each projected family injective (every unit
+phase). -/
 theorem projSimFam_injective {ξ : Fin 4 → ℂ} (hξ : IsUnitPhase ξ) (H : Fin 4) :
     Function.Injective (projSimFam ξ hξ H) := by
   refine (injective_iff_map_eq_zero _).2 ?_
@@ -166,7 +170,7 @@ theorem projSimFam_injective {ξ : Fin 4 → ℂ} (hξ : IsUnitPhase ξ) (H : Fi
 
 /-! ## 3. The Book axis parameters as a real-linear map, and the phase direction -/
 
-/-- The accepted Book axis parameters `axisParameters H`, as a real-linear map. -/
+/-- The Book axis parameters `axisParameters H`, as a real-linear map. -/
 def axisLinear (H : Fin 4) : Triple →ₗ[ℝ] (Fin 8 → ℝ) where
   toFun := axisParameters H
   map_add' u v := by
@@ -186,8 +190,8 @@ theorem axisLin_injective (H : Fin 4) : Function.Injective (axisLin H) := by
   rw [← axisInverse_axisParameters H u, ← axisInverse_axisParameters H v]
   exact congrArg (axisInverse H) h
 
-/-- **The phase-native Book direction (ambient).** Sum over anchors of the actual A5 family derivative
-at the accepted Book axis parameters. -/
+/-- **The phase-native Book direction (ambient).** Sum over the quartets of the family derivative
+at the Book axis parameters. -/
 def familyDirection (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) : Blocks →L[ℝ] Cfg :=
   ∑ H : Fin 4, ((preDer ξ hξ H).comp simultaneousParameters).comp
     ((axisLin H).comp (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 4 => Triple) H))
@@ -245,7 +249,8 @@ theorem projBook_axis {ξ : Fin 4 → ℂ} (hξ : IsUnitPhase ξ) (H : Fin 4) (u
   rw [projBook_coe, unpack_phaseV, familyDirection_single, ← projSimFam_apply,
     projSimFam_eq_left]
 
-/-- Per-anchor injectivity of the projected Book axes, at every unit phase (resonant included). -/
+/-- For each quartet, injectivity of the projected Book axis, at every unit phase (resonant
+included). -/
 theorem projBook_axis_injective {ξ : Fin 4 → ℂ} (hξ : IsUnitPhase ξ) (H : Fin 4) :
     Function.Injective fun u : Triple => projBook ξ hξ (Pi.single H u) := by
   intro u v h

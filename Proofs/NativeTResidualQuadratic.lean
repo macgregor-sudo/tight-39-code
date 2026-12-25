@@ -6,9 +6,9 @@ public import NativeHResidualQuadratic
 @[expose] public section
 
 /-! The literal twelve T covectors applied to the actual original residual.
-The constant and linear terms vanish at the literal Book base. The remaining
-quadratic evaluator is faithfully restricted through the unchanged realV map;
-its equality with Book T is exposed as the remaining finite comparison. -/
+The constant and linear terms vanish at the base configuration `bookBase`. The quadratic
+evaluator is restricted through `realV`, the tangent map from the 24 real coordinates; its
+equality with the paper's map T is proved as `native_T_blocks_eq` in HTRouteKron. -/
 set_option Elab.async false
 set_option maxRecDepth 8192
 set_option autoImplicit false
@@ -93,14 +93,14 @@ theorem homogeneousT_sparse (i : Fin 4) (a : Fin 3) (x : Fin 1053 → ℂ) :
       ((entries i a).map fun e => e.2 * quadraticPartValue (1/2 : ℂ) e.1 x).sum :=
   weightT_dense_sparse i a _
 
-/-- Reproduction is still the comparison with the independently defined Book T. -/
+/-- Reproduction amounts to the comparison with the independently defined map T. -/
 theorem reproduction_iff_homogeneous (z : BookHT.Blocks) :
     residualT (Option2.NativeStress.originalF (bookBase+realV z)) = BookHT.T z ↔
       nativeTQuadraticAlongRealV z = BookHT.T z := by
   rw [native_T_quadratic_variation]
 
-/-- The exact remaining component comparison uses the accepted table selector;
-this equivalence does not prove the comparison itself. -/
+/-- The exact component comparison uses the table selector `tIndex`; this equivalence does not
+prove the comparison itself, which is `native_T_reproduction` in HTRouteKron. -/
 theorem reproduction_component_iff_selected_quadric
     (z : BookHT.Blocks) (i : Fin 4) (a : Fin 3) :
     residualT (Option2.NativeStress.originalF (bookBase+realV z)) i a = BookHT.T z i a ↔

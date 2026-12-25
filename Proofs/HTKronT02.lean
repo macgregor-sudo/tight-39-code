@@ -5,12 +5,12 @@ public import HTKronLists
 @[expose] public section
 
 /-!
-# T component (0, 2): Kronecker evaluation in four row blocks (ENGINE, first-party)
+# T component (0, 2): Kronecker evaluation in four row blocks (first-party)
 
-The original 481 rows are split at row-type boundaries: idempotency rows [0,115) and
-[115,349) (the latter with all frame-sum rows), pairing rows [349,415) and
-[415,481). Each block value is a literal proposed by an exact replica and re-checked by the
-kernel from the original data; their sum is checked against the Book value.
+The 481 rows are split into four blocks: idempotency rows [0,115); the remaining idempotency
+rows with all frame-sum rows [115,349); pair-overlap rows [349,415) and [415,481). Each block
+value is a literal computed beforehand in exact arithmetic and checked by the kernel from the
+original data; their sum is checked against the value of the paper's map `T` (`tBookValue 0 2`).
 -/
 
 set_option autoImplicit false

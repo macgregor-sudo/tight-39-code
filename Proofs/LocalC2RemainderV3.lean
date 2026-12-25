@@ -13,7 +13,7 @@ public import Mathlib.Tactic.NormNum
 # Relative quadratic Taylor remainder with a common parameter
 
 Dependency pin: Lean 4.35.0-rc2 and Mathlib
-065356127b1dc0016f66b7283ce0ce2c4055aa55. No LocalC1 prototype dependency.
+065356127b1dc0016f66b7283ce0ce2c4055aa55.
 
 The Hessian, its symmetry, and the uniform two-point derivative estimate are
 derived from the actual C² map. Common-locus value and transverse-derivative

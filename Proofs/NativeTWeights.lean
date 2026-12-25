@@ -18,10 +18,10 @@ public import OriginalFAnalyticDerivativeV2
 
 @[expose] public section
 
-/-! The twelve literal Book T representatives on all original2184 rows.
-The accepted Dictionary.tIndex determines the order; T has no H sign/conjugation.
-Sparse evaluation, exact Q12 interpretation and real continuous covectors are
-reused from their accepted generic owners. No H anchor support is asserted. -/
+/-! The twelve covectors for the components of the paper's map T, on all 2184 rows of F.
+Dictionary.tIndex determines the order; T has none of the signs/conjugations of H.
+Sparse evaluation, exact interpretation of Q12 (the field ℚ(i, √3)) and real continuous covectors
+are reused from their generic modules. No support on a quartet is asserted. -/
 set_option Elab.async false
 noncomputable section
 namespace Option2.NativeStress.NativeT

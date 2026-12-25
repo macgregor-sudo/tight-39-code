@@ -8,7 +8,7 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 @[expose] public section
 
 /-!
-# Explicit analytic compensations: the literal phase family lies in every raw family (piece COMP)
+# Explicit analytic compensations: the literal phase family lies in every raw family
 
 For each anchor, A3's binding at `ξ = ξ₀ · e^{iθ}` writes `P(ξ)` as the transport of
 `stdAnchored (u(ξ) std u(ξ)ᴴ) (c • L(ξ) E(d_H(ξ)) R(ξ))`. With `v = u(ξ) u(ξ₀)⁻¹` (diagonal unitary)
@@ -17,7 +17,7 @@ the native automorphism `anchorΨinv H ∘ titsTwoSided v v ∘ anchorΨ H` move
 `g = λ⁻¹ vᴴ L(ξ) L(ξ₀)⁻¹`, `hᴴ = λ R(ξ₀)⁻¹ R(ξ) v`, `λ³ = det (vᴴ L(ξ) L(ξ₀)⁻¹)`. All these matrices are
 diagonal (or monomial) unitaries whose entries are `e^{i ℓ(θ)}` with `ℓ` integer-linear in `θ`, so
 `g = suExp (cartanCoord β(θ))` exactly, with `λ = e^{i (Σℓ)/3}`; the right factor `h` is absorbed by
-the accepted right action `nativeRightMultiply hᴴ` (which fixes the quartet), and
+the right action `nativeRightMultiply hᴴ` (which fixes the quartet), and
 `d_H(ξ) = torusPhase d_H(ξ₀) (e(θ))` with `e` linear. The compensating group element is analytic,
 lies in `autC` and is `1` at `θ = 0`.
 -/
@@ -586,12 +586,14 @@ theorem comp_anchor2 {ξ₀ : Fin 4 → ℂ} (hξ₀ : IsUnitPhase ξ₀) :
 
 /-- The compensation, anchor by anchor (`comp_anchor0` … `comp_anchor3`): with `t_a = θ_a / 3` and
 `F_a = e^{i t_a}`, the quartet transport `v`, the hidden right factor `w`, the Cartan element `g`
-(`β` in `t`-units) and the torus angles `e` (in `t`-units) are
+(`β` in `t`-units) and the torus angles `e` are
 
-* anchor 0: `v = 1`, `g = w⁻¹ = diag(F₂²F₃, F₂⁻¹F₃⁻², F₂⁻¹F₃)`, `e = (θ₀+θ₁−θ₂, −θ₀−θ₃)`;
-* anchor 1: `v = 1`, `g = diag(F₀⁻²F₁⁻¹, F₀F₁², F₀F₁⁻¹)`, `e = (θ₀+θ₂+θ₃, θ₁−θ₂)`;
-* anchor 2: `v = diag(1, F₀³, F₁⁻³)`, `g = diag(F₀F₁⁻¹F₂²F₃, F₀⁻²F₁⁻¹F₂⁻¹F₃⁻², F₀F₁²F₂⁻¹F₃)`,
-  `e = (θ₂+θ₃, −θ₂)`;
+* anchor 0: `v = 1`, `w = diag(F₂⁻¹F₃, F₂⁻¹F₃⁻², F₂²F₃)`, `g = diag(F₂²F₃, F₂⁻¹F₃⁻², F₂⁻¹F₃)`,
+  `e = (θ₀+θ₁−θ₂, −θ₀−θ₃)`;
+* anchor 1: `v = 1`, `w = diag(F₀F₁⁻¹, F₀F₁², F₀⁻²F₁⁻¹)`, `g = diag(F₀⁻²F₁⁻¹, F₀F₁², F₀F₁⁻¹)`,
+  `e = (θ₀+θ₂+θ₃, θ₁−θ₂)`;
+* anchor 2: `v = diag(1, F₀³, F₁⁻³)`, `w = diag(F₀F₁⁻¹F₂²F₃, F₀F₁⁻¹F₂⁻¹F₃, F₀F₁⁻¹F₂⁻¹F₃⁻²)`,
+  `g = diag(F₀F₁⁻¹F₂²F₃, F₀⁻²F₁⁻¹F₂⁻¹F₃⁻², F₀F₁²F₂⁻¹F₃)`, `e = (θ₂+θ₃, −θ₂)`;
 * anchor 3: `v = diag(1, F₂⁻³, F₃³)`, `g = diag(F₂⁻¹F₃, F₂²F₃, F₂⁻¹F₃⁻²)`, `w = F₂⁻¹F₃ · 1`,
   `e = (−θ₀, −θ₁)`;
 

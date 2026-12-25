@@ -8,7 +8,7 @@ public import Mathlib.RingTheory.LocalRing.Length
 /-!
 # Exact module lengths of actual convergent-germ jets
 
-First-party composition, 2026-10-23. The accepted complex-algebra residue
+First-party composition. The complex-algebra residue
 identification makes restriction of scalars preserve length. Noetherianity,
 branch existence, and a general Taylor interface are not premises.
 
@@ -19,7 +19,7 @@ Mathlib/RingTheory/Length.lean, Andrew Yang; Module.Finite.equiv,
 Mathlib/RingTheory/Finiteness/Basic.lean, Johan Commelin.
 https://github.com/leanprover-community/mathlib4 at
 065356127b1dc0016f66b7283ce0ce2c4055aa55, Apache-2.0.
-Thank you to these authors and the accepted germ and polynomial contributors.
+Thank you to these authors and the germ and polynomial contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke, 1676.
 -/

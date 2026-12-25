@@ -14,11 +14,11 @@ open CKM.NativeFirstOrder
 
 -- Explicit derivative types avoid inference expansion; the completed native
 -- covariance term still exceeds the default200000 elaboration heartbeats.
--- The external60-second/M3584 check remains unchanged.
+-- Raised heartbeat limit for this file. The external 60-second/M3584 check remains unchanged.
 set_option maxHeartbeats 1000000
 
-/-- The genuine off-shell covariance differentiated along the accepted group
-chart. The derivative of rowAction is used, never a false linearity in A. -/
+/-- The covariance at every configuration, whether or not it solves the equations, differentiated
+along the group chart. The derivative of rowAction is used, never a false linearity in A. -/
 theorem infinitesimal_covariance (D : derC) (x : Cfg) :
     (fderiv ℝ originalF x) (actC (D : CEnd) x) =
       ((fderiv ℝ (fun A : derC => rowAction (groupChart A)) 0) D) (originalF x) := by

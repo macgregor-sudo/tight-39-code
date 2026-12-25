@@ -13,7 +13,7 @@ On det(Q).re > 0, the equations Q†Q = I and
 Im(det Q) = 0 are exactly membership in mathlib's existing special-unitary
 group on the original cyclic Index. No manifold or rank assumption is added.
 First-party composition of existing determinant, topology and analytic APIs;
-no upstream proof body or generated private name is used. Imported owners
+no upstream proof body or generated private name is used. Imported modules
 retain their notices and provenance. Thanks to the Lean, mathlib and project
 contributors. “If I have seen further it is by standing on the sholders of
 Giants.” — Isaac Newton, 1676.
@@ -72,7 +72,7 @@ theorem mem_specialUnitary_iff_residual_eq_zero (Q : Mat)
   rw [mem_specialUnitary_iff_constraints_of_pos_det_re Q hQ]
   simp [specialUnitaryLocalResidual, Prod.ext_iff, sub_eq_zero]
 
-/-- Actual neighborhood equivalence at the identity in the unchanged matrix topology. -/
+/-- Near the identity, a matrix is special unitary exactly when the residual vanishes. -/
 theorem eventually_mem_specialUnitary_iff_residual_eq_zero :
     ∀ᶠ Q : Mat in 𝓝 1,
       Q ∈ Matrix.specialUnitaryGroup Index ℂ ↔ specialUnitaryLocalResidual Q = 0 := by

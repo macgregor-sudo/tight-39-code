@@ -8,10 +8,10 @@ public import NativeExactCKMCrossSectors
 @[expose] public section
 
 /-!
-Every original scalar cross equation between distinct hidden frames4..12.
-Each of the two labels belongs to exactly one of the existing three sectors
-4+s,7+s,10+s, with s:Fin3. Six increasing sector cases invoke the existing
-same-sector or cross-sector equation; three reversed cases contradict the
+Every scalar cross equation between distinct frames 4..12, those outside quartet 0.
+Each of the two labels belongs to exactly one of the lobes 1, 2, 3, with frames
+4+s,7+s,10+s, with s:Fin3. Six increasing lobe cases invoke the existing
+same-lobe or cross-lobe equation; three reversed cases contradict the
 original strict frame order. No native or phase calculation is repeated.
 
 The point is the unchanged raw CKM pointCoordinates, with its original
@@ -27,7 +27,8 @@ https://github.com/macgregor-sudo/compact-albert-recognition at
 065356127b1dc0016f66b7283ce0ce2c4055aa55, Lean4.35.0-rc2.
 Thanks to their contributors and the original CKM construction.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac
-Newton, letter to Robert Hooke,1676. No release license is selected here.
+Newton, letter to Robert Hooke,1676.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 noncomputable section
@@ -71,7 +72,7 @@ private theorem hidden_frame_cases (i : Fin 13) (hi : 4 ≤ i.val) :
       change i.val = 10 + (i.val - 10)
       omega
 
-/-- All324 original values for strict hidden-frame pairs4≤i<j≤12. -/
+/-- All324 original values for frame pairs 4≤i<j≤12, both outside quartet 0. -/
 theorem hidden_cross_value_zero (fg : Pair 13) (hhidden : 4 ≤ fg.val.1.val)
     (a b : PhaseIndex) :
     valueRow (1/2 : ℝ) (1/3 : ℝ) pointCoordinates
@@ -120,7 +121,7 @@ theorem hidden_cross_eval_zero (fg : Pair 13) (hhidden : 4 ≤ fg.val.1.val)
   rw [gRow_eval]
   exact hidden_cross_value_zero fg hhidden a b
 
-/-- Every identical original evaluation rejects the changed value1. -/
+/-- In particular the value is not 1 (a sanity check). -/
 theorem hidden_cross_changed_value_control (fg : Pair 13)
     (hhidden : 4 ≤ fg.val.1.val) (a b : PhaseIndex) :
     MvPolynomial.eval pointCoordinates

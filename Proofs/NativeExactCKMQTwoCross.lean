@@ -9,23 +9,24 @@ public import NativeExactCKMABFrames
 All original cross equations between the three actual A/B frames7,8,9.
 The existing q2 matrices have a common three-entry support. Their complex
 trace pairing is1+character(s-u)+character(u-s), hence zero for distinct
-frame labels. Outcome phases preserve that complex zero. The accepted
+frame labels. The cube roots of unity of the outcomes preserve that zero. The
 actual point binder and native overlap theorem then supply every original
 cross-row value, with its original constant subtraction and same point.
 
 There are no native coordinate expansions by outcome pair and no supplied
 frame, norm, gauge or row-zero premises. The q2 frame labels, point family,
 reverse central outcome order and coefficient values remain in their
-accepted owners. Only the increasing original frame-pair index is named here.
+modules. Only the increasing original frame-pair index is named here.
 
-First-party elementary matrix/character algebra and accepted native theorem
+First-party elementary matrix/character algebra and native theorem
 composition, with no novelty claim or copied proof body. Inherited native
 Apache-2.0 provenance remains in THIRD_PARTY_NOTICES.md#native-albert-code and imports,
 https://github.com/macgregor-sudo/compact-albert-recognition at
 40d3b344180d9ddb78aaa2876873377c1e631515. Lean4.35.0-rc2; mathlib
 065356127b1dc0016f66b7283ce0ce2c4055aa55. Thanks to their contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac
-Newton, letter to Robert Hooke,1676. No release license is selected here.
+Newton, letter to Robert Hooke,1676.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 noncomputable section
@@ -178,7 +179,7 @@ theorem qTwo_cross_eval_zero (s u : Fin 3) (hsu : s < u) (a b : PhaseIndex) :
   rw [gRow_eval]
   exact qTwo_cross_value_zero s u hsu a b
 
-/-- The identical original evaluations reject the changed value1. -/
+/-- In particular the value is not 1 (a sanity check). -/
 theorem qTwo_cross_changed_value_control (s u : Fin 3) (hsu : s < u)
     (a b : PhaseIndex) :
     MvPolynomial.eval pointCoordinates
@@ -187,7 +188,7 @@ theorem qTwo_cross_changed_value_control (s u : Fin 3) (hsu : s < u)
   rw [qTwo_cross_eval_zero]
   exact zero_ne_one
 
-/-- First previously unproved frame-pair representative: frames7/9, outcomes0/0. -/
+/-- Equation 3033 of G: frames 7 and 9, outcomes 0 and 0. -/
 theorem original_g3033_representative :
     MvPolynomial.eval pointCoordinates
       (NativePolynomial.ConfigurationResiduals.gRow
@@ -200,7 +201,7 @@ theorem original_g3033_representative :
   rw [← hn]
   exact qTwo_cross_eval_zero 0 2 (by decide) 0 0
 
-/-- Second new strict frame pair: frames8/9, outcomes0/0. -/
+/-- Equation 3069 of G: frames 8 and 9, outcomes 0 and 0. -/
 theorem original_g3069_representative :
     MvPolynomial.eval pointCoordinates
       (NativePolynomial.ConfigurationResiduals.gRow
@@ -213,7 +214,7 @@ theorem original_g3069_representative :
   rw [← hn]
   exact qTwo_cross_eval_zero 1 2 (by decide) 0 0
 
-/-- The old frame7/8 outcome-zero equation follows from the uniform matrix proof. -/
+/-- Equation 3024 of G: frames 7 and 8, outcomes 0 and 0. -/
 theorem original_g3024_regression :
     MvPolynomial.eval pointCoordinates
       (NativePolynomial.ConfigurationResiduals.gRow

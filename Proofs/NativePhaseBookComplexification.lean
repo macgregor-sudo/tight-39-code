@@ -14,8 +14,8 @@ open CKM.NativeFirstOrder CKM.NativeGroupSlice CKM.NativeFourFamily
 open NativePolynomial Matrix
 open BookHT.NativeNormalKernelBridge (unpackNative)
 
-/-- Only the common factor uses a noncanonical real basis. The Book24 factor
-always uses the explicit actual-entry real/imaginary convention. -/
+/-- Only the factor of 52 orbit and 4 common directions uses a noncanonical real basis. The 24
+transverse coordinates always use the explicit actual-entry real/imaginary convention. -/
 def commonRealEquiv {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ) :
     Common ξ ≃ₗ[ℝ] (Fin 56 → ℝ) :=
   LinearEquiv.ofFinrankEq _ _ (by rw [finrank_common hξ,Module.finrank_pi,Fintype.card_fin])
@@ -48,16 +48,16 @@ theorem nativeKernelCast_val (ξ : Fin 4 → ℂ)
     (v : LinearMap.ker (complexMatrix (realJ ξ)).mulVecLin) :
     (nativeKernelCast ξ v).val = v.val := kernelEquivOfMatrixEq_val _ _
 
-/-- The actual1053×80 REAL raw tangent matrix. Common56/Book24 columns are
-kept separate by CoordinateIndex; Book columns are actual re/im directions. -/
+/-- The actual 1053×80 real raw tangent matrix (before projection to the slice). CoordinateIndex
+separates the 56 orbit and common columns from the 24 transverse ones, actual re/im directions. -/
 def nativeRealMatrix {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ) : Matrix (Fin 1053) CoordinateIndex ℝ :=
   LinearMap.toMatrix' (kernelAmbient (realJ ξ) (nativeRealCoordinates hξ))
 
 def nativeComplexMatrix {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ) : Matrix (Fin 1053) CoordinateIndex ℂ :=
   complexMatrix (nativeRealMatrix hξ)
 
-/-- The actual complex native kernel, in common56 plus REAL-Book24 coordinates.
-Complex linearity belongs to the extended real matrix, never to Vxi or Blocks. -/
+/-- The actual complex native kernel, in the 56 plus 24 real coordinates.
+Complex linearity belongs to the extended real matrix, never to the real tangent map `Vxi`. -/
 def nativeBookComplexEquiv {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ) :
     (CoordinateIndex → ℂ) ≃ₗ[ℂ] LinearMap.ker (nativeJ ξ).mulVecLin :=
   (complexKernelEquiv (realJ ξ) (nativeRealCoordinates hξ)).trans (nativeKernelCast ξ)
@@ -94,7 +94,7 @@ theorem complexKernelEquiv_ofReal {m n κ : Type*} [Fintype n] [Fintype κ] [Dec
   simp only [nativeRealCoordinates,LinearEquiv.trans_apply,LinearEquiv.apply_symm_apply]
   rfl
 
-/-- On actual real Book coordinates this is precisely the incoming raw native
+/-- On actual real coordinates this is precisely the incoming raw native
 map o+c+unpackNative(Vxi z), with no projection or conjugation change. -/
 theorem nativeBookComplexEquiv_real_model {ξ : Fin 4 → ℂ} (hξ : IsGoodPhase ξ)
     (o : orbitC ξ) (c : fixQK ξ) (z : Blocks) :

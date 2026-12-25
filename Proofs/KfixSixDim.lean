@@ -5,7 +5,7 @@ public import KfixSix
 @[expose] public section
 
 /-!
-# KFIX helper: the hidden `R1`-fixed first-order space has dimension six at every unit phase
+# The hidden `R1`-fixed first-order space has dimension six at every unit phase
 -/
 
 noncomputable section

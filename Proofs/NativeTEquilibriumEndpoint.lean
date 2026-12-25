@@ -18,8 +18,8 @@ public import BookNativeBaseBinding
 
 @[expose] public section
 
-/-! Exact fixed-base equilibrium of the twelve supplied Book T representatives.
-Every original ambient column is checked; no H anchor-support assumption,
+/-! Exact fixed-base equilibrium of the twelve covectors for the components of the paper's map T.
+Every original ambient column is checked; no assumption of support on a quartet,
 quadratic reproduction, tangent restriction or phase extrapolation is used. -/
 set_option Elab.async false
 noncomputable section
@@ -61,7 +61,7 @@ theorem pointCoordinates_t_equilibrium (i : Fin 4) (a : Fin 3) (c : Fin 1053) :
   rw [hc] at h
   rw [h, map_zero]
 
-/-- Literal Book D1 base, unchanged original F normalization and row numbering. -/
+/-- At the base configuration `bookBase`, unchanged original F normalization and row numbering. -/
 theorem book_t_equilibrium (i : Fin 4) (a : Fin 3) (c : Fin 1053) :
     ∑ r : Fin 2184, weightT i a r *
       equationLinearMatrix (translatedRow (fun v => (bookBase v : ℂ))) r c = 0 := by
@@ -75,7 +75,7 @@ theorem originalSeed_t_equilibrium (i : Fin 4) (a : Fin 3) (c : Fin 1053) :
   exact book_t_equilibrium i a c
 
 /-- The actual continuous real-linear T covector annihilates the actual packed
-original-F derivative on all ambient directions at the literal Book base. -/
+original-F derivative on all ambient directions at the base configuration `bookBase`. -/
 theorem stressCovector_at_bookBase (i : Fin 4) (a : Fin 3) :
     (AnalyticDerivative.stressCovector (weightT i a)).comp
       (fderiv ℝ Option2.NativeStress.originalF bookBase) = 0 :=

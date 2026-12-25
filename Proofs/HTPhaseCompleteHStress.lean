@@ -8,15 +8,16 @@ public import NativeHFixedBaseConsumer
 /-!
 # Transported H covectors: equilibrium at EVERY unit phase (first-party)
 
-1. Row covariance: for a native automorphism `g` (`TitsS.IsAut`) applied to every state,
+1. Row covariance: for a native automorphism `g` (`TitsS.IsAut`) applied to all 39 points,
    `F(g·C) = ρ_g F(C)`, with `ρ_g` acting by `g` on each idempotency and frame-sum 27-block and as the
    identity on the trace and pair rows.
 2. The transported weights `ellRaw ξ i a := weightC i a ∘ ρ_E`, `E = d_i(U)⁻¹ = d_i(U⁻¹)`,
    `U = ξ / exactPhases`: `Σ_r ellRaw_r y_r = Σ_q weightC_q (ρ_E y)_q` (`ellRaw_contract`).
-3. Equilibrium for every unit `ξ` (resonant included): the accepted fixed-base equilibrium
-   `book_h_equilibrium`, the accepted anchor support `hasAnchorSupport` and the accepted quadratic line
-   identity `contractedF_line_eq_quadratic_at_anchor`, applied after the covariance, with the anchor
-   matching `cartan_inv_anchor` (12 quartet states only) and the accepted literal bridge `phi_bridge`.
+3. Equilibrium (the weights are stresses, in the paper's term) for every unit `ξ`, resonant
+   included: the equilibrium `book_h_equilibrium` at the base parameter, the support on the points
+   of quartet `i` (`hasAnchorSupport`) and the line identity
+   `contractedF_line_eq_quadratic_at_anchor`, applied after the covariance, with `cartan_inv_anchor`
+   (those 12 points only) and `phi_bridge`.
 -/
 
 set_option autoImplicit false
@@ -169,7 +170,7 @@ noncomputable abbrev Ux (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) : Fin 4 → 
 noncomputable def ellRaw (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (i : Fin 4) (a : Fin 3) : Weights :=
   ellRawU (Ux ξ hξ) i a
 
-/-- The accepted base point, complexified. -/
+/-- The base point, complexified. -/
 noncomputable def Pbase : Ambient := fun v => ((pack (literalCfg exactPhases) v : ℝ) : ℂ)
 
 theorem eval_real_row (x : Fin 1053 → ℝ) (r : Fin 2184) :
@@ -204,7 +205,7 @@ theorem anchor_quartet (i : Fin 4) (v : Fin 1053) (hv : AnchorCoordinate i v) :
   simp only [quartetState, decide_eq_true_eq]
   omega
 
-/-- **Anchor agreement used by the transport**: `E · Pξ = P_base` on the anchors of quartet `i`. -/
+/-- **Agreement used by the transport**: `E · Pξ = P_base` on the points of quartet `i`. -/
 theorem transported_anchor (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (i : Fin 4) (v : Fin 1053)
     (hv : AnchorCoordinate i v) :
     stateAct (invCartan (Ux ξ hξ) i) (fun w => ((pack (literalCfg ξ) w : ℝ) : ℂ)) v = Pbase v := by

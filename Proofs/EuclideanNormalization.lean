@@ -7,9 +7,9 @@ public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 @[expose] public section
 
 /-! Normalization of Mathlib's actual small inductive dimension on Euclidean
-spaces and every nonempty open Euclidean subtype. The upper proof uses actual
-D2 closed sums; the lower proof uses actual dimension-lowering separators and
-Brouwer cube separation. No dimension contract remains in these endpoints.
+spaces and every nonempty open Euclidean subtype. The upper proof uses the
+countable closed-sum theorem; the lower proof uses dimension-lowering separators and
+Brouwer cube separation. No unproved hypothesis on dimension remains.
 
 -/
 noncomputable section

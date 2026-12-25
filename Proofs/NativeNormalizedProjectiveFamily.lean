@@ -7,9 +7,9 @@ public import NativeCentralArrayTopology
 @[expose] public section
 
 /-!
-The actual labelled normalized construction in canonical native upper coordinates.
+The actual labeled normalized construction in canonical native upper coordinates.
 This composes the proved standard special-unitary center quotient times two
-circles with the accepted clock-first matrix reindexing and the independently
+circles with the label map (a,b) ↦ 3a+b (clock exponent a first) and the independently
 owned native central-array coordinate embedding. 
 
 All frames use the fixed forward native central order. No new Albert topology,
@@ -29,7 +29,7 @@ open UnitaryErrorBases UnitaryErrorBases.ThreeCycleNormalized
 open QuadraticCertificate.ExactCKMConfiguration
 open NativeCentralArrayTopology
 
-/-- The accepted inverse label/matrix maps, now with their existing product topologies. -/
+/-- The inverse label/matrix maps, now with their existing product topologies. -/
 def challengeFamilyNativeArrayHomeomorph : Family ≃ₜ (Fin 9 → TitsComplexMatrix) where
   toFun := nativeArrayOfChallengeFamily
   invFun := challengeFamilyOfNativeArray
@@ -80,7 +80,7 @@ theorem nativeNormalizedProjectiveFamily_decode
       nativeCentralTriple (nativeNormalizedProjectiveArray x r) k :=
   NativePolynomial.fromUpperCoordinates_upperCoordinates _
 
-/-- The accepted clock-first label and same-direction matrix index maps are retained. -/
+/-- The label (a,b), clock exponent first, has index 3a+b; matrix indices keep their direction. -/
 theorem nativeNormalizedProjectiveArray_entries (Q : StandardSpecialUnitary)
     (z : Circle × Circle) (p : Label) (i j : Fin 3) :
     nativeNormalizedProjectiveArray (QuotientGroup.mk Q, z) (challengeLabelEquiv p) i j =
@@ -97,7 +97,7 @@ theorem nativeNormalizedProjectiveArray_zero
     exact nativeThreeCycleArray_zero Q.val (phaseOfCircles z)
       ((isSpecialUnitary_iff_mem_standard Q.val).mpr Q.property)
 
-/-- Closed embedding of the actual labelled native construction in its canonical
+/-- Closed embedding of the actual labeled native construction in its canonical
 upper-coordinate ambient. No global topology on Glennie.Albert is postulated. -/
 theorem isClosedEmbedding_nativeNormalizedProjectiveFamily :
     Topology.IsClosedEmbedding nativeNormalizedProjectiveFamily :=
@@ -105,8 +105,8 @@ theorem isClosedEmbedding_nativeNormalizedProjectiveFamily :
     (challengeFamilyNativeArrayHomeomorph.isClosedEmbedding.comp
       isClosedEmbedding_projectiveNormalizedFamily)
 
-/-- Every parameter gives actual native frames with all original first-twelve
-anchor readouts and all labelled cross-frame readouts, without a validity premise. -/
+/-- Every parameter gives actual native frames with all overlaps with the twelve
+points of the fixed quartet and all labeled cross-frame overlaps, without a validity premise. -/
 theorem nativeNormalizedProjectiveFamily_actual_nine_frames
     (x : SpecialUnitaryCenterQuotient × (Circle × Circle)) :
     ((∀ r : Fin 9, Glennie.Frame (nativeCentralTriple (nativeNormalizedProjectiveArray x r)) ∧

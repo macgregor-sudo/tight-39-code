@@ -119,7 +119,7 @@ theorem wedge_lin (a b c d : ℝ) (u v u' v' : Octonion) :
     octDot_smul_left]
   module
 
--- (integration) `wedge_self`, `wedge_swap` are taken from `A4RootSystem`.
+-- `wedge_self`, `wedge_swap` are taken from `A4RootSystem`.
 
 /-- Conjugating a bivector map by a unit plane rotation rotates its two vectors. -/
 theorem planeRot_wedge {z : Fin 4 → ℂ} (hz : ∀ r, Complex.normSq (z r) = 1) (u v : Octonion) :
@@ -133,7 +133,7 @@ theorem planeRot_neg (z : Fin 4 → ℂ) : planeRot (-z) = -planeRot z := by
   rw [LinearMap.neg_apply]
   apply Prod.ext <;> apply Quaternion.ext <;> simp [planeRot_apply] <;> ring
 
-/-- Membership in `skewEnd`, unfolded (same argument as the triality block's `mem_skewEnd_iff`,
+/-- Membership in `skewEnd`, unfolded (same argument as `mem_skewEnd_iff` in
 `NativeTrialitySkewDim.lean`, which this file does not import). -/
 theorem mem_skewEnd_iff' {T : Module.End ℝ Octonion} :
     T ∈ skewEnd ↔ ∀ x y, octDot (T x) y = -octDot x (T y) := by

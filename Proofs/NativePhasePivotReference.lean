@@ -62,7 +62,7 @@ theorem integralReferenceMinor_ne_zero : integralReferenceMinor.det ≠ 0 := by
   rw [← integralReferenceMinor_map_modP, ← reduceMod1048573.map_det, hzero, map_zero]
 
 /-- The genuine injective p-integral inclusion transfers the SAME selected
-minor to complex numbers; no Q12-to-finite-field map is invented. -/
+minor to complex numbers; no map from Q12 = ℚ(i, √3) to the finite field is invented. -/
 theorem complexReferenceMinor_ne_zero : complexReferenceMinor.det ≠ 0 := by
   intro hzero
   apply integralReferenceMinor_ne_zero

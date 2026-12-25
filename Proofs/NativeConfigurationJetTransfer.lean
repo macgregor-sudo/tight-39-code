@@ -12,8 +12,7 @@ generator ideals. Their literal submodules are equal, so the standard quotient
 equivalence keeps every polynomial representative unchanged. The translation
 point is arbitrary; no solution, terminal bound or analytic claim enters.
 
-First-party dependency NativeConfigurationTranslatedIdeal has source hash
-60e7bbf8a765481b2c0f438ef3a060bd05258262c32b9fbb394c18519742bf08.
+First-party, from NativeConfigurationTranslatedIdeal.
 Mathlib at 065356127b1dc0016f66b7283ce0ce2c4055aa55, Lean v4.35.0-rc2,
 owns Submodule.quotEquivOfEq in LinearAlgebra/Quotient/Defs.lean. Its source
 uses Apache-2.0; no upstream implementation is copied here. This is standard

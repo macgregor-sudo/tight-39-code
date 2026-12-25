@@ -11,7 +11,8 @@ public import ThreeCycleUnitaryErrorBasis
 
 `W3 ξ l = c l • (G_L * monomialFamily (anchorTriple ξ hξ 3) (σ l) * 1)` with
 `G_L = −[[0,1,0],[1,0,0],[0,0,1]]`, `σ (l₁, l₂) = (if l₁ = 2 then −l₂ else l₂, l₁)`,
-`c (0, s) = χ s`, `c (1, s) = χ (−s)`, `c (2, s) = 1`, at every unit phase.
+`c (0, s) = χ s`, `c (1, s) = χ (−s)`, `c (2, s) = 1`, at every unit phase;
+here `χ t = ω^t`.
 -/
 
 noncomputable section
@@ -119,7 +120,8 @@ theorem gaugeC3_normSq (l : Label) : Complex.normSq (gaugeC3 l) = 1 := by
   · exact normSq_chi3 _
   · exact map_one _
 
-/-- A gauge image of a unitary error basis with determinant-one members is a unitary error basis. -/
+/-- A gauge image of a unitary error basis is a unitary error basis if its members have determinant
+one. -/
 theorem isUnitaryErrorBasis_of_gauge3 (U U' : Family) (hU : IsUnitaryErrorBasis U) (L R : Mat)
     (hL : L.conjTranspose * L = 1) (hR : R * R.conjTranspose = 1) (c : Label → ℂ)
     (hc : ∀ p, Complex.normSq (c p) = 1) (σ : Label ≃ Label)

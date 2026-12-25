@@ -5,13 +5,13 @@ public import Q12Consts
 public import PointQ12Check
 
 /-!
-# P2: exact literal form of the accepted point and its complex bridge
+# The configuration `P(ξ_*)` as a table over `Q12`, and its image in `ℂ`
 
-`pointQ12 i k` reads the literal table (`Q12.lit`).
-`pointQ12_eq_shape` is ONE kernel evaluation of the ring-generic shape over
-the computable ring Q12 against the 1053 literals. `consts_bridge` is the
+`pointQ12 i k` reads the table of literals; `ξ_*` is `exactPhases` (Appendix C of the paper).
+`pointQ12_eq_shape` checks the ring-generic shape over the computable ring Q12 against the 1053
+literals by 39 kernel evaluations, one per point (PointQ12Check). `consts_bridge` is the
 only real/complex arithmetic: 15 scalar facts (1/3, Re/Im of 1, ω, ω², and
-of the four rational phases). Then `point_bridge` follows from
+of the four coordinates of `ξ_*`). Then `point_bridge` follows from
 `complex_coords` and `shape_map` with no per-point work.
 First-party composition, no borrowed text.
 -/
@@ -32,10 +32,10 @@ def pointRows : List (List Q12) :=
    point_27, point_28, point_29, point_30, point_31, point_32, point_33, point_34, point_35,
    point_36, point_37, point_38]
 
-/-- The literal exact point: point `i`, native coordinate `k`. -/
+/-- The table entry for point `i` of the configuration, coordinate `k`. -/
 def pointQ12 (i : Fin 39) (k : Fin 27) : Q12 := (pointRows.getD i.val []).getD k.val 0
 
-/-- The literal table IS the generic shape evaluated over Q12 (kernel computation). -/
+/-- Entry `k` of a list equal to `List.ofFn f` is `f k`; used for `pointQ12_eq_shape` below. -/
 theorem getD_of_ofFn {n : ℕ} (f : Fin n → Q12) (l : List Q12) (h : List.ofFn f = l)
     (k : Fin n) : l.getD k.val 0 = f k := by
   subst h; simp
@@ -120,12 +120,12 @@ theorem consts_bridge : realConsts.map Complex.ofRealHom = q12Consts.map Q12.toC
         phaseReQ, phaseImQ, exactPhases, Complex.div_re, Complex.div_im] <;>
       first | ring | norm_num | skip)
 
-/-- P2 bridge: the accepted real point's coordinates, complexified, are the literals. -/
+/-- The real coordinates of the configuration `P(ξ_*)`, complexified, are the literals. -/
 theorem point_bridge (i : Fin 39) (k : Fin 27) :
     ((upperCoordinates (nativePoint i) k : ℝ) : ℂ) = Q12.toComplex (pointQ12 i k) := by
   rw [complex_coords, consts_bridge, ← shape_map, pointQ12_eq_shape]
 
-/-- The consumer's point `P` in literal form (`finProdFinEquiv` convention: `v ↦ (v / 27, v % 27)`). -/
+/-- The complex vector of `P(ξ_*)` in literal form (`finProdFinEquiv`: `v ↦ (v / 27, v % 27)`). -/
 theorem P_literal :
     (fun v : Fin 1053 => ((pointCoordinates v : ℝ) : ℂ)) =
       fun v => Q12.toComplex (pointQ12 (v : Fin (39 * 27)).divNat (v : Fin (39 * 27)).modNat) := by

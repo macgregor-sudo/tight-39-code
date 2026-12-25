@@ -6,12 +6,12 @@ public import A5Chart
 @[expose] public section
 
 /-!
-# The simultaneous slice chart (piece SCHART)
+# The simultaneous slice chart
 
 Apply `exists_simultaneous_chart` in `E = N` (dimension 1001) with `fC = sliceCommon`
 (`Pc = ℝ⁴`), `m H = sliceFam H` (`M = ℝ⁸ × ℝ²`), `ψ` from `exists_slice_inclusion`, `U = ℝ⁶`,
-`R = ℝ⁹⁷³`. The transversality hypothesis is `dim (Σ_H Q^H) = 28 = 4 + 4·6` (`range_sliceFamDer`,
-`iSup_fixQ`, `finrank_tanN`).
+`R = ℝ⁹⁷³`. The transversality hypothesis is `dim (Σ_H Q^H) = 28 = 4 + 4·6`, with
+`Q^H = fixQ ξ₀ H` (`range_sliceFamDer`, `iSup_fixQ`, `finrank_tanN`).
 -/
 
 noncomputable section

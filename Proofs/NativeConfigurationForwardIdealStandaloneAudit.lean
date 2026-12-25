@@ -6,9 +6,9 @@ public import NativeConfigurationCrossIdealStandaloneAudit
 @[expose] public section
 
 /-!
-# The G residual ideal is contained in the F residual ideal
+# The ideal of G (`gResidual`) is contained in the ideal of F (`fResidual`)
 
-The shared idempotency and frame-sum rows are actual F generators. Together
+The idempotency and frame-sum rows, common to F and G, are F generators. Together
 with the within-product and cross-frame row lemmas, the four typed G branches
 give membership of every numbered G row. The universal property of the ideal
 span then gives the forward inclusion. Only the within branch needs 2*h=1;
@@ -33,7 +33,7 @@ open ConfigurationResidualIndices
 
 variable {R : Type*} [CommRing R]
 
-/-- The shared G idempotency branch is an actual F idempotency generator. -/
+/-- The G idempotency branch, common to F and G, is an actual F idempotency generator. -/
 theorem gId_mem_fIdeal (h t : R) (i : Fin 39) (k : Fin 27) :
     gRow h t (gNumber (gId i k)) ∈ fIdeal h t := by
   have hRow : fRow h t (fNumber (fId i k)) ∈ fIdeal h t :=
@@ -42,7 +42,7 @@ theorem gId_mem_fIdeal (h t : R) (i : Fin 39) (k : Fin 27) :
   rw [gRow_id]
   exact hRow
 
-/-- The shared G frame-sum branch is an actual F frame-sum generator. -/
+/-- The G frame-sum branch, common to F and G, is an actual F frame-sum generator. -/
 theorem gSum_mem_fIdeal (h t : R) (f : Fin 13) (k : Fin 27) :
     gRow h t (gNumber (gSum f k)) ∈ fIdeal h t := by
   have hRow : fRow h t (fNumber (fSum f k)) ∈ fIdeal h t :=

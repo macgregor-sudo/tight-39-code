@@ -6,11 +6,11 @@ public import A3Family
 @[expose] public section
 
 /-!
-# A7: the bound is attained by the accepted literal code 
+# A7: the bound is attained by the literal code
 
 The known construction is Cohn–Kumar–Minton, arXiv:1308.3188v4, §8.2, Theorem 8.3 (p. 49).
 
-Uses only the accepted A3 interfaces: `CKM.NativeFirstOrder.literal_frame` (each of the thirteen
+Uses only the A3 interfaces: `CKM.NativeFirstOrder.literal_frame` (each of the thirteen
 literal frames is a `Glennie.Frame`, hence purity) and `literalCfg_originalEquations` (its `pair`
 field, with `CoordinateMaps.coordinatePairing_upperCoordinates_eq_native_trace`, gives distinct
 overlaps `0` in a frame and `1/3` across frames), at any unit phase.

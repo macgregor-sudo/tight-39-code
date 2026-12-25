@@ -5,11 +5,12 @@ public import ULGroup
 @[expose] public section
 
 /-!
-# The compensated stabilizer `Γξ` of the literal configuration 
+# The stabilizer `Γξ` of the literal configuration in `G × Π`
 
-`Γξ = {(g, π) ∈ G × Π | (g, π) • P = P}` with `P = literalCfg ξ`, as the actual stabilizer subgroup.
+`Γξ = {(g, π) ∈ G × Π | (g, π) • P = P}` with `P = literalCfg ξ`, as the actual stabilizer subgroup:
+the automorphisms combined with a relabeling that undoes them on `P`.
 
-* Projection `Γξ → Π` is injective, from the accepted trivial labelled stabilizer
+* Projection `Γξ → Π` is injective, from the trivial labeled stabilizer
   `actC_literalCfg_eq_iff`: if `(g, π)` and `(g', π)` fix `P` then `g'⁻¹ g` fixes `P` labelwise.
   Hence `Γξ` is finite. Its order, triviality, genericity or faithfulness on any later quotient are
   **not** asserted.
@@ -27,7 +28,7 @@ open Glennie NativePolynomial CKM.NativeFirstOrder CKM.NativeGroupSlice
 open Option2.NativeStress.AnalyticDerivative (originalF)
 open scoped Topology
 
-/-- The compensated stabilizer of the literal configuration. -/
+/-- The stabilizer of the literal configuration in `G × Π`. -/
 def stab (ξ : Fin 4 → ℂ) : Subgroup Big := MulAction.stabilizer Big (literalCfg ξ)
 
 theorem mem_stab_iff (ξ : Fin 4 → ℂ) (γ : Big) : γ ∈ stab ξ ↔ γ • literalCfg ξ = literalCfg ξ :=

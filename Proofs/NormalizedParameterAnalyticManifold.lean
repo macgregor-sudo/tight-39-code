@@ -94,7 +94,7 @@ theorem normalizedParameter_chartAt_self (p : NormalizedParameter) :
       (zero_mem_phaseExponentialLocalParam_source p.2)
     simpa only [phaseExponentialLocalParam_apply, phaseExpParam_zero] using h
 
-/-- The chosen product chart inverse has exactly the two frozen raw formulas. -/
+/-- The chosen product chart inverse has exactly the two raw formulas. -/
 theorem normalizedParameter_chart_symm_apply (p : NormalizedParameter) (x : NativeGraphParameters)
     (hx : x ∈ (@chartAt NativeGraphParameters _ NormalizedParameter _ normalizedParameterChartedSpace p).target) :
     ((@chartAt NativeGraphParameters _ NormalizedParameter _ normalizedParameterChartedSpace p).symm x).1.val = specialUnitaryGraphParam p.1 x.1 ∧

@@ -7,8 +7,8 @@ public import HilbertSamuelPolynomialMultiplicity
 @[expose] public section
 
 /-! The ordinary Hilbert--Samuel polynomial of the actual native analytic
-quotient. Polynomial existence is supplied by the selected, attributed OAI
-Hilbert--Serre port. Its exponent n is shifted to the native N+1 convention.
+quotient. Polynomial existence: HSHilbertSerre, adapted from the
+OpenAI math project. Its exponent n is shifted to the native N+1 convention.
 The proved native asymptotic then identifies degree and ordinary factorial-
 scaled leading coefficient; a limit is not used as a replacement definition.
 All intrinsic lengths are finite by native_phase_intrinsic_jet_length_lt_top. -/

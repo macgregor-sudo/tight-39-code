@@ -53,8 +53,8 @@ theorem octDot_octBasis_left_coord (j : Fin 8) (x : Octonion) :
   rw [octDot_coordinates]
   fin_cases j <;> simp [octBasis, octOfCoord, skewCoord]
 
-/-- Orthonormality of `octBasis`, re-derived here from the coordinate formula (same statement as the
-frozen `octDot_octBasis`, proved locally so this file does not depend on the skeleton's body). -/
+/-- Orthonormality of `octBasis`, derived again from the coordinate formula (same statement as
+`octDot_octBasis`), so that this file does not depend on that proof. -/
 theorem octDot_octBasis_local (i j : Fin 8) :
     octDot (octBasis i) (octBasis j) = if i = j then 1 else 0 := by
   rw [octDot_octBasis_left_coord, skewCoord_octBasis]

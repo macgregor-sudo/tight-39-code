@@ -10,12 +10,12 @@ public import GSResidual
 `sliceSet ξ = P + N(ξ)`. After shrinking, two slice points near `P` related by **any** element of
 the full compact group `G` are equal.
 
-Route (MASTER §6.8). Otherwise there are slice points `s_n, t_n → P`, `s_n ≠ t_n`, and `A_n ∈ G`
-with `A_n • s_n = t_n`. By `isCompact_autC` a subsequence `A_n → A ∈ G`; continuity gives
-`A • P = P`, so `A = 1` (`actC_literalCfg_eq_iff`). Hence eventually `A_n = groupChart D_n` with
-`D_n → 0` (`exists_groupChart_local`, continuity of the analytic inverse chart), and
-`slicePH (D_n, s_n - P) = t_n = slicePH (0, t_n - P)` with both points in the source; injectivity
-on the source gives `s_n = t_n`, a contradiction.
+Route (the paper's Lemma "The slice", proof in Appendix A). Otherwise there are slice points
+`s_n, t_n → P`, `s_n ≠ t_n`, and `A_n ∈ G` with `A_n • s_n = t_n`. By `isCompact_autC` a subsequence
+`A_n → A ∈ G`; continuity gives `A • P = P`, so `A = 1` (`actC_literalCfg_eq_iff`). Hence eventually
+`A_n = groupChart D_n` with `D_n → 0` (`exists_groupChart_local`, continuity of the analytic inverse
+chart), and `slicePH (D_n, s_n - P) = t_n = slicePH (0, t_n - P)` with both points in the source;
+injectivity on the source gives `s_n = t_n`, a contradiction.
 -/
 
 noncomputable section

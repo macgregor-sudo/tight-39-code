@@ -9,8 +9,8 @@ public import OriginalFAnchorRowSupport
 Actual row-incidence and ambient support for every delivered native H list.
 The row-support theorem is used with its original finite support sets.
 All 1053 variables and all 2184 literal original half/third rows are retained.
-No coefficient cancellation, anchor-column equilibrium, H-to-q, T, phase
-continuation, local exhaustion or residual-distance estimate is proved here.
+No coefficient cancellation, equilibrium, continuation in the parameter,
+local exhaustion or residual-distance estimate is proved here.
 -/
 
 noncomputable section
@@ -109,7 +109,7 @@ theorem hEntries_rows_nodup (i : Fin 4) (a : Fin 3) :
   have h := (rawLabels_nodup i a).map fNumber.injective
   simpa only [hEntries, List.map_map, Function.comp_def] using h
 
-/-- Each actual emitted row belongs to the specified anchor, by typed incidence. -/
+/-- Each row in the list of h_{ia} involves only points of quartet i, by typed incidence. -/
 theorem hEntries_rows (i : Fin 4) (a : Fin 3) (e : Fin 2184 × Complex)
     (he : e ∈ hEntries i a) : RowUsesAnchor i e.1 := by
   obtain ⟨t,ht,rfl⟩ := List.mem_map.mp he
@@ -133,7 +133,7 @@ private theorem sparseWeight_uses (es : List (Fin 2184 × Complex)) (i : Fin 4)
     exact hnr (heq ▸ h e he)
   simp only [hne, ↓reduceIte]
 
-/-- The actual twelve complex covectors satisfy the predecessor's incidence premise. -/
+/-- The twelve covectors h_{ia} satisfy the incidence hypothesis `WeightsUseAnchor`. -/
 theorem weightsUseAnchor (i : Fin 4) (a : Fin 3) :
     WeightsUseAnchor (weightC i a) i :=
   sparseWeight_uses (hEntries i a) i (hEntries_rows i a)

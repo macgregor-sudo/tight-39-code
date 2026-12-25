@@ -10,7 +10,7 @@ public import NativeConfigurationMixedCoefficients
 The finite scalar formulas are derived from the existing gRow and its
 canonical numbering. They retain all original linear and constant terms.
 This generic semantic connection is intended for later full point-solution
-checking; no frozen point value, nonzero support or solution premise is
+checking; no point value, nonzero support or solution premise is
 assumed or asserted. Products, pairings, units, variables and row labels
 are the existing imported definitions.
 

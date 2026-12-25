@@ -14,7 +14,7 @@ and tangent, plus the actual linear residual: minus the tangent for
 idempotency, the sum of frame tangents for frame sums, and zero for the
 other rows. Both product orders are retained for within/cross rows.
 
-This is a generic polynomial theorem, without frozen point, tangent or
+This is a generic polynomial theorem, without point, tangent or
 annihilator arithmetic. It does not establish a tangent or Jacobian-rank
 certificate. The existing product, residuals, numbering and affine maps
 are imported, not redeclared. First-party elementary coefficient algebra;

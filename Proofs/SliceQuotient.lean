@@ -6,7 +6,7 @@ public import QuadricRelations
 @[expose] public section
 
 /-!
-# CHAINMID prototype: the uncut relation quotient equals the restricted-quadric quotient (step 4)
+# The uncut relation quotient equals the restricted-quadric quotient
 
 Generic in the field `K`, the number of ambient variables `n` and the slice dimension `m`.
 For the A6 chain: `K = ZMod p`, `n = 1053`, `m = 80`, cuts `= []`.
@@ -122,7 +122,7 @@ theorem ker_sliceQuotientMap_succ {B : Matrix (Fin n) (Fin m) K} {piv : Fin m �
   have := Submodule.add_mem _ hrel hr0
   rwa [sub_add_cancel] at this
 
-/-- **Step 4.** The uncut relation quotient in `n` variables has the same dimension as the quotient
+/-- The uncut relation quotient in `n` variables has the same dimension as the quotient
 of the degree-`d` forms on the `m`-dimensional slice by the restricted quadrics. -/
 theorem finrank_equationCutPiece_nil_eq {B : Matrix (Fin n) (Fin m) K} {piv : Fin m → Fin n}
     (hB : IsPivot B piv) (g : ι → MvPolynomial (Fin n) K) (E : ε → ι) (w : κ → ι → K)

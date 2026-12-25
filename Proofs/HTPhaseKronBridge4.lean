@@ -4,8 +4,8 @@ public import HTPhaseKronBridge3
 
 @[expose] public section
 
-/-! # L1 bridge theorem: `PhiR Q12.toComplex (ξ/ξ_base) = literalCfg ξ` for every unit phase ξ.
-First-party. -/
+/-! # Bridge theorem `phi_bridge`: `PhiR Q12.toComplex (ξ/ξ_base) = literalCfg ξ` for every unit
+phase ξ. First-party. -/
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
@@ -86,8 +86,8 @@ end Unfold
 theorem toComplex_half : Q12.toComplex half = 1 / 2 := by
   simp [half, Q12.toComplex_lit]
 
-/-- **L1 bridge.** At every unit phase `ξ`, the Laurent configuration `Φ(u)` evaluated at
-`u = ξ / exactPhases` is exactly the accepted literal configuration `literalCfg ξ`. -/
+/-- **Bridge theorem.** At every unit phase `ξ`, the Laurent configuration `Φ(u)` evaluated at
+`u = ξ / exactPhases` is exactly the literal configuration `literalCfg ξ`. -/
 theorem phi_bridge (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (v : Fin 1053) :
     PhiR Q12.toComplex (Uph ξ hξ) v = ((PartialAction.pack (literalCfg ξ) v : ℝ) : ℂ) := by
   have hv := v.isLt

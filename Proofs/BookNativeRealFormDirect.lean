@@ -11,8 +11,9 @@ set_option Elab.async false
 /-!
 The supplied D6 columns keep their original recursive sparse interpretation.
 The exact eigenvector permutation and Book real structure yield real packed
-coordinates, with an explicit equality to the supplied double sum. This is not
-native tangent membership, point/basis or metric identification, or lambda L/Q.
+coordinates, with an explicit equality to the supplied double sum. Tangency
+is proved in BookNativeTangentBinding.lean; no point/basis or metric identification
+is made here.
 
 -/
 
@@ -96,7 +97,8 @@ theorem V_realCoordinates_im (z : Blocks) (r : Fin 1053) :
     (V (realCoordinates z) r).im = 0 :=
   Complex.conj_eq_iff_im.mp (V_realCoordinates_conj z r)
 
-/-- Real packed coordinates; native tangent membership remains unasserted. -/
+/-- Real packed coordinates of the direction with coordinates `u`. That it is tangent is proved in
+BookNativeTangentBinding.lean (`realV_originalF_derivative_zero`). -/
 def realV (z : Blocks) : Fin 1053 → ℝ :=
   realRestriction ⟨realCoordinates z, realCoordinates_bar z⟩
 

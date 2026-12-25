@@ -5,8 +5,8 @@ public import NativeBookDictionaryChange
 
 @[expose] public section
 
-/-! The existing normalized native kernel in the exact Dictionary coordinates.
-The common56 factor is fixed; the Book factor uses the proved signed-pair change.
+/-! The existing normalized native kernel in the coordinates of the 48 quadrics. The
+52 orbit and 4 common directions are fixed; the other 24 use the proved signed-pair change.
 All matrix inverses below come from the existing linear equivalences. -/
 
 noncomputable section
@@ -19,7 +19,7 @@ open scoped BigOperators
 
 abbrev DictionaryCoordinateIndex := Fin 56 ⊕ Fin 24
 
-/-- Identity on common56, and the literal signed Dictionary change on Book24. -/
+/-- Identity on the 56 orbit and common coordinates, the literal signed change on the other 24. -/
 def dictionaryCoordinatesChange :
     (CoordinateIndex → ℂ) ≃ₗ[ℂ] (DictionaryCoordinateIndex → ℂ) where
   toFun x := Sum.elim (fun i => x (.inl i))
@@ -130,7 +130,7 @@ theorem nativeDictionaryComplexEquiv_changed {ξ : Fin 4 → ℂ} (hξ : IsGoodP
     (dictionaryCoordinatesChange.symm (dictionaryCoordinatesChange x)) = _
   rw [LinearEquiv.symm_apply_apply]
 
-/-- Compose the already proved M/N with the already proved Dictionary inverse.
+/-- Compose the already proved M/N with the proved inverse of the signed change.
 The normalized native columns B and their literal pivots are unchanged. -/
 theorem native_dictionary_change (u : NativePhaseTorus) (hgood : IsGoodPhase u.1)
     (hpivot : u ∈ nativePivotLocus) :

@@ -9,7 +9,8 @@ public import Mathlib.Analysis.Calculus.FDeriv.Mul
 /-!
 # Directional derivatives of the actual analytic germ ring
 
-First-party isolated proof, 2026-10-23. No outgoing project license is selected.
+First-party isolated proof.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 This uses the existing neighborhood-germ carrier and the actual Frechet derivative.
 It introduces neither a formal-series replacement nor a jet-equivalence assumption.
 The derivative, neighborhood congruence and analytic-derivative APIs are from

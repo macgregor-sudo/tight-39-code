@@ -13,8 +13,8 @@ Q₀B, for an actual standard special-unitary Q₀. Existing matrix norms/topolo
 are retained. The identity's explicit open defining-equation neighborhood is
 transported through this proved analytic two-sided map. No nonlinear chart,
 Lie manifold, implicit-function result or immersion is assumed or asserted.
-First-party composition of admitted constraints and pinned linear/analytic APIs.
-Imported owners retain their notices; no upstream proof body copied. Thanks to
+First-party composition of constraints and pinned linear/analytic APIs.
+Imported modules retain their notices; no upstream proof body copied. Thanks to
 the contributors. “If I have seen further it is by standing on the sholders of
 Giants.” — Isaac Newton, 1676.
 https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018

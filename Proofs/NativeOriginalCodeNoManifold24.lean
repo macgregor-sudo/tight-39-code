@@ -10,8 +10,8 @@ Unconditional native original-code obstruction. The actual native ten-patch
 theorem discharges the explicit geometry premise of the earlier consumer.
 The original point is literally `codeClass onePhase`, with the quotient topology
 on tight codes. No chart or dimension conclusion is assumed.
-The separate retained A7 local-dimension-ten assertion at every good phase is
-not a conclusion of this module.
+The local dimension ten at every good (nonresonant) phase where the selected minor is nonzero
+is the separate theorem `native_code_local_dimension_ten`, not a conclusion of this module.
 -/
 noncomputable section
 open CKM.NativeUnlabelledSlice
@@ -25,7 +25,7 @@ theorem nativeGoodPivotTenPatches : NativeGoodPivotTenPatches := by
     NativeCodeTenPatchesA7.native_code_ten_patches u hgood hpivot hN hseed
   exact ⟨P, Q, hP, hQ, hPn, hQN, e⟩
 
-/-- Every open neighborhood of the actual original unlabelled code contains
+/-- Every open neighborhood of the actual original unlabeled code contains
 a nonempty open patch homeomorphic to an open subset of Euclidean ten-space. -/
 theorem originalCode_has_ten_patches
     (N : Set CodeModuli) (hN : IsOpen N) (hseed : codeClass onePhase ∈ N) :

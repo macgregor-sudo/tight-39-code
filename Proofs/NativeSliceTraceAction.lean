@@ -6,9 +6,9 @@ public import Mathlib.Topology.Homeomorph.Quotient
 
 @[expose] public section
 
-/-! Actual compensated finite action on the existing slice-zero germ, equipped
-with an explicit trace metric of the same topology. All structures are explicit
-values, not global replacements of the native coordinate metric or action. -/
+/-! The finite stabilizer of the base configuration (automorphisms combined with relabelings)
+acting on the slice-zero germ, with an explicit trace metric of the same topology. All structures
+are explicit values, not global replacements of the native coordinate metric or action. -/
 noncomputable section
 namespace CKM.NativeTraceMetricBinding
 open NativeGroupSlice NativeUnlabelledSlice
@@ -46,8 +46,8 @@ theorem sliceAction_isIsometricSMul :
   @IsIsometricSMul.mk _ _ (sliceTraceMetric ξ W).toPseudoEMetricSpace
     (sliceAction ξ W hW).toSMul (sliceAction_isometry ξ W hW)
 
-/-- The constructed action uses exactly the existing native compensated orbit
-relation; only the conventional orientation of orbit membership is reversed. -/
+/-- The constructed action uses exactly the existing native orbit
+relation of this stabilizer; only the conventional orientation of orbit membership is reversed. -/
 theorem sliceAction_orbitRel (s t : sliceGerm ξ W) :
     @MulAction.orbitRel (stab ξ) (sliceGerm ξ W) _ (sliceAction ξ W hW) s t ↔
       (stabSetoid ξ W).r s t := by
@@ -61,7 +61,7 @@ theorem sliceAction_orbitRel (s t : sliceGerm ξ W) :
       exact ⟨⟨γ, hγ⟩, Subtype.ext (Subtype.ext heq)⟩
   exact hreverse.trans ⟨(stabSetoid ξ W).symm, (stabSetoid ξ W).symm⟩
 
-/-- Identity-on-representatives homeomorphism onto the frozen native slice quotient. -/
+/-- Identity-on-representatives homeomorphism onto the native slice quotient. -/
 def sliceOrbitHomeomorph :
     Quotient (@MulAction.orbitRel (stab ξ) (sliceGerm ξ W) _ (sliceAction ξ W hW)) ≃ₜ SliceQuot ξ W :=
   Homeomorph.Quotient.congrRight (sliceAction_orbitRel ξ W hW)

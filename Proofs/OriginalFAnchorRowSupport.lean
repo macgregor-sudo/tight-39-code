@@ -8,7 +8,7 @@ public import Mathlib.Algebra.MvPolynomial.Supported
 /-!
 Structural support for the literal original F equations. The row-incidence
 premise below refers to the actual point/frame/pair labels and all 1053 ambient
-variables. It is not a statement that any supplied H covector has been decoded
+variables. It is not a statement that any covector h_ia (Section 6 of the paper) has been decoded
 or checked. No base annihilation, solutionhood or coefficient cancellation is
 needed for these support conclusions.
 
@@ -29,11 +29,11 @@ open MvPolynomial PolynomialJets
 open NativePolynomial.CoordinateMaps NativePolynomial.ConfigurationResiduals
 open ConfigurationResidualIndices AnchorSupport
 
-/-- The actual four anchor-frame sets, including their common frame zero. -/
+/-- The four frames of quartet `i`: the common frame 0 and the frames 1+3i, 2+3i, 3+3i. -/
 def AnchorFrame (i : Fin 4) (f : Fin 13) : Prop :=
   f.val = 0 ∨ (1 + 3 * i.val ≤ f.val ∧ f.val ≤ 3 + 3 * i.val)
 
-/-- A labelled point belongs to its frame, with all three outcomes retained. -/
+/-- The twelve points of quartet `i`: point `p` lies in frame `p / 3`. -/
 def AnchorPoint (i : Fin 4) (p : Fin 39) : Prop :=
   p.val / 3 = 0 ∨ (1 + 3 * i.val ≤ p.val / 3 ∧ p.val / 3 ≤ 3 + 3 * i.val)
 
@@ -117,7 +117,7 @@ private theorem residual_mem (i : Fin 4) (q : FLabel) (hq : LabelUsesAnchor i q)
       · exact (anchorAlgebra i).zero_mem
       · exact constant_mem i (1 / 3)
 
-/-- The literal half/third F row has no variable outside its incident anchor. -/
+/-- A row of F (1/2 in the Jordan product, overlap 1/3) on quartet `i` has no other variable. -/
 theorem row_vars (i : Fin 4) (r : Fin 2184) (hr : RowUsesAnchor i r) :
     ∀ v ∈ (row r).vars, AnchorCoordinate i v := by
   have hmem : row r ∈ anchorAlgebra i := residual_mem i (fNumber.symm r) hr
@@ -160,7 +160,7 @@ private theorem homogeneous_mem (i : Fin 4) (n : ℕ) (p : Poly)
   exact mem_supported.mp hp ((mem_vars_iff_mem_support v).mpr
     ⟨d, (Finset.mem_filter.mp hd).1, hvd⟩)
 
-/-- Arbitrary weighted contraction stays in the anchor subalgebra, at any base.
+/-- The contraction with any weights stays in the variables of quartet `i`, at any base.
 The only condition on the weights is the explicit original-row incidence. -/
 theorem contractedPolynomial_vars (P : Ambient) (ell : Weights) (i : Fin 4)
     (hell : WeightsUseAnchor ell i) :
@@ -204,8 +204,8 @@ private theorem finite_off_support_column {ι : Type*} [Fintype ι]
   rw [hc] at hcoeff
   simpa only [coeff_sum, coeff_smul, smul_eq_mul, equationLinearMatrix] using hcoeff
 
-/-- Every original linear column outside the anchor vanishes termwise in support.
-No annihilation on the anchor, solution premise or derivative replacement is used. -/
+/-- Every original linear column outside quartet `i` vanishes termwise in support.
+No annihilation on quartet `i`, solution premise or derivative replacement is used. -/
 theorem off_anchor_column (P : Ambient) (ell : Weights) (i : Fin 4)
     (hell : WeightsUseAnchor ell i) (v : Fin 1053) (hv : ¬ AnchorCoordinate i v) :
     ∑ r : Fin 2184, ell r * equationLinearMatrix (translatedRow P) r v = 0 := by
@@ -215,7 +215,7 @@ theorem off_anchor_column (P : Ambient) (ell : Weights) (i : Fin 4)
   intro hvars
   exact hv (hs v hvars)
 
-/-- Only the actual anchor columns remain to establish full base annihilation. -/
+/-- Only the columns of quartet `i` remain to establish full base annihilation. -/
 theorem all_columns_of_anchor_columns (P : Ambient) (ell : Weights) (i : Fin 4)
     (hell : WeightsUseAnchor ell i)
     (hanchor : ∀ v : Fin 1053, AnchorCoordinate i v →

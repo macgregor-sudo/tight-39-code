@@ -7,12 +7,12 @@ public import NativeOriginalGAllRowsDifferential
 @[expose] public section
 
 /-!
-The exact original F2184/G3159 ideal equality transfers their full first-order
-kernels at the same original real zero. The point hypothesis is literal F-row
-vanishing and is retained explicitly; original G-row vanishing is derived.
-The original all-column translated matrices and actual native operations are
-unchanged. No actual base point, lift, chart or geometric tangent is supplied.
-First-party composition of the accepted ideal equality and native G endpoint.
+F is the paper's system of 2184 equations. G has 3159: idempotency, zero products within a
+frame, frame sums and overlaps between frames. The equality of their ideals transfers their full
+first-order kernels at the same real zero. The point hypothesis is literal F-row vanishing and is
+retained explicitly; G-row vanishing is derived. The all-column translated matrices and native
+operations are unchanged. No actual base point, lift, chart or geometric tangent is supplied.
+First-party composition of the ideal equality and native G endpoint.
 -/
 
 noncomputable section

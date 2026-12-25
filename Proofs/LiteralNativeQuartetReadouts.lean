@@ -1,15 +1,15 @@
 /-
-# Readouts against the original native complex quartet
+# Overlaps with the twelve points of quartet 0
 
 The original coordinate and phase points are the independent native field
 definitions in LiteralNativeQuartetBinder. Their actual point equalities
-identify them with the included literal matrices, so the inherited finite
-reconstruction theorem applies to the actual native Jordan trace readouts.
-No purity, trace-one or MUB premise is needed for the visible-block result.
+identify them with the included literal matrices, so the inherited finite reconstruction theorem
+applies to the overlaps (traces of Jordan products). In a pair (a, B), a is the visible block and B
+the hidden one. No purity, trace-one or MUB premise is needed for the visible-block result.
 
 The second endpoint composes that result with the existing native square
 and determinant normalization. Its explicit hypotheses are only the two
-families of original readouts; its conclusion is idempotency iff the actual
+families of overlaps; its conclusion is idempotency iff the actual
 scaled hidden matrix obeys U Uᴴ=I and det U=1. No bundled group, completion
 classification or normalized arbitrary-ray definition is introduced.
 
@@ -32,7 +32,7 @@ namespace CompactAlbert
 
 open UnitaryErrorBases.ComplexQuartet
 
-/-- Equal actual readouts against the original twelve native anchors are
+/-- Overlap 1/3 with each of the twelve points of quartet 0 is
 equivalent to visible block I/3, for arbitrary native x. -/
 theorem native_literal_quartet_readouts_iff (x : Glennie.Albert) :
     ((∀ t : Fin 3,
@@ -45,7 +45,7 @@ theorem native_literal_quartet_readouts_iff (x : Glennie.Albert) :
     literalNativePhasePoint_eq_included] using
       (native_included_quartet_readouts_iff x)
 
-/-- Under the original twelve readout equations, actual native idempotency
+/-- Under these twelve overlap equations, native idempotency
 is exactly the explicit special-unitary conditions on the scaled hidden block. -/
 theorem native_idempotent_iff_scaled_specialUnitary_of_literal_quartet_readouts
     (x : Glennie.Albert)

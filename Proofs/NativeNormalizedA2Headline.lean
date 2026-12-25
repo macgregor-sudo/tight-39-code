@@ -13,7 +13,7 @@ open QuadraticCertificate.ExactCKMConfiguration
 namespace CompactAlbert
 attribute [local instance] descendedNormalizedParameterChartedSpace
 
-/-- Exact MASTER A2 assembly for the labelled right-normalized constructed family.
+/-- The paper's lemma "The normalized family", for the labeled right-normalized construction.
 PSU3 is the literal standard SU3/full-center quotient; the two-torus identification
 is the existing explicit phase homeomorphism, not an arbitrary parameter space.
 Both native ambient maps are strong analytic immersions and closed embeddings.

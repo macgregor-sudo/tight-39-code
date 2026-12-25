@@ -8,14 +8,15 @@ public import TCBound
 # A7: frame decomposition of tight codes and its converse 
 
 Attribution: the 39-point code of thirteen orthogonal triples is Cohn–Kumar–Minton,
-arXiv:1308.3188v4, Theorem 8.3 (p. 49); their Lemma 2.7 (p. 9) gives only the two-distance
-consequence. The recognition of every tight code as thirteen frames is stated here; no prior
-statement of it was found (a bounded search, not a novelty claim).
+arXiv:1308.3188v4, Theorem 8.3 (p. 49); their Lemma 2.7 (p. 9) gives the two overlap values and
+the projective 2-design property, but not the frames. The recognition of every tight code as
+thirteen frames is stated here; no prior statement of it was
+found (a bounded search, not a novelty claim).
 
 Forward: `gram P` is symmetric (`inner_comm`), has diagonal `1`, off-diagonal values `{0, 1/3}`
 (`tight_overlap_values`), row sums `13` (`tight_row_sum`) and rank `≤ 27` (`rank_gram_le`), so the
 partition theorem `CKM.CodeFramePartition.exists_equiv_triples` (reused from source) gives
-`e`. For each block the three pure points have zero pairwise overlap, so
+`e`. For each triple the three pure points have zero pairwise overlap, so
 `⟨p + q + r - 1, p + q + r - 1⟩ = 3 - 2·3 + 3 = 0` and `p + q + r = 1` (`inner_self_eq_zero`); the
 public `CompactAlbert.native_jordan_eq_zero_of_idempotents_sum` gives pairwise Jordan orthogonality.
 The `Glennie.Frame` is assembled field by field (the private `native_frame_of_trace_idempotent_sum`

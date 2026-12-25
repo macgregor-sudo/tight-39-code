@@ -5,7 +5,7 @@ public import BookAxisDistance
 
 @[expose] public section
 
-/-! Local Lipschitz transfer to the four actual good-phase native families.
+/-! Local Lipschitz transfer to the four native families (sheets) at a good (nonresonant) phase.
 Parameter neighborhoods remain arbitrary; no ambient exhaustion is assumed. -/
 set_option Elab.async false
 noncomputable section
@@ -43,7 +43,7 @@ theorem axis_image_near (i : Fin 4) (V : Set SliceParam) (hV : V ∈ 𝓝 0) :
   simpa only [he,Prod.mk.eta] using congrArg (fun n : Normal ξ => literalCfg ξ + (n : Cfg)) hx.symm
 
 /-- Quantitative chart-to-actual-sheet comparison. Both distances use their
-existing norms: native coordinates and the Book outer Pi maximum norm.
+existing norms: native coordinates and the outer Pi maximum norm of the four triples.
 The parameter neighborhoods select genuine local sheet representatives. -/
 theorem local_sheet_distance (V : Fin 4 → Set SliceParam)
     (hV : ∀ H, V H ∈ 𝓝 0) :

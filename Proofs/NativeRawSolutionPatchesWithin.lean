@@ -19,8 +19,8 @@ open RawSolutionPatchesA7 PhaseRealSheetDensityWithinA7
 open Filter
 open scoped Topology
 
-/-- Every ambient neighborhood of the good seed contains a nonempty open
-piece of the WHOLE original solution set contained in the actual raw family. -/
+/-- Every ambient neighborhood of the configuration `P(u)` contains a nonempty open
+piece of the WHOLE solution set contained in the image of the prescribed parameter neighborhood. -/
 theorem native_open_solution_patches_within (u : NativePhaseTorus)
     (hgood : IsGoodPhase u.1) (hpivot : u ∈ nativePivotLocus) (H : Fin 4)
     (A : Set (Fin 62 → ℝ)) (hA : A ∈ 𝓝 0)
@@ -81,7 +81,7 @@ theorem native_open_solution_patches_within (u : NativePhaseTorus)
   exact (sub_left_injective he).symm
 
 
-/-- Small-domain form matched to the accepted A5 RawParam62 germ API. -/
+/-- Small-domain form in the 62 parameters (`RawParam62`) of the raw family. -/
 theorem native_open_raw_germ_patches (u : NativePhaseTorus)
     (hgood : IsGoodPhase u.1) (hpivot : u ∈ nativePivotLocus) (H : Fin 4)
     (B : Set RawParam62) (hB : B ∈ 𝓝 0)

@@ -5,7 +5,7 @@ public import BookAxisAnchorCompatibility
 
 /-!
 Exact computable interpretation of the unchanged Book D6 sparse columns.
-The field map is proved equal to the accepted complex evaluator; no tangent
+The field map is proved equal to the complex evaluator; no tangent
 identity or finite comparison is assumed. First-party composition only.
 -/
 

@@ -6,11 +6,11 @@ public import NativeSliceShrink
 
 @[expose] public section
 
-/-! Actual native good-phase quotient upper bound. The complete normal zero
-bound is transferred by the literal affine normal coordinate, then the existing
+/-! Upper bound for the quotient at a good (nonresonant) parameter. The complete normal
+zero bound is transferred by the literal affine normal coordinate, then the existing
 finite-action quotient dimension theorem. The invariant neighborhood is shrunk
-inside the actual native quotient chart. No pivot or generic-phase hypothesis
-beyond the twelve-test IsGoodPhase predicate is added. -/
+inside the actual native quotient chart. No pivot or genericity hypothesis beyond
+the predicate `IsGoodPhase`, twelve conditions on the parameter, is added. -/
 noncomputable section
 namespace Option2.NativeStress.NativeGoodPhaseQuotientUpper
 open CKM.NativeFirstOrder CKM.NativeGroupSlice CKM.NativeUnlabelledSlice

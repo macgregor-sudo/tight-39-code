@@ -6,13 +6,13 @@ public import Mathlib.Algebra.MvPolynomial.Variables
 @[expose] public section
 
 /-!
-First-party composition of the accepted original-F degree bound and
+First-party composition of the original-F degree bound and
 the existing PolynomialJets quadratic decomposition/annihilator API. No new
 four-case expansion, row-support premise, nonlinear identity assumption, native
-covector certificate, analytic derivative or geometric reanchoring is supplied.
+covector certificate or analytic derivative is supplied, nor any automorphism that moves a quartet.
 
-The imported degree theorem is over C, matching the native H covectors. The
-real-cast importing Consumer makes the compact-real domain explicit. Quadratic
+The imported degree theorem is over C, matching the covectors h_ia of Section 6 of the paper;
+OriginalFAnalyticDerivativeV2 applies it to real configurations. Quadratic
 support below is support in AMBIENT VARIABLES of the contracted polynomial.
 -/
 
@@ -45,7 +45,7 @@ def contractedPolynomial (P : Ambient) (ell : Weights) : Poly :=
 def contractedQuadratic (P : Ambient) (ell : Weights) : Poly :=
   equationAnnihilatorQuadric (translatedRow P) ell
 
-/-- Actual anchor frames 0 and 1+3i,2+3i,3+3i, with all81 coordinates per frame. -/
+/-- The coordinates of quartet `i`: frames 0, 1+3i, 2+3i, 3+3i, with 81 coordinates per frame. -/
 def AnchorCoordinate (i : Fin 4) (v : Fin 1053) : Prop :=
   v.val / 81 = 0 ∨ (1 + 3 * i.val ≤ v.val / 81 ∧ v.val / 81 ≤ 3 + 3 * i.val)
 
@@ -120,7 +120,7 @@ theorem contractedF_add_eq_quadratic
   simpa only [contractedPolynomial, contractedF, map_sum, smul_eval,
     translatedRow, eval_translate_at] using h
 
-/-- Full nonlinear residual contraction depends only on the specified anchors
+/-- Full nonlinear residual contraction depends only on the points of quartet `i`,
 after the actual linear annihilation and contracted quadratic support are given. -/
 theorem contractedF_eq_of_anchor_eq
     (P : Ambient) (ell : Weights) (i : Fin 4)
@@ -143,8 +143,8 @@ theorem contractedF_eq_of_anchor_eq
     (g₁ := U) (g₂ := V) (p₁ := q) (p₂ := q)
     rfl (fun v hv _ => hvars v hv) rfl
 
-/-- In particular it is exactly zero on the whole actual anchor-fixed affine
-slice. This is a polynomial statement; no analyticity or sheet hypothesis. -/
+/-- In particular it is zero on the whole affine subspace with quartet `i` held fixed.
+This is a polynomial statement; no analyticity or sheet hypothesis. -/
 theorem contractedF_eq_zero_on_anchor_fixed
     (P : Ambient) (ell : Weights) (i : Fin 4)
     (hP : ∀ r, eval P (row r) = 0)

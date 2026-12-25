@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 @[expose] public section
 
 /-!
-# CHAINMID prototype: the two slice hypotheses over a generic field, from matrix data
+# The two slice hypotheses over a generic field, from matrix data
 
 * `cutLinearSpace_nil_le_linearAnnihilator`: `hvanish` from `L·B = 0`
   (`∑_j equationLinearMatrix g (E e) j * B j t = 0`).

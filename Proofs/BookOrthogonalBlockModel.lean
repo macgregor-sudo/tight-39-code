@@ -158,7 +158,7 @@ theorem image_blockUnion :
     apply (mem_blockUnion_iff (toBlocks.symm z)).mpr
     simpa only [toBlocks.apply_symm_apply] using hz
 
-/-- The accepted Book H/T common cone in the Euclidean block model. -/
+/-- The Book H/T common cone in the Euclidean block model. -/
 theorem book_selected_zero_cone (x : E) :
     (BookHT.H (toBlocks x) = 0 ∧ BookHT.T (toBlocks x) = 0) ↔
       x ∈ SupportedStress.blockUnion W :=

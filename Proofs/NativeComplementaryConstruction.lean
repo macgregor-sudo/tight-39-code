@@ -1,5 +1,5 @@
 /-
-# Constructing native complementary frames from special-unitary matrices
+# Constructing frames unbiased to quartet 0 from special-unitary matrices
 
 The actual native point has visible component I/3 and hidden component U/3.
 The existing inverse coordinate map constructs the point, while all products,
@@ -13,10 +13,10 @@ sum; it uses no spectral or positivity argument. The ordered reverse frame
 is retained. The single-pair overlap keeps the adjoint on the second matrix;
 full cross-frame complex trace orthogonality is a separate endpoint.
 
-This is classical compact Albert/second-Tits mathematics, already described
-in MASTER6.2, not a novelty claim. Inherited source attribution, complete
-Apache-2.0 notices and mathematical references remain in the imported
-first-party sources; no proof body below is copied from another source.
+This is classical compact Albert/second-Tits mathematics, described in the paper
+under "Coordinates relative to a quartet". Inherited attribution, complete
+Apache-2.0 notices and mathematical references remain in the imported first-party
+sources; no novelty is claimed and no proof body below is copied from another source.
 Thanks to those source authors and to the Lean and mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac Newton, letter to Robert Hooke, 1676.
 Quotation source: https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018

@@ -8,7 +8,7 @@ public import NativeCoordinateTracePairing
 
 One sparse complex trace identity is1+character(s-u)+character(u-s), zero
 for distinct raw frame labels. The actual reverse-central outcome phases
-preserve that zero. The accepted point binder, native overlap theorem and
+preserve that zero. The point binder, native overlap theorem and
 coordinate/native trace bridge give the original G equations at their same
 real point, including the constant subtraction. G3132 is the first literal
 numbered representative; the uniform theorem covers exactly27rows.
@@ -16,10 +16,11 @@ numbered representative; the uniform theorem covers exactly27rows.
 No native point or Jordan pair is expanded by outcome. The scalar character
 and original-row composition proofs adapt the first-party q2 cross-proof pattern, with new q3 sparse matrices and original row labels.
 That numerical module is neither imported nor edited; inherited scalar
-character identities are elementary. Native/mathlib Apache-2.0 pins remain in imported owners:
+character identities are elementary. Native/mathlib Apache-2.0 pins remain in imported modules:
 compact-albert-recognition40d3b344180d9ddb78aaa2876873377c1e631515;
 mathlib065356127b1dc0016f66b7283ce0ce2c4055aa55. Thanks to their
-contributors and the original CKM construction. No release license assigned.
+contributors and the original CKM construction.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke,1676.
 -/
@@ -195,7 +196,7 @@ theorem qThree_cross_eval_zero (s u : Fin 3) (hsu : s < u) (a b : Fin 3) :
   rw [gRow_eval]
   exact qThree_cross_value_zero s u hsu a b
 
-/-- The identical original evaluations reject changed value1 for every outcome. -/
+/-- In particular the value is not 1 (a sanity check). -/
 theorem qThree_cross_changed_value_control (s u : Fin 3) (hsu : s < u) (a b : Fin 3) :
     MvPolynomial.eval pointCoordinates
       (NativePolynomial.ConfigurationResiduals.gRow (1/2 : ℝ) (1/3 : ℝ)
@@ -210,7 +211,7 @@ theorem original_g3132_representative :
   rw [← qThree_first_row_number]
   exact qThree_cross_eval_zero 0 1 (by decide) 0 0
 
-/-- Changed-value control for that exact same G3132 evaluation. -/
+/-- In particular the value is not 1 (a sanity check). -/
 theorem original_g3132_changed_value_control :
     MvPolynomial.eval pointCoordinates
       (NativePolynomial.ConfigurationResiduals.gRow (1/2 : ℝ) (1/3 : ℝ) (3132 : Fin 3159)) ≠ 1 := by

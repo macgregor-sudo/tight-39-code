@@ -4,15 +4,15 @@ public import NativeExactCKMCDFrames
 public import NativeCoordinateTracePairing
 
 /-!
-# All original shared-versus-hidden cross equations at the actual CKM point
+# All cross equations between frames 0–3 (quartet 0) and frames 4–12
 
 Existing nativeComplementaryPoint_literal_readouts holds for every matrix,
 so all twelve actual shared-anchor readouts of each hidden point are1/3.
-The accepted q1/q2/q3 point binders and exact original label maps give all
+The q1/q2/q3 point binders and exact original label maps give all
 36shared/hidden frame pairs and324original G equations. No phase sum,
 unitary assumption, native point expansion or row-by-row computation is added.
 
-This is first-party composition of accepted native/literal point owners and
+This is first-party composition of native/literal point modules and
 the original polynomial evaluation API. Shared within-frame proofs and hidden
 cross assembly are separate. Actual point bytes, gNumber/gCross, h=1/2,
 t=1/3 and constant subtraction are unchanged. No full39solution claim.
@@ -21,7 +21,8 @@ Inherited native/mathlib Apache-2.0 pins: compact-albert-recognition at
 065356127b1dc0016f66b7283ce0ce2c4055aa55. No copied third-party proof.
 Thanks to their contributors and the original CKM construction.
 “If I have seen further it is by standing on the sholders of Giants.”
-— Isaac Newton, letter to Robert Hooke,1676. No release license assigned.
+— Isaac Newton, letter to Robert Hooke,1676.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 @[expose] public section
@@ -38,7 +39,7 @@ open ExactCKMConfiguration
 /-- Literal original shared-frame inclusion0..3. -/
 def sharedFrameLabel (f : Fin 4) : Fin 13 := ⟨f.val, by have hf := f.isLt; omega⟩
 
-/-- Reuse actual accepted q1/q2/q3 original frame labels, without a new point. -/
+/-- Reuse actual q1/q2/q3 original frame labels, without a new point. -/
 def hiddenFrameLabel (q s : Fin 3) : Fin 13 :=
   ![ExactCKMThreeHiddenFrames.qOneFrameLabel s,
     ExactCKMABFrames.qTwoFrameLabel s, ExactCKMCDFrames.qThreeFrameLabel s] q
@@ -78,7 +79,7 @@ theorem nativePoint_shared_phase (s a : Fin 3) :
   fin_cases s <;> fin_cases a <;> rfl
 
 /-- Every actual hidden point is an existing native complementary point.
-The matrix is supplied by accepted actual family binders, not assumed. -/
+The matrix is supplied by actual family binders, not assumed. -/
 theorem nativePoint_hidden_eq_complementary (q s b : Fin 3) :
     ∃ U : TitsComplexMatrix,
       nativePoint (framePointIndex (hiddenFrameLabel q s) b) = nativeComplementaryPoint U := by
@@ -101,7 +102,7 @@ theorem nativePoint_hidden_eq_complementary (q s b : Fin 3) :
       congrFun (ExactCKMCDFrames.nativePoint_qThree_frame_eq_family s) b,
       ExactCKMCDFrames.qThreeFamilyPoint_eq_matrix]
 
-/-- All12literal readouts of each actual hidden point, using the existing owner. -/
+/-- All12literal readouts of each actual hidden point, using the existing module. -/
 theorem nativePoint_hidden_literal_readouts (q s b : Fin 3) :
     (∀ a : Fin 3, Glennie.trace (Glennie.jordan
       (nativePoint (framePointIndex (hiddenFrameLabel q s) b))
@@ -166,7 +167,7 @@ theorem original_shared_hidden_cross_eval_zero (fg : Pair 13)
   rw [← hfg]
   exact shared_hidden_cross_eval_zero f q s a b
 
-/-- Same-expression changed-value control for every original shared/hidden row. -/
+/-- In particular the value is not 1 (a sanity check). -/
 theorem original_shared_hidden_changed_value_control (fg : Pair 13)
     (hshared : fg.val.1.val < 4) (hhidden : 4 ≤ fg.val.2.val) (a b : Fin 3) :
     MvPolynomial.eval pointCoordinates

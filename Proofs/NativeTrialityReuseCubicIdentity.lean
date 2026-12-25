@@ -24,10 +24,6 @@ that Robert MacGregor directs the AI-generated development and is the maintainer
 SPDX-License-Identifier: Apache-2.0
 Modification: declarations moved from namespace `Glennie` to `CKM.NativeDerivationTriality.Reuse` (with `open Glennie`);
 `CubicJordan.*` and `inner_jordan_associative` now resolve to their `CKM.NativeDerivationTriality.Reuse` ports; bodies unchanged.
-
-Second-hand copy: this file is identical to the earlier source port `RealOrbitSlice/Reuse/CubicIdentity.lean`
-(sha256 366cdb933161ae389e9b15890581fa7ac0d3f2edb2f45d109a7fddce33625ca9, package claude-real-orbit-slice-2026-10-24) except that the
-namespace `RealOrbitSlice.Reuse` is renamed `CKM.NativeDerivationTriality.Reuse` and module names are flattened.
 -/
 
 @[expose] public section

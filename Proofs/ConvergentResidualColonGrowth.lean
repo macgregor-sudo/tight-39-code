@@ -11,19 +11,19 @@ public import ShiftedBinomialGrowth
 The length sequence is that of the literal J/I module, with I contained in J,
 and the companion sequence is the colength of J in the same analytic germ
 ring. The existing quotient-length monotonicity theorem applies to the powers
-of the actual vanishing ideal. Thus the shifted quartic upper envelope and an
-explicit shifted four-branch lower bound imply degree-61 growth of J/I jets.
+of the vanishing ideal. Thus the shifted upper bound with leading term
+4·C(N+62, 62) and an explicit shifted four-branch lower bound imply degree-61 growth of J/I jets.
 
-The accepted annihilator/colon comparison transfers any explicit polynomial
+The annihilator/colon comparison transfers any explicit polynomial
 bound on those module jets to the colon quotient. Its fixed shift is absorbed
-into the constant. The accepted actual-germ growth-to-dimension consumer then
-applies. No branch lower bound, actual finite quartic premise, or properness
-hypothesis is synthesized here.
+into the constant. The growth-to-dimension bound of ConvergentResidualColonDimension
+then applies. The lower bound, the upper bound and properness are hypotheses
+here; none of them is proved in this file.
 
 First-party composition of the AI-assisted first-party Artin–Rees and annihilator
 producers, actual-germ adapters, and ShiftedBinomialGrowth. No upstream proof
 body is copied. Imported FLT, SCV and Mathlib notices and licenses remain in
-their accepted dependency graphs. Pin: Mathlib
+their dependency graphs. Pin: Mathlib
 065356127b1dc0016f66b7283ce0ce2c4055aa55, Lean v4.35.0-rc2.
 Thank you to those authors and the Lean and Mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
@@ -71,7 +71,7 @@ theorem exists_quotientIdealModule_degree_sixty_one_bound {n : ℕ}
     cu cl (quotientIdealModule_jet_length_monotone I J) hUpper hLower
 
 /-- A polynomial bound on the actual J/I module jets bounds the dimension
-of its proper colon quotient, using the accepted annihilator comparison. -/
+of its proper colon quotient, using the annihilator comparison. -/
 theorem colon_krullDim_le_of_quotientIdealModule_growth {n d C : ℕ}
     (I J : Ideal (GermRing n)) (hIJ : I ≤ J)
     (hProper : (I : Submodule (GermRing n) (GermRing n)).colon

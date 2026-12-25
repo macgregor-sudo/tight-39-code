@@ -9,7 +9,7 @@ public import Mathlib.Geometry.Manifold.IsManifold.Basic
 # A real analytic atlas on the actual standard special-unitary group
 
 The named charted-space structure uses the existing SU3
-topology and the exact frozen local charts. Compatibility is proved on actual
+topology and the exact local charts. Compatibility is proved on actual
 overlap sources. Order omega is analytic, not merely infinitely differentiable.
 No global instance is registered: consumers explicitly select the named
 structure. No central-quotient atlas or normalized-family immersion is claimed.

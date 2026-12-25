@@ -45,9 +45,9 @@ theorem nativeRows_totalDegree_le_two (ξ : Fin 4 → ℂ) (r : Fin 2184) :
     (nativeRows ξ r).totalDegree ≤ 2 :=
   translated_fRow_totalDegree_le_two (1/2) (1/3) (complexPack (literalCfg ξ)) r
 
-/-- The actual original polynomial jets on the good-phase pivot locus.
+/-- The original polynomial jets at good (nonresonant) phases where the selected minor is nonzero.
 Every stress and every homogeneous degree bound is supplied by the proved
-native Book endpoint; no finite-certificate premise remains. -/
+`native_phase_cumulative_relations`; no finite-certificate premise remains. -/
 theorem native_phase_polynomial_jet_bound (u : NativePhaseTorus)
     (hgood : IsGoodPhase u.1) (hpivot : u ∈ nativePivotLocus) (N : ℕ) :
     finrank ℂ (equationJet (nativeRows u.1) N) ≤

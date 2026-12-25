@@ -6,7 +6,7 @@ public import Mathlib.Data.Nat.Choose.Sum
 @[expose] public section
 
 /-!
-# CHAINMID prototype: the Vandermonde / cumulative step (step 7 tail of DESIGN-v0)
+# The Vandermonde and cumulative step: sums of products of binomial coefficients
 
 * `sum_antidiagonal_choose_mul_choose` (upper-index Vandermonde):
   `∑_{i+j=n} C(a+i,a)·C(b+j,b) = C(a+b+1+n, a+b+1)`, from `invOneSubPow_add`.
@@ -41,7 +41,7 @@ theorem cumulative_convolution_choose (a b N : ℕ) :
   refine sum_congr rfl fun n _ => ?_
   rw [add_comm (a + b + 1) n]
 
-/-- The all-`N` bound consumed by the jet/colon chain, from a per-degree bound on the
+/-- The all-`N` bound used for the jet bound, from a per-degree bound on the
 24-variable Hilbert function `h` and 56 free variables. -/
 theorem cumulative_convolution_bound (h : ℕ → ℕ)
     (hh : ∀ m, h m ≤ 4 * (m + 5).choose 5 + 1540 * (m + 4).choose 4) (N : ℕ) :

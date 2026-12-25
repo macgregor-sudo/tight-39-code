@@ -13,12 +13,12 @@ public import GSAnalytic
 /-!
 # One simultaneous chart for finitely many families through a common germ (generic, Mathlib only)
 
-Setting (MASTER §6.9). In a finite-dimensional real space `E`, analytic maps `m i : M → E`
-(`i : ι`) and `fC : Pc → E` have injective strict derivatives at `0`; `fC` factors through each
-`m i` near `0` by an analytic `ψ i` (the common germ lies in every family); and the derivative
-images are as independent as their dimensions allow (`htrans`). Then one analytic chart
-`Φ : Pc × (ι → U) × R → E`, with analytic inverse, straightens all of them at once: the family `i` is
-the block `{u_j = 0 for j ≠ i, r = 0}` and the common germ is `{u = 0, r = 0}`.
+Setting (Proposition 5.11 of the paper is the case used). In a finite-dimensional real space `E`,
+analytic maps `m i : M → E` (`i : ι`) and `fC : Pc → E` have injective strict derivatives at `0`;
+`fC` factors through each `m i` near `0` by an analytic `ψ i` (the common germ lies in every
+family); and the derivative images are as independent as their dimensions allow (`htrans`). Then one
+analytic chart `Φ : Pc × (ι → U) × R → E`, with analytic inverse, straightens all of them at once:
+the family `i` is the block `{u_j = 0 for j ≠ i, r = 0}` and the common germ is `{u = 0, r = 0}`.
 
 Route: put `θ i (c, u) = ψ i c + L i u` with `L i` a linear complement of `range (dψ i)`, set
 `F (c, u) = ∑ i m i (θ i (c, u i)) - (card ι - 1) • fC c`, and `Φ (c, u, r) = F (c, u) + K r` with `K` an
@@ -98,8 +98,9 @@ private theorem chartCLE_coe {X Y : Type*}
 inverse are analytic. The local inverse of a map with invertible strict derivative is the inverse
 function theorem (J. Dieudonné, *Foundations of Modern Analysis*, 1960, (10.2.5)); its analyticity is
 the analytic inverse function theorem (E. F. Whittlesey, *Analytic functions in Banach spaces*,
-Proc. Amer. Math. Soc. 16 (1965), 1077–1083), here via GS's
-`analyticAt_toOpenPartialHomeomorph_symm`; analyticity is an open condition (`isOpen_analyticAt`). -/
+Proc. Amer. Math. Soc. 16 (1965), 1077–1083), here via
+`analyticAt_toOpenPartialHomeomorph_symm` (`GSAnalytic.lean`); analyticity is an open condition
+(`isOpen_analyticAt`). -/
 private theorem chart_exists_analytic_oph {X Y : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]

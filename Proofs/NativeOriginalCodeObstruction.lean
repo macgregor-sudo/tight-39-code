@@ -8,7 +8,7 @@ public import TopologyPreflight.ChartObstruction
 /-!
 Final obstruction consumer, conditional only on the explicitly stated native
 ten-dimensional patch hypothesis.
-The native good/pivot accumulation input is proved, not hypothesized here.
+That good (nonresonant) phases with nonzero selected minor accumulate is proved, not assumed.
 `TopologyPreflight.ChartObstruction` comes from the topology package; its source/provenance notices remain at their origin.
 This does not assert local dimension ten at every good-phase quotient point.
 -/
@@ -21,7 +21,7 @@ open Option2.NativeStress.PhasePivotLocusA6
 namespace Option2.NativeStress.NativeOriginalCodeA7
 
 /-- Explicit geometric hypothesis. `U` is a genuine Euclidean open set;
-`V` is open in the actual unlabelled tight-code quotient, not just a sheet. -/
+`V` is open in the actual unlabeled tight-code quotient, not just in one family. -/
 def NativeGoodPivotTenPatches : Prop :=
   ∀ u : PhaseTorus, IsGoodPhase u.1 → u ∈ nativePivotLocus →
     ∀ N : Set CodeModuli, IsOpen N → codeClass u ∈ N →

@@ -7,8 +7,8 @@ public import NativeOriginalFIdealTangentTransfer
 /-!
 # Native first-order system (A3 core interface)
 
-Definition: The pointwise native first-order system of an arbitrary labelled
-configuration `p : Fin 39 → Glennie.Albert`, written exactly as the right-hand side of the reviewed
+Definition: The pointwise native first-order system of an arbitrary labeled
+configuration `p : Fin 39 → Glennie.Albert`, written exactly as the right-hand side of the
 transfer theorem `original_all_fRows_linearMatrix_zero_iff_native`: tangent idempotency, within-frame
 orthogonality, frame sums and cross-frame trace overlaps. No phase or anchor data enters.
 -/
@@ -19,7 +19,7 @@ namespace CKM.NativeFirstOrder
 
 open NativePolynomial.ConfigurationResiduals ConfigurationResidualIndices
 
-/-- The four native first-order families at `p`, for a variation `u`. -/
+/-- The four kinds of first-order equation at `p`, for a variation `u`. -/
 def IsFirstOrder (p u : Fin 39 → Glennie.Albert) : Prop :=
   (∀ i : Fin 39, (2 : ℝ) • Glennie.jordan (p i) (u i) = u i) ∧
   (∀ (f : Fin 13) (s : Fin 3),

@@ -5,7 +5,7 @@ public import BoxBoundaryEuclidean
 @[expose] public section
 
 /-! Euclidean upper-bound induction for Mathlib's EXISTING small inductive
-dimension. FiniteClosedSumContract is a explicit theorem parameter;
+dimension. FiniteClosedSumContract is an explicit theorem parameter;
 it is not an axiom and this file does not claim unconditional normalization.
 It matches the metric specialization of the closed-sum theorem.
 -/
@@ -15,7 +15,7 @@ open Set TopologicalSpace
 
 /-- The finite closed-sum hypothesis. All uses below are actual finite closed
 covers of box-boundary subtypes. The metric hypotheses supply complete normality
-and T1 to the general D2 implementation. -/
+and T1 for the general closed-sum theorem. -/
 def FiniteClosedSumContract : Prop :=
   ∀ (X ι : Type) [MetricSpace X] [SecondCountableTopology X] [Finite ι]
     (n : ℕ) (F : ι → Set X),
@@ -23,7 +23,7 @@ def FiniteClosedSumContract : Prop :=
     (∀ i, HasSmallInductiveDimensionLE ↥(F i) n) →
     (⋃ i, F i) = Set.univ → HasSmallInductiveDimensionLE X n
 
-/-- The dimension-zero starting point does not use the sum contract. -/
+/-- The dimension-zero starting point does not use the closed-sum hypothesis. -/
 theorem pi_zero_smallInductiveDimensionLE : HasSmallInductiveDimensionLE (Fin 0 → ℝ) 0 := by
   apply hasSmallInductiveDimensionLT_one_iff.2
   apply isTopologicalBasis_of_isOpen_of_nhds (fun _ h => h.isOpen)
@@ -55,7 +55,7 @@ theorem box_frontier_smallInductiveDimensionLE
           Topology.IsEmbedding.subtypeVal))
   exact ((isEmbedding_face_removeNth a b j.1 j.2).comp hf).toIsInducing.hasSmallInductiveDimensionLE hind
 
-/-- Conditional only on the explicitly named D2 theorem: the genuine
+/-- Conditional only on the closed-sum hypothesis `hsum`: the
 small-inductive upper-bound induction, including n=0. -/
 theorem pi_smallInductiveDimensionLE (hsum : FiniteClosedSumContract) (n : ℕ) :
     HasSmallInductiveDimensionLE (Fin n → ℝ) n := by

@@ -12,10 +12,8 @@ The same substitution Xj ↦ Xj + C(Pj) is applied to every original F and G
 row. Mapping the actual ideal equality identifies the two translated generator
 ideals for every point P, without assuming that P is a solution.
 
-First-party dependencies: NativeConfigurationIdealEquality source
-b490a0e741592832345d2000f936d2b0e6e4f18f3c6e4ca1be84461e29756923;
-PolynomialJetPrerequisitesModule source
-6c33cbe04813285f8e1bf6775b5dca300a58b642117fd3768844513423c25588.
+First-party dependencies: NativeConfigurationIdealEquality and
+PolynomialJetPrerequisitesModule.
 Mathlib at 065356127b1dc0016f66b7283ce0ce2c4055aa55, Lean v4.35.0-rc2,
 supplies MvPolynomial.eval₂Hom, Ideal.map_span and Set.range_comp'. Those
 sources use Apache-2.0; no upstream implementation is copied here. This is

@@ -5,7 +5,7 @@ public import BookSheetRealStructure
 
 @[expose] public section
 
-/-! Simultaneous conjugation is the actual accepted A5 family derivative with X=Y. -/
+/-! Simultaneous conjugation is the actual A5 family derivative with X=Y. -/
 set_option Elab.async false
 noncomputable section
 namespace Option2.NativeStress.BookHT.TangentCoordinates

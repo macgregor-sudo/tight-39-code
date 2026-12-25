@@ -5,12 +5,13 @@ public import GSMain
 @[expose] public section
 
 /-!
-# Group/slice Consumer
+# Group and slice: examples of use
 
-Uses the endpoint with only the unit-phase hypothesis. It shows the actual group (all bijective
-real-linear native maps preserving the native Jordan product) and all 2184 original residual rows
-(literally `originalF`), and instantiates the endpoint at a resonant phase (`ξ = 1`, resonance counts
-`r = 3, 1, 1, 1`) and at a nonresonant phase (`ξ = (1, i, −1, (3+4i)/5)`, all `r_H = 0`).
+Uses the main theorem `native_group_slice` with only the unit-phase hypothesis. It shows the actual
+group (all bijective real-linear native maps preserving the native Jordan product) and all 2184
+original residual rows (literally `originalF`), and instantiates the main theorem at a resonant
+phase (`ξ = 1`, resonance counts `r = 3, 1, 1, 1`) and at a nonresonant phase
+(`ξ = (1, i, −1, (3+4i)/5)`, all `r_H = 0`).
 -/
 
 noncomputable section
@@ -33,12 +34,12 @@ example (C : Cfg) (r : Fin 2184) :
       MvPolynomial.eval (PartialAction.pack C) (ConfigurationResiduals.fRow (1 / 2 : ℝ) (1 / 3 : ℝ) r) :=
   rfl
 
-/-- Every original row, off shell, at an arbitrary group element and configuration. -/
+/-- Every original row, at an arbitrary group element and configuration, zero of `F` or not. -/
 example (A : CEnd) (hA : A ∈ autC) (C : Cfg) (r : Fin 2184) :
     originalF (actC A C) r = rowAction A (originalF C) r :=
   congrFun (originalF_actC hA C) r
 
-/-- The endpoint at an arbitrary unit phase, used through its slice conclusions. -/
+/-- The main theorem at an arbitrary unit phase, used through its slice conclusions. -/
 example (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) :
     Module.finrank ℝ (normalC ξ) = 1001 ∧
       (∀ A : CEnd, actC A (literalCfg ξ) = literalCfg ξ ↔ A = 1) ∧
@@ -50,7 +51,7 @@ example (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) :
     -, -, -, -, -, -, -, -, hzero, -, hloc, hemb⟩ := native_group_slice ξ hξ
   exact ⟨hN, hstab, hzero, hloc, hemb⟩
 
-/-- A3's resonance count of an anchor triple, through the literal phases (as in A4's Consumer). -/
+/-- The resonance count of an anchor triple, read off its three phases `anchorPhases ξ H j`. -/
 theorem resonanceCount_anchorTriple (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (H : Fin 4) :
     UnitaryErrorBases.resonanceCount (anchorTriple ξ hξ H) =
       (if anchorPhases ξ H 0 ^ 3 = 1 then 1 else 0) + (if anchorPhases ξ H 1 ^ 3 = 1 then 1 else 0) +

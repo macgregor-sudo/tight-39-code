@@ -17,7 +17,7 @@ namespace Option2.NativeStress.BookHT.TangentCoordinates
 open scoped BigOperators ComplexConjugate
 open Dictionary
 
-/-- Literal interpretation reuses the accepted Q(i,sqrt(3)) coefficient convention. -/
+/-- Literal interpretation reuses the Q(i,sqrt(3)) coefficient convention. -/
 noncomputable def coefficient (q : Coeff) : ℂ :=
   (⟨q.1, q.2.1, q.2.2.1, q.2.2.2, denominator, by decide⟩ : NativeH.Literal).toComplex
 

@@ -6,10 +6,11 @@ public import KfixR1
 @[expose] public section
 
 /-!
-# KFIX helper: the nine hidden matrices of the literal family, in the anchor-0 picture
+# The nine hidden matrices of the literal family, in the coordinates `(a, B)` of quartet 0
 
-`kfW ξ l = hiddenMatrix ξ l.1 l.2 0`. Shapes are the three accepted monomial matrices; all identities
-here hold at every unit phase (no resonance condition enters).
+The component `a` is called visible and `B` hidden; the hidden frames are the nine not
+in quartet 0. `kfW ξ l = hiddenMatrix ξ l.1 l.2 0`. Shapes are the three monomial matrices; all
+identities here hold at every unit phase (no resonance condition enters).
 -/
 
 noncomputable section
@@ -27,7 +28,7 @@ def kfS : Fin 3 → ℂ → ℂ → TitsComplexMatrix
   | 1 => QuadraticCertificate.ExactCKMABFrames.ellNMatrix
   | 2 => QuadraticCertificate.ExactCKMCDFrames.njMatrix
 
-/-- First-input phases per hidden group. -/
+/-- First-input phases per hidden group `g` (frames `4+3g` to `6+3g`, lobe `g+1` of the paper). -/
 def kfa (ξ : Fin 4 → ℂ) : Fin 3 → ℂ := ![1, ξ 0, ξ 2]
 /-- Second-input phases per hidden group. -/
 def kfb (ξ : Fin 4 → ℂ) : Fin 3 → ℂ := ![1, ξ 1, ξ 3]
@@ -36,10 +37,10 @@ theorem kf_hidden_eq (ξ : Fin 4 → ℂ) (g : Fin 3) (s t : PhaseIndex) :
     hiddenMatrix ξ g s t = kfS g (kfa ξ g * χ t) (kfb ξ g * χ (s + t)) := by
   fin_cases g <;> simp [hiddenMatrix, kfS, kfa, kfb]
 
-/-- The anchor-0 hidden matrices, typed as Tits matrices. -/
+/-- The hidden matrices in the coordinates of quartet 0, typed as Tits matrices. -/
 def kfWt (ξ : Fin 4 → ℂ) (l : UnitaryErrorBases.Label) : TitsComplexMatrix := hiddenMatrix ξ l.1 l.2 0
 
-/-- The anchor-0 hidden family. -/
+/-- The hidden family in the coordinates of quartet 0. -/
 def kfW (ξ : Fin 4 → ℂ) : UnitaryErrorBases.Family := fun l => kfWt ξ l
 
 /-- Index reinterpretation `ZMod 3 = Fin 3`. -/

@@ -7,7 +7,7 @@ public import ConfigS
 @[expose] public section
 
 /-!
-# Automorphisms (brief C4)
+# Automorphisms
 
 (i) The Tits-pair action `titsAct g k (a, B, Bt) = (g a adj g, g B adj k, (adj g)ᵀ Bt kᵀ)` for
 `det g = det k = 1` preserves `titsProduct`, unit, trace and pairing; transported to native
@@ -197,7 +197,8 @@ theorem pairAct_isAut (h : S) (h2 : (2 : S) * h = 1) {g k : M3 S} (hg : det g = 
     rw [← cA_mul hg, cB_mul_cBt_transpose hk, cB_mul_cBt_transpose hk, trace_cA hg,
       trace_cA hg, trace_cA hg]
 
-/-- The diagonal action on a non-anchor point: `pt (U, Ut) ↦ pt (g U adj g, (adj g)ᵀ Ut gᵀ)`. -/
+/-- The diagonal action on a point outside the quartet:
+`pt (U, Ut) ↦ pt (g U adj g, (adj g)ᵀ Ut gᵀ)`. -/
 theorem pairAct_pt (h t : S) (h2 : (2 : S) * h = 1) {g : M3 S} (hg : det g = 1) (U Ut : M3 S) :
     pairAct ι h g g (pt ι h t U Ut) = pt ι h t (cA g U) (cBt g g Ut) := by
   rw [pairAct, pt, pt, ofNative_toNative ι h h2]

@@ -14,7 +14,7 @@ open QuadraticCertificate.ExactCKMConfiguration
 
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
 
-/-- The requested exact native seed, with arbitrary stationary stress. -/
+/-- At the base parameter `exactPhases`, with arbitrary stationary stress. -/
 theorem exact_seed_sub_orbit_hessian
     (v o : Cfg)
     (hv : (fderiv ℝ AnalyticDerivative.originalF (literalCfg exactPhases)) v = 0)
@@ -39,8 +39,8 @@ theorem normalProjection_hessian
     (sub_normalProjection_mem_orbit v) ell hann
   simpa only [sub_sub_cancel] using h
 
-/-- The genuine raw unpacked realV direction has its kernel membership proved
-by the frozen Book tangent binding; no H/T reproduction is imported. -/
+/-- For the image of the 24 transverse real coordinates under the tangent map `realV`. Its kernel
+membership is proved; the values of the quadratic maps H and T of the paper are not used. -/
 theorem bookDirection_normalProjection_hessian
     (z : Blocks) (ell : (Fin 2184 → ℝ) →L[ℝ] W)
     (hann : ell.comp (fderiv ℝ AnalyticDerivative.originalF (literalCfg exactPhases)) = 0) :
@@ -50,7 +50,7 @@ theorem bookDirection_normalProjection_hessian
         (bookDirection z) (bookDirection z)) :=
   normalProjection_hessian (bookDirection z) ell (bookDirection_mem_tangent z) hann
 
-/-- An importing use with the raw realV map displayed explicitly. -/
+/-- The same statement with the tangent map `realV` displayed explicitly. -/
 example (z : Blocks) (ell : (Fin 2184 → ℝ) →L[ℝ] W)
     (hann : ell.comp (fderiv ℝ AnalyticDerivative.originalF (literalCfg exactPhases)) = 0) :
     ell ((fderiv ℝ (fderiv ℝ AnalyticDerivative.originalF) (literalCfg exactPhases))

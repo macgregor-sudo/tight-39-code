@@ -5,7 +5,7 @@ public import A6LinChecks
 @[expose] public section
 
 /-!
-# Lane LIN: D4 checks `A = Lo · U` row by row (973 minor rows, blocks of 325)
+# Checks for `StmtD4`: `A = Lo · U` row by row (973 minor rows, blocks of at most 325)
 
 Kernel runs (`decide +kernel`) of the Boolean checks; one declaration per block keeps kernel memory small.
 First-party code.

@@ -10,9 +10,9 @@ public import NativeIntegralUnitTraceContractions
 These are maps on the ordinary module Fin27 -> P for a commutative ring P.
 No Albert carrier, algebra typeclass or Jordan identity over P is introduced.
 The product is the finite contraction h*N, with P-bilinearity proved directly.
-The accepted integer contractions supply its unit and trace laws;2*h=1 enters
+The integer contractions supply its unit and trace laws;2*h=1 enters
 only at the normalized corollaries. Polynomial compatibility identifies this
-formula with the unchanged tensorPolynomial, then the accepted real/native
+formula with the unchanged tensorPolynomial, then the real/native
 evaluation theorem supplies actual native semantics.
 
 This is classical finite bilinearity and coordinate arithmetic, with no novelty
@@ -22,7 +22,8 @@ https://github.com/macgregor-sudo/compact-albert-recognition, commit
 law extraction remain at THIRD_PARTY_NOTICES.md#native-albert-code. The tensor/evaluation
 API is the first-party NativePolynomialEvaluationStaged; imported Mathlib APIs
 are pinned at065356127b1dc0016f66b7283ce0ce2c4055aa55. No upstream proof body
-is copied here and no outbound license is chosen. Full F/G rows, ideal equality
+is copied here. License: Apache-2.0, as declared for this package in formalization.yaml.
+Full F/G rows, ideal equality
 and certificate/data binding remain separate.
 Thanks to the native-model, Lean and mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac Newton, letter to Robert Hooke, 1676.
@@ -81,7 +82,7 @@ theorem coordinateProduct_apply (h : P) (x y : Fin 27 → P) (k : Fin 27) :
     coordinateProduct h x y k =
       ∑ i, ∑ j, x i * y j * (h * (numerator i j k : P)) := rfl
 
-/-- The original unit has its first three coordinates1 and all others0. -/
+/-- The original unit has its first three coordinates 1 and all others 0. -/
 def coordinateUnit : Fin 27 → P := fun k => if k.val < 3 then 1 else 0
 
 /-- Trace is the sum of the three diagonal coordinate projections. -/
@@ -97,7 +98,7 @@ theorem coordinateTrace_apply (x : Fin 27 → P) :
   rw [Fin.sum_univ_three]
   rfl
 
-/-- The integer weights are1 on diagonal coordinates and2 on upper ones. -/
+/-- The integer weights are 1 on diagonal coordinates and 2 on upper ones. -/
 def coordinatePairing (x y : Fin 27 → P) : P :=
   ∑ i, (coordinateTraceWeight i : P) * x i * y i
 
@@ -227,7 +228,7 @@ theorem coordinateProduct_polynomial_real (h : ℝ) (hHalf : (2 : ℝ) * h = 1)
   funext k
   rw [coordinateProduct_polynomial_apply, hCoefficients]
 
-/-- The general trace uses exactly the already passed real polynomial trace. -/
+/-- The general trace uses exactly the real polynomial trace. -/
 theorem coordinateTrace_polynomial_real (x : Fin 27 → MvPolynomial σ ℝ) :
     coordinateTrace x = tracePolynomial x := by
   rw [coordinateTrace_apply]

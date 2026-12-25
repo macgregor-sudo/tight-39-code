@@ -10,7 +10,7 @@ public import Mathlib.Topology.Separation.Hausdorff
 @[expose] public section
 
 /-!
-Closed embeddings of the accepted actual native central triples and their
+Closed embeddings of the actual native central triples and their
 Fin9 arrays into the existing full upper-coordinate ambient space. The map
 uses the native constructors unchanged, with a fixed independently chosen
 forward/reverse order per frame. The continuous inverse reads original
@@ -19,9 +19,9 @@ matrix. No topology instance is installed on Glennie.Albert; the topology is
 the ordinary finite Pi/product topology already used by original-F analysis.
 Arbitrary matrices are embedded as affine native data, not asserted to be
 states or frames. No scalar-representative, quotient or immersion conclusion is made here.
-First-party composition of accepted coordinate/constructor identities and the
+First-party composition of coordinate/constructor identities and the
 pinned Mathlib continuous-left-inverse closed-embedding theorem. Imported
-owners retain their licences and attribution. Thanks to their contributors.
+modules retain their licences and attribution. Thanks to their contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac
 Newton, 1676. https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
 -/

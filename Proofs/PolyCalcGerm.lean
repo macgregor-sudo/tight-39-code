@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Add
 public import Mathlib.Analysis.Calculus.Deriv.Inv
 
 /-!
-# Polynomial calculus, germ part (Brief B, items 4 and 1)
+# Polynomial calculus, germ part
 
 First-party proofs against Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55
 (Lean v4.35.0-rc2) and the project's `ConvergentResidualJets.GermRing`.
@@ -15,7 +15,7 @@ First-party proofs against Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55
 * `analyticAtZero m`: the ℂ-subalgebra of functions `(Fin m → ℂ) → ℂ` analytic at `0`.
 * `toGerm m : analyticAtZero m →ₐ[ℂ] GermRing m`, `toGerm f = ofAnalyticAt f`.
 * `toGerm_coord`, `toGerm_invCoord_mul` (inverse coordinate is the inverse of `1 + coordinate`).
-* `analyticAt_aeval` (item 1) and `ofAnalyticAt_aeval` (item 4 consequence).
+* `analyticAt_aeval` and its consequence `ofAnalyticAt_aeval`.
 -/
 
 @[expose] public section
@@ -102,14 +102,14 @@ theorem coe_aeval_analytic {m N : ℕ} (c : Fin N → (Fin m → ℂ) → ℂ)
   funext x
   exact comp_aeval_apply (f := fun j => analyticElt m (c j) (hc j)) (evalAt x) p
 
-/-- Item 1: analyticity of polynomial evaluation along analytic inputs. -/
+/-- Analyticity of polynomial evaluation along analytic inputs. -/
 theorem analyticAt_aeval {m N : ℕ} (c : Fin N → (Fin m → ℂ) → ℂ)
     (hc : ∀ j, AnalyticAt ℂ (c j) 0) (p : MvPolynomial (Fin N) ℂ) :
     AnalyticAt ℂ (fun x => aeval (fun j => c j x) p) 0 := by
   rw [← coe_aeval_analytic c hc p]
   exact (aeval (fun j => analyticElt m (c j) (hc j)) p).2
 
-/-- Item 4 consequence: germ of a polynomial evaluation = polynomial evaluation of germs. -/
+/-- Germ of a polynomial evaluation = polynomial evaluation of germs. -/
 theorem ofAnalyticAt_aeval {m N : ℕ} (c : Fin N → (Fin m → ℂ) → ℂ)
     (hc : ∀ j, AnalyticAt ℂ (c j) 0) (p : MvPolynomial (Fin N) ℂ)
     (h : AnalyticAt ℂ (fun x => aeval (fun j => c j x) p) 0) :

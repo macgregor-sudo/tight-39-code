@@ -5,10 +5,10 @@ public import LocalRealSliceDensity
 
 @[expose] public section
 
-/-! The actual branch multiplier is nonzero on an open dense set of small
-real parameters, all lying inside the proved real isolation neighborhood.
-This is a raw-sheet statement, not yet orbit transport or a smooth10 quotient
-chart.  -/
+/-! The actual branch multiplier is nonzero on an open dense set of small real
+parameters in a prescribed neighborhood of zero, all inside the proved real isolation neighborhood.
+This concerns the raw family of quartet H, before projection to the slice; it is not
+yet orbit transport or a smooth 10 quotient chart.  -/
 
 noncomputable section
 namespace Option2.NativeStress.PhaseRealSheetDensityWithinA7

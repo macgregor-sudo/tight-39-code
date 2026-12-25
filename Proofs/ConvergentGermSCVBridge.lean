@@ -1,7 +1,9 @@
 /-
-First-party isolated compatibility prototype, 2026-10-23.
-No outgoing project license is selected here. Imports the accepted unchanged
-ConvergentResidualJetMap and the retained Apache-2.0 SCV analytic-germ core.
+First-party: two constructions of the germ ring are compared.
+License: Apache-2.0, as declared for this package in formalization.yaml.
+Imports the unchanged
+ConvergentResidualJetMap and the retained Apache-2.0 analytic-germ files of
+Proofs/SeveralComplexVariables (abbreviated SCV).
 The map is the identity on actual neighborhood germs and preserves constants.
 No Noetherian or Weierstrass premise is introduced by this bridge.
 -/
@@ -19,7 +21,7 @@ namespace ConvergentGermSCVBridge
 open ConvergentResidualJets
 open scoped Topology
 
-/-- The accepted carrier and the retained SCV carrier have the same actual germs. -/
+/-- The germ carrier of `ConvergentResidualJetMap` and the SCV carrier have the same actual germs. -/
 def germEquiv (n : ℕ) :
     GermRing n ≃ₐ[ℂ] SeveralComplexVariables.AnalyticGerm ℂ (0 : Fin n → ℂ) where
   toFun u := ⟨u.val, u.property⟩

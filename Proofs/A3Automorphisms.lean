@@ -35,7 +35,7 @@ theorem alg_upper_trace (x : Glennie.Albert) :
   simp [NativePolynomial.CoordinateMaps.coordinateTrace_apply, NativePolynomial.upperCoordinates,
     Glennie.trace]
 
-/-- A native map whose coordinate form is an accepted coordinate automorphism is native. -/
+/-- A linear map is a native automorphism if its coordinate form is a coordinate automorphism. -/
 theorem isNativeAut_of_coordinates (g : Glennie.Albert →ₗ[ℝ] Glennie.Albert)
     (φ : (Fin 27 → ℝ) → (Fin 27 → ℝ)) (hφ : TitsS.IsAut (1 / 2 : ℝ) φ)
     (hg : ∀ x, NativePolynomial.upperCoordinates (g x) = φ (NativePolynomial.upperCoordinates x)) :
@@ -133,7 +133,7 @@ theorem upper_R0 (x : Glennie.Albert) :
       Complex.mul_re, Complex.mul_im] <;> ring
 
 
-/-! ## Literal transport tables (decided against the accepted data) -/
+/-! ## Literal transport tables (decided against the data in `TitsS.Transport`) -/
 
 theorem T1p_at_0 : TitsS.Transport.T1p 0 = 0 := by decide
 theorem T1p_at_1 : TitsS.Transport.T1p 1 = 1 := by decide
@@ -545,7 +545,8 @@ theorem R0_mul_R1_comm : R0 * R1 = R1 * R0 := by
   rw [upper_R0, upper_T0, upper_R0, upper_Ti0, upper_T0, upper_R0, upper_Ti0, upper_R0]
   exact coord_comm _
 
-/-- MASTER §6.5: `T₂ R₀ T₂⁻¹ = R₀² R₁²`, stated as the conjugation used by anchor 2. -/
+/-- `T₂ R₀ T₂⁻¹ = R₀² R₁²` (`θ₂ = θ₀² θ₁²` in Lemma 5.2(b) of the paper), stated as the conjugation
+used by anchor 2. -/
 theorem transportTinv_one_conj : transportTinv 1 ∘ₗ (R0 ^ 2 * R1 ^ 2) = R0 ∘ₗ transportTinv 1 := by
   have hTiT : ∀ y, transportTinv 0 (transportT 0 y) = y := fun y =>
     LinearMap.congr_fun (transportTinv_comp_transportT 0) y
@@ -557,7 +558,8 @@ theorem transportTinv_one_conj : transportTinv 1 ∘ₗ (R0 ^ 2 * R1 ^ 2) = R0 �
   rw [upper_Ti1, upper_R0_R0, upper_T0, upper_R0_R0, upper_Ti0, upper_R0, upper_Ti1]
   exact coord_one_conj _
 
-/-- MASTER §6.5: `T₃ R₀ T₃⁻¹ = R₀² R₁`, stated as the conjugation used by anchor 3. -/
+/-- `T₃ R₀ T₃⁻¹ = R₀² R₁` (`θ₃ = θ₀² θ₁` in Lemma 5.2(b) of the paper), stated as the conjugation
+used by anchor 3. -/
 theorem transportTinv_two_conj : transportTinv 2 ∘ₗ (R0 ^ 2 * R1) = R0 ∘ₗ transportTinv 2 := by
   refine LinearMap.ext fun x => ?_
   simp only [LinearMap.comp_apply, pow_two, Module.End.mul_apply]

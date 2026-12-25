@@ -7,9 +7,10 @@ public import A5Main
 
 @[expose] public section
 
-/-! The fixed native Book family operators: `K^re_b = Ψ_s⁻¹ ∘ hid(rootRealGenerator) ∘ Ψ_s` and the
+/-! The fixed operators of the four families (sheet `s`: the paper's family of quartet `s`):
+`K^re_b = Ψ_s⁻¹ ∘ hid(rootRealGenerator) ∘ Ψ_s` and the
 imaginary companion, `s = b / 6`. Their 27×27 coordinate matrices are the real and imaginary parts of the
-Lean Q12 sheet operator `q12Op b`, hence (DirKCheck) of the JSON matrices. Phase independent. First-party. -/
+Lean Q12 sheet operator `q12Op b`, hence (DirKCheck) of the tabulated matrices. Phase independent. First-party. -/
 
 set_option Elab.async false
 noncomputable section
@@ -18,7 +19,7 @@ open Option2.NativeStress.BookHT Option2.NativeStress.BookHT.TangentCoordinates
 open CKM.NativeFirstOrder CKM.NativeFourFamily NativePolynomial CompactAlbert
 open scoped Matrix
 
-/-- Native hidden conjugation `(a, B) ↦ (0, X B - B X)`, typed on Tits matrices. -/
+/-- The map `(a, B) ↦ (0, X B - B X)` on Tits matrices; `B` is called the hidden component. -/
 def hidConjT (X : TitsComplexMatrix) (a : Glennie.Albert) : Glennie.Albert :=
   Elim.mkPoint 0 Matrix.isHermitian_zero
     (X * (nativeTitsMatrixPair a).2 - (nativeTitsMatrixPair a).2 * X)
@@ -50,7 +51,7 @@ def hidConjL (X : TitsComplexMatrix) : Glennie.Albert →ₗ[ℝ] Glennie.Albert
 @[simp] theorem hidConjL_apply (X : TitsComplexMatrix) (a : Glennie.Albert) :
     hidConjL X a = hidConjT X a := rfl
 
-/-- The fixed native operator of sheet `s` and hidden generator `X`. -/
+/-- The fixed operator of sheet `s` with the matrix `X` acting on the component `B`. -/
 def kOp (s : Fin 4) (X : TitsComplexMatrix) : Glennie.Albert →ₗ[ℝ] Glennie.Albert :=
   anchorΨinv s ∘ₗ hidConjL X ∘ₗ anchorΨ s
 
@@ -146,7 +147,8 @@ theorem kIm_coords (b : Fin 24) (v : Glennie.Albert) (k : Fin 27) :
   rw [coords_of_linear]
   simp only [kIm_basis]
 
-/-- Anchor states have zero hidden part in their own anchored frame, at every unit phase. -/
+/-- At every unit phase the points of quartet `s` have `B = 0` in the coordinates `(a, B)` of that
+quartet, so `hidConjT X` sends them to `0`. -/
 theorem hidConj_anchor_zero {ξ : Fin 4 → ℂ} (hξ : IsUnitPhase ξ) (s : Fin 4) (X : TitsComplexMatrix)
     (p : Fin 39) (hp : ((anchorRelabel s).symm p).val < 12) :
     hidConjT X (anchorΨ s (literalPoint ξ p)) = 0 := by
@@ -159,7 +161,7 @@ theorem hidConj_anchor_zero {ξ : Fin 4 → ℂ} (hξ : IsUnitPhase ξ) (s : Fin
   rw [hidConjT_pair, map_zero, hB, Matrix.mul_zero, Matrix.zero_mul, sub_self]
   rfl
 
-/-- The fixed operators ARE the actual A5 pre-family derivatives at every unit phase. -/
+/-- At every unit phase the fixed operators are the derivatives `preVar` of `A5Defs`. -/
 theorem kRe_preVar {ξ : Fin 4 → ℂ} (hξ : IsUnitPhase ξ) (b : Fin 24) (p : Fin 39) :
     upperCoordinates (kRe b (literalPoint ξ p)) =
       preVar ξ hξ (d6Sheet b) (rootRealParam ⟨b.val % 6, by omega⟩,

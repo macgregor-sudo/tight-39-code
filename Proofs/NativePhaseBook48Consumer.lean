@@ -6,8 +6,8 @@ public import ChainMidAssembly
 
 @[expose] public section
 
-/-! One importing milestone consumer: the actual phase quadratic relations have
-the Book Hilbert bound. This does not identify analytic components or ordinary
+/-! One consequence: the actual phase quadratic relations have the
+Hilbert-function bound of the 48 quadrics. This does not identify analytic components or ordinary
 multiplicity, or any additional geometric conclusion. -/
 
 noncomputable section
@@ -18,8 +18,8 @@ open CKM.NativeFirstOrder CKM.NativeFourFamily BookHT
 open scoped BigOperators
 
 set_option maxHeartbeats 600000 in
-/-- Exact native all-degree relation bound on the good-phase pivot locus.
-The 48 stress witnesses, coordinate change and Book bound are supplied by proofs,
+/-- All-degree relation bound at good (nonresonant) phases where the selected minor is nonzero.
+The 48 stress witnesses, coordinate change and Hilbert bound are supplied by proofs,
 not retained as assumptions of this endpoint. -/
 theorem native_phase_cumulative_relations (u : NativePhaseTorus)
     (hgood : IsGoodPhase u.1) (hpivot : u ∈ nativePivotLocus) :

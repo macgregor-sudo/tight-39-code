@@ -5,32 +5,32 @@ public import GSQuot
 @[expose] public section
 
 /-!
-# The actual compact automorphism group and the native local slice: endpoint bundle
+# The actual compact automorphism group and the native local slice: main theorem
 
 `native_group_slice ξ hξ` collects, for every unit phase `ξ` (resonances included; the only
 hypothesis is `IsUnitPhase ξ := ∀ a, Complex.normSq (ξ a) = 1`):
 
-1. **Full group, compactness and identity chart.** `G = autC` is exactly the set of bijective
-   real-linear native maps preserving `Glennie.jordan`; it is compact and closed, cut out by the
-   product and trace-pairing equations; unit, trace and pairing preservation are derived, and `G` is
-   closed under `1`, products and inverses (`Ring.inverse`). The chart
+1. **Full group, compactness and exponential chart at the identity.** `G = autC` is exactly the set
+   of bijective real-linear native maps preserving `Glennie.jordan`; it is compact and closed, cut
+   out by the product and trace-pairing equations; unit, trace and pairing preservation are derived,
+   and `G` is closed under `1`, products and inverses (`Ring.inverse`). The chart
    `groupChart = exp` on the 52-dimensional `derC` (= the triality block's `jordanDerivations`) is
    analytic with tangent the inclusion, and near the identity its image is all of `G`, with an
    analytic inverse.
-2. **Free orbit.** The 39 literal points span `J`; the labelled stabilizer of `P = literalCfg ξ` is
-   trivial; the derivative of the action is `D ↦ (i ↦ D (P i))`, injective, with image A4's
-   `orbitSpace ξ` of dimension 52.
+2. **Free orbit.** The 39 literal points span `J`; the labeled stabilizer of `P = literalCfg ξ` is
+   trivial; the derivative of the action is `D ↦ (i ↦ D (P i))`, injective, with image
+   `orbitSpace ξ` (`A4Orbit`) of dimension 52.
 3. **Product chart.** `N(ξ) = O(ξ)ᗮ` (finite-sum trace inner product) has dimension 1001 and
    complements `O(ξ)`; `Θ_ξ (D, n) = χ(D) • (P + n)` is analytic with differential
    `(D, n) ↦ D(P) + n` at `(0, 0)`; its inverse-function partial homeomorphism has an analytic
    inverse near `P`.
-4. **Original equations.** Off shell, `F (A • C) = Λ(A) (F C)` for all `A ∈ G` and all
-   configurations, with `Λ` acting by `A` on idempotency and frame-sum blocks and trivially on trace
-   and pair-overlap rows; `Λ` is invertible on `G` and analytic in `A`;
+4. **Original equations.** `F (A • C) = Λ(A) (F C)` for all `A ∈ G` and all configurations,
+   whether or not `F` vanishes there, with `Λ` acting by `A` on idempotency and frame-sum blocks and
+   trivially on trace and pair-overlap rows; `Λ` is invertible on `G` and analytic in `A`;
    `F (Θ (D, n)) = 0 ↔ F (P + n) = 0`; `F P = 0`.
 5. **Local orbit relation and quotient germ.** Near `P`, slice points related by any element of `G`
    are equal; the restriction of the quotient map to the slice zero-set germ is an open embedding
-   into the labelled orbit space of `{F = 0}` (quotient topology).
+   into the labeled orbit space of `{F = 0}` (quotient topology).
 -/
 
 noncomputable section
@@ -45,7 +45,7 @@ open scoped Topology
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 theorem native_group_slice (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) :
-    -- 1. the full group, its compactness and its identity chart
+    -- 1. the full group, its compactness and its exponential chart at the identity
     (∀ A : CEnd, A ∈ autC ↔ Function.Bijective (coordEnd.symm A) ∧
       ∀ x y, coordEnd.symm A (jordan x y) = jordan (coordEnd.symm A x) (coordEnd.symm A y)) ∧
     IsCompact autC ∧

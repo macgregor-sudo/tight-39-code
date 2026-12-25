@@ -16,9 +16,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Add
 * `translate_coeff_single`: the degree-one coefficients of the translated polynomial
   `PolynomialJets.translate p f` are the partial derivatives at `p`.
 
-The induction for `hasFDerivAt_eval` follows the structure of the complex lemma
-`PolyCalc.hasFDerivAt_aeval` (four-sheets-selected-20261024/src/PolyCalcSheet.lean:28),
-specialised here to real coordinates `c j x = x j`.
+The induction for `hasFDerivAt_eval` is the standard one on the structure of the polynomial.
 -/
 
 noncomputable section

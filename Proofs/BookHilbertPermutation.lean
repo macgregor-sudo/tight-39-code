@@ -27,7 +27,7 @@ theorem monomial_pair (a b : Fin 24) (c : ℤ) :
     monomial (Finsupp.single a 1 + Finsupp.single b 1) c = C c * X a * X b := by
   simp only [X, C_mul_monomial, monomial_mul_monomial, mul_one]
 
-/-- Equality of the actual48 ordered polynomials, including every sign and
+/-- Equality of the 48 ordered polynomials, including every sign and
 variable permutation. This is a ring equality, not equality after reduction. -/
 theorem integer_dictionary_binding (s : Fin 48) :
     rename grevlexIndex (bookIntegerQuadric s) = integerTrinomial s := by

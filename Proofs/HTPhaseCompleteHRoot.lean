@@ -6,19 +6,20 @@ public import HTPCValSupp
 @[expose] public section
 
 /-!
-# Root property of the anchor operators `N_j` under the Cartan lifts (first-party)
+# Root property of the operators `N_j` under the Cartan lifts (first-party)
 
-`N_j = A_j − K_j` (VALUE's `nZ j = 2 N_j` over `ℤ[i]`; `A_j` the certificate's derivation extensions,
-`K_j` the specified fixed operators) acts on one native state by `nLin j`. For the Cartan lift of quartet
-`i ∈ {2, 3}` and every unit tuple `U`:
+`N_j = A_j − K_j` (`nZ j = 2 N_j` over `ℤ[i]`, HTPCValMat; `A_j` the certificate's derivation
+extensions, `K_j` the specified fixed operators) acts on one point by `nLin j`. For the Cartan lift
+of quartet `i ∈ {2, 3}` and every unit tuple `U`:
 
   `root_N : d_i(U)⁻¹ (N_j s) = U^{rootExp i j} • N_j (d_i(U)⁻¹ s)`   (every `j`, every state vector `s`),
 
-i.e. each `N_j` is a root vector of the torus `{d_i(U)}` (matrix level, not only on the anchors).
-Proof: a generic lemma in the weight basis of the plane rotations (`root_of_weight`: diagonal,
-`α_p = x_{3+2p} − i x_{4+2p}`, `β_p = x_{3+2p} + i x_{4+2p}`), and one kernel check per `(i, j)` over
-`ℤ[i]` (`rootCheck`): every nonzero entry of `N_j` in the weight basis has weight difference `rootExp i j`.
-Exact Python: py/mat_root.py (A_j and K_j separately are NOT root vectors; N_j is, for all 24 j).
+i.e. each `N_j` is a root vector of the torus `{d_i(U)}` (matrix level, not only on the points of
+the quartet). Proof: a generic lemma in the weight basis of the plane rotations (`root_of_weight`:
+diagonal, `α_p = x_{3+2p} − i x_{4+2p}`, `β_p = x_{3+2p} + i x_{4+2p}`), and one kernel check per
+`(i, j)` over `ℤ[i]` (`rootCheck`): every nonzero entry of `N_j` in the weight basis has weight
+difference `rootExp i j`. By an exact computation outside Lean (not proved here),
+`A_j` and `K_j` separately are not root vectors; `N_j` is, for all 24 `j`.
 -/
 
 set_option autoImplicit false
@@ -177,9 +178,9 @@ theorem root_of_weight (M : (Fin 27 → ℂ) →ₗ[ℂ] (Fin 27 → ℂ)) (χ �
   rw [hM, hrot, map_smul, smul_smul, smul_smul, smul_smul]
   congr 1; ring
 
-/-! ## The anchor operators -/
+/-! ## The operators `N_j` -/
 
-/-- Entry of `N_j` (same expression as VALUE's `nOp`). -/
+/-- Entry of `N_j` (same expression as in `nOp`, HTPCValReduce). -/
 def nEnt (j : Fin 24) (m n : Fin 27) : ℂ := Q12.toComplex kHalf * Q12.toComplex (gToQ12 (nZ j m n))
 
 /-- `N_j` on one native state. -/
@@ -226,7 +227,7 @@ def wexp (i : Fin 4) (c : Fin 27) : Ex :=
   if c.val < 3 then (0, 0, 0, 0) else
     if (c.val - 3) % 2 = 0 then dExp i ((c.val - 3) / 2) else Ex.neg (dExp i ((c.val - 3) / 2))
 
-/-- Root exponent of `N_j` for the torus of quartet `i` (exact Python py/mat_root.py). -/
+/-- Root exponent of `N_j` for the torus of quartet `i` (checked by `rootCheck`). -/
 def rootExp (i : Fin 4) (j : Fin 24) : Ex :=
   if i = 2 then
     [(1, 2, 0, 0), (1, -1, 0, 0), (-2, -1, 0, 0), (-1, -2, 0, 0), (2, 1, 0, 0), (-1, 1, 0, 0),
@@ -244,10 +245,10 @@ def rootExp (i : Fin 4) (j : Fin 24) : Ex :=
 def wB (i : Fin 4) (j : Fin 24) (c n : Fin 27) : Bool :=
   decide (Ex.neg (wexp i c) = Ex.add (rootExp i j) (Ex.neg (wexp i n)))
 
-/-- The coordinates of `J_s` (diagonal and the three planes of window `s`). -/
+/-- The coordinates of `J_s` (diagonal and the three coordinate planes belonging to quartet `s`). -/
 def jList (s : ℕ) : List (Fin 27) := (List.finRange 27).filter (jMem s)
 
-/-- `N_j` on `J_s × J_s`, materialised once (VALUE's support theorem `nZ_support`: zero elsewhere). -/
+/-- `N_j` on `J_s × J_s`, materialised once (zero elsewhere by `nZ_support`, HTPCValSupp). -/
 def Tab (j : Fin 24) : List (List GaussianInt) :=
   (jList (sheetOf j)).map fun m => (jList (sheetOf j)).map fun q => nZ j m q
 

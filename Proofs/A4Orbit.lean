@@ -13,7 +13,7 @@ public import A4Span
 * `evalDer ξ D = (i ↦ upperCoordinates (D (P_i(ξ))))`, the orbit derivative of the literal 39-point
   configuration (all 1053 real coordinates) along a native derivation `D`.
 * Every native derivation gives a tangent vector at every unit phase: `orbitSpace ξ ≤ tangentSpace ξ`.
-* The 39 literal projectors span `J` at every unit phase (thirteen mutually orthogonal centred
+* The 39 literal points span `J` at every unit phase (thirteen mutually orthogonal centred
   two-planes span the trace-zero part), so evaluation is injective and `dim O(ξ) = 52`.
 * `K` acts on `T(ξ)` by A3's compensated actions `(R0, shift0)`, `(R1, shift1)`, transported through
   the coordinate decoding; evaluation is equivariant for conjugation of derivations, so `O(ξ)` is

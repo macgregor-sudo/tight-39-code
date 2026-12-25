@@ -5,7 +5,7 @@ public import NativePhasePrimeLocalization
 @[expose] public section
 
 /-!
-# A single native multiplier isolating each constructed analytic sheet
+# A single native multiplier isolating each constructed analytic sheet, the germ of one family
 
 Localized equality at the actual branch prime and Noetherianity supply finitely
 many denominators. Their product is nonzero on that sheet and multiplies its

@@ -9,17 +9,18 @@ public import Mathlib.Analysis.Calculus.ImplicitContDiff
 /-!
 # Actual special-unitary local analytic graph at identity
 
-exact native kernel/range and the original Index=ZMod3.
+It uses the kernel and range of `constraintDifferential`; matrices are indexed by
+`Index = ZMod 3`.
 The range-valued residual is proved equal to the literal Gram/determinant
 residual; the positive-real determinant branch is used when identifying SU3.
 This supplies an analytic local zero-fiber graph and two local inverse laws,
 not an installed manifold atlas or a quotient analytic structure.
 
-First-party composition of existing project owners and public mathlib APIs.
+First-party composition of existing project modules and public mathlib APIs.
 The implicit-function theorem is imported from mathlib at commit
 065356127b1dc0016f66b7283ce0ce2c4055aa55, Mathlib/Analysis/Calculus/ImplicitContDiff.lean,
 ContDiffAt.implicitFunction and its local equation/regularity theorems.
-No upstream proof body is copied. Imported owners retain their provenance.
+No upstream proof body is copied. Imported modules retain their provenance.
 Thanks to the Lean, mathlib and project contributors. “If I have seen further
 it is by standing on the sholders of Giants.” — Isaac Newton, 1676.
 https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018

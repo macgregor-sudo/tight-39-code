@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Pi
 Differential transport for the same actual normalized native construction.
 The matrix and phase curves satisfy the original subtype equations at every
 time. Their coordinate derivatives are arbitrary; tangent constraints and
-zero-kernel consequences come from the frozen actual-SU3 curve owner.
+zero-kernel consequences come from the actual-SU3 curve module.
 All original labels and independent fixed central orientations are retained.
 No quotient charts, global Albert topology or manifold immersion is asserted.
 
@@ -52,7 +52,7 @@ namespace CompactAlbert
 open UnitaryErrorBases UnitaryErrorBases.ThreeCycleNormalized
 open NativeCentralArrayTopology
 
-/-- The exact original family velocity, with the accepted label and matrix reindexing. -/
+/-- The exact original family velocity, with the label and matrix reindexing. -/
 theorem nativeThreeCycleArray_hasDerivAt_of_specialUnitaryCurve
     (Q : ℝ → {M : Mat // IsSpecialUnitary M}) (d : ℝ → PhaseTriple)
     (V : Mat) (v : Index → ℂ) (t : ℝ)
@@ -122,7 +122,7 @@ theorem nativeCentralArray_zero_derivative_of_specialUnitaryCurve
   simpa only [nativeThreeCycleArray_apply, Equiv.symm_apply_apply,
     Equiv.apply_symm_apply, Pi.zero_apply, Matrix.zero_apply] using h
 
-/-- Exact forward representative binding via the frozen ambient extension equality. -/
+/-- Exact forward representative binding via the ambient extension equality. -/
 theorem nativeNormalizedFamilyExtension_hasDerivAt_of_specialUnitaryCurve
     (Q : ℝ → {M : Mat // IsSpecialUnitary M}) (d : ℝ → PhaseTriple)
     (V : Mat) (v : Index → ℂ) (t : ℝ)
@@ -136,7 +136,7 @@ theorem nativeNormalizedFamilyExtension_hasDerivAt_of_specialUnitaryCurve
   simpa only [nativeNormalizedFamilyExtension_eq] using
     nativeCentralArray_hasDerivAt_of_specialUnitaryCurve (fun _ => false) Q d V v t hQ hd
 
-/-- The same zero-kernel result for the exact frozen forward native extension. -/
+/-- The same zero-kernel result for the exact forward native extension. -/
 theorem nativeNormalizedFamilyExtension_zero_derivative_of_specialUnitaryCurve
     (Q : ℝ → {M : Mat // IsSpecialUnitary M}) (d : ℝ → PhaseTriple)
     (V : Mat) (v : Index → ℂ) (t : ℝ)

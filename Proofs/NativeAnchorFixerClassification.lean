@@ -6,15 +6,15 @@ public import NativeAnchorFixerConverse
 @[expose] public section
 
 /-!
-Full actual pointwise-fixer classification for the original canonical twelve.
+Classification of the pointwise stabilizer of quartet 0, the canonical twelve points.
 The real-linear bijection preserves the actual native Jordan product. Visible
 fixing is derived by native positivity, and the actual native decomposition
-extends the frozen hidden right action to every input. The hidden identity
-recovers the unique special-unitary multiplier. The accepted construction
+extends the hidden right action to every input. The hidden identity
+recovers the unique special-unitary multiplier. The construction
 supplies the reverse implication with the same actual labels and orientation.
-The preceding identities supply the action on both visible and hidden sectors.
-No topology, F4 quotient or global A1 headline is asserted.
-First-party composition of the exact native owners and pinned Mathlib APIs.
+The preceding identities supply the action on both components, visible and hidden.
+No topology, F4 quotient or global state dictionary is asserted.
+First-party composition of the exact native modules and pinned Mathlib APIs.
 Thanks to their contributors. “If I have seen further it is by standing on the
 sholders of Giants.” — Isaac Newton, 1676.
 https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018

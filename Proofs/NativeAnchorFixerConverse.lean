@@ -7,12 +7,12 @@ public import NativeActualStateEquivalence
 
 /-!
 Actual existence of the common-right SU(3) action fixing original anchors0–11.
-The already accepted NativeRightSU3Action faithfully adapts the pinned native
+The NativeRightSU3Action faithfully adapts the pinned native
 sector-left construction: M↦hM with B=M† gives B↦Bh†; it takes h=R† and exposes
 the actual action B↦BR directly. This module reuses that construction, product
 proof and real-linear equivalence; only the actual-label binding is new.
 No alternate native carrier, automorphism, trace/metric premise or framework.
-Inherited Apache-2.0 source attribution and notices remain in that owner.
+Inherited Apache-2.0 source attribution and notices remain in that module.
 Thanks to its native-model, Lean and Mathlib contributors. “If I have seen further
 it is by standing on the sholders of Giants.” — Isaac Newton, 1676.
 https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018

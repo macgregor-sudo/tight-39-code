@@ -25,7 +25,7 @@ theorem boxFace_one_subsingleton (a b : Fin 1 → ℝ) (i : Fin 1) (side : Bool)
     Subsingleton (boxFace a b i side) :=
   ⟨fun _x _y => (isEmbedding_face_removeNth a b i side).injective (Subsingleton.elim _ _)⟩
 
-/-- The finite closed cover needed by a future closed-sum induction is a
+/-- The finite closed cover used in the closed-sum induction is a
 cover of the actual boundary subtype, not merely a cover in ambient space. -/
 theorem frontier_face_closed_cover {n : ℕ} {a b : Fin n → ℝ}
     (hab : ∀ i, a i < b i) :

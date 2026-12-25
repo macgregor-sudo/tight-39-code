@@ -41,8 +41,7 @@ def diagonal (d₀ d₁ d₂ : ℝ) : Albert := ⟨d₀, d₁, d₂, 0, 0, 0⟩
 
 /-! ## Octonion zero laws (local helpers)
 
-Adapted from `RealOrbitSlice/Native/DerivationDimension/Peirce.lean` (package
-real-orbit-slice-2026-10-24, first-party source); made private and only
+First-party; private and only
 locally `simp` here, to avoid clashing with any other file of this block. -/
 
 private theorem octMul_zero_left (x : Octonion) : octMul 0 x = 0 := by
@@ -196,7 +195,7 @@ def derivationSubmodule : Submodule ℝ (Module.End ℝ Albert) where
     have hD' : IsJordanDerivation D := hD
     simp only [LinearMap.smul_apply, hD' x y, jordan_smul_left, jordan_smul_right, smul_add]
 
-/-- A derivation kills the three ordered diagonal idempotents. -/
+/-- `D` fixes the diagonal when it sends each of the three diagonal idempotents to 0. -/
 def FixesDiagonal (D : Module.End ℝ Albert) : Prop := D idem0 = 0 ∧ D idem1 = 0 ∧ D idem2 = 0
 
 /-- The ordered diagonal-fixing derivations, as a submodule of endomorphisms. -/

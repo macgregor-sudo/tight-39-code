@@ -20,7 +20,7 @@ open CompactAlbert NativePolynomial
 open NativePolynomial.ConfigurationResiduals
 open QuadraticCertificate.ExactCKMConfiguration
 
-/-- Every original labelled triple is a Jordan frame in its original point order. -/
+/-- Each of the thirteen triples, in the numbering of `framePointIndex`, is a Jordan frame. -/
 theorem nativePoint_all_frames (f : Fin 13) :
     Glennie.Frame (fun t : Fin 3 => nativePoint (framePointIndex f t)) := by
   fin_cases f

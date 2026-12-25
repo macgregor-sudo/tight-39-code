@@ -39,17 +39,17 @@ theorem commonPhase_eq_native (ξ : Fin 4 → ℂ) (θ : Fin 4 → ℝ) :
 #print axioms saturation_eq_native
 end Option2StatementA5
 
-/- Intrinsic trace-orthogonal slice and concrete slice families, parameterized
- by a product chart. The endpoint supplies that chart existentially with its
- exact forward formula; no chosen IFT implementation is part of the interface. -/
+/- The slice orthogonal to the orbit, the map `sliceChart` and the families in the slice are
+ defined in PairingDefinitions.lean, for any chart `σ`. The theorem below supplies a chart
+ with `σ p = sliceChart m ξ p`. -/
 namespace Option2StatementA5Slice
 open CKM.NativeFirstOrder Option2StatementA5Raw Option2StatementA5Anchor Option2StatementA5
 open scoped BigOperators
 
 end Option2StatementA5Slice
 
-/- Geometric A5 target for the actual fixed maps. Chart witnesses are outputs,
- not hypotheses; the native product formula fixes the algebra completely. -/
+/- The statements `Simultaneous`, `GermCut`, `GermDescent` and `LabelledSlice` are defined in
+ PairingDefinitions.lean. Their charts are conclusions, not hypotheses. -/
 namespace Option2StatementA5Slice
 open CKM.NativeFirstOrder Option2StatementA5Raw Option2StatementA5Anchor Option2StatementA5
 open Filter Topology

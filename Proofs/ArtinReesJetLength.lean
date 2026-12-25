@@ -3,9 +3,9 @@ module
 /-
 # Generic Artin–Rees jet-length comparison
 
-Original source: `claude-artin-rees-pilot-2026-10-23`, 2026-10-23.
-AI-assisted authorship: Claude (Fable 5.1 and Opus). No project license has been
-chosen; this file is first-party and copies no upstream proof body.
+AI-generated; see the disclosure in README.md. This file is
+first-party and copies no upstream proof body.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 
 Pin: Lean v4.35.0-rc2, mathlib `065356127b1dc0016f66b7283ce0ce2c4055aa55`.
 

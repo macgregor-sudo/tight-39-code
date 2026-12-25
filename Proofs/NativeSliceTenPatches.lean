@@ -5,7 +5,7 @@ public import NativeTenBlockPatch
 @[expose] public section
 
 /-! Transfer actual normal-zero charts to the native zero-slice used by the
-finite unlabelled quotient.  -/
+finite unlabeled quotient.  -/
 noncomputable section
 namespace Option2.NativeStress.SliceTenPatchesA7
 open CKM.NativeFirstOrder CKM.NativeGroupSlice CKM.NativeFourFamily
@@ -44,7 +44,7 @@ def normalPatchHomeo {ξ : Fin 4 → ℂ} {W : Set Cfg}
       exact continuous_const.add (continuous_subtype_val.comp continuous_subtype_val)
     continuous_invFun := ((continuous_sliceNormal ξ W).comp continuous_subtype_val).subtype_mk _ }
 
-/-- Every native zero-slice neighborhood of the seed contains a genuine
+/-- Every native zero-slice neighborhood of the base configuration contains a genuine
 open ten-parameter patch. No quotient or dimension inference occurs here. -/
 theorem native_slice_ten_patches (u : NativePhaseTorus)
     (hgood : IsGoodPhase u.1) (hpivot : u ∈ nativePivotLocus)

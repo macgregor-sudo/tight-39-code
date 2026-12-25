@@ -5,7 +5,7 @@ public import A6LinChecks
 @[expose] public section
 
 /-!
-# Lane LIN: D1 checks `w_s · L_p ≡ 0` (48 annihilators, blocks of 12)
+# Checks for `StmtD1`: `w_s · L_p ≡ 0` (48 annihilators, blocks of 12)
 
 Kernel runs (`decide +kernel`) of the Boolean checks; one declaration per block keeps kernel memory small.
 First-party code.

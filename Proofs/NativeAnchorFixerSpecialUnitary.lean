@@ -7,9 +7,9 @@ public import NativeAnchorFixerRightAction
 /-!
 The multiplier of an actual native first-twelve-anchor fixer is special unitary.
 Only real-linear bijectivity, actual Jordan preservation and actual anchor fixing
-are premises. The hidden-identity square and accepted adjugate equivalence supply
+are premises. The hidden-identity square and adjugate equivalence supply
 unitarity and determinant one. No converse or topology conclusion is made here.
-First-party proof composition of the exact native owners and pinned Mathlib APIs.
+First-party proof composition of the exact native modules and pinned Mathlib APIs.
 Thanks to their contributors. “If I have seen further it is by standing on the
 sholders of Giants.” — Isaac Newton, 1676.
 https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018

@@ -11,10 +11,10 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 Existing quotient topology, full actual group center, and
 literal constraint-kernel model are retained. Analytic compatibility is derived
-from local uniqueness of the admitted covering lifts and analytic fixed-matrix
+from local uniqueness of the covering lifts and analytic fixed-matrix
 translation; no analytic-lift or descent assumption is introduced. Named chart
 structures are used, with no unqualified global instances.
-First-party composition of pinned APIs and frozen owners, no upstream proof
+First-party composition of pinned APIs and modules, no upstream proof
 body copied. Thanks to the contributors. “If I have seen further it is by
 standing on the sholders of Giants.” — Isaac Newton, 1676.
 https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
@@ -27,7 +27,7 @@ open UnitaryErrorBases.ThreeCycleNormalized
 
 namespace UnitaryErrorBases.SpecialUnitaryConstraints
 
-/-- The inverse of each admitted local lift is the literal quotient projection. -/
+/-- The inverse of each local lift is the literal quotient projection. -/
 theorem standardCenterLocalLift_symm_apply (Q R : StandardSpecialUnitary) :
     (standardCenterLocalLift Q).symm R =
       (QuotientGroup.mk R : SpecialUnitaryCenterQuotient) :=

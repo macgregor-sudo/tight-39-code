@@ -6,24 +6,24 @@ public import PointBridge
 public import PointQ12Bridge
 
 /-!
-# Naturality of the consumer's polynomial pipeline under coefficient ring homomorphisms
+# Naturality of the constructions of PolynomialJetPrerequisitesModule under ring homomorphisms
 
-Purpose. The consumer builds its objects from the F rows by MvPolynomial operations:
+Purpose. PolynomialJetPrerequisitesModule builds its objects from the F rows by these operations:
 `fRow → translate P → homogeneousComponent → Σ wᵢ • (·) → aeval along a matrix B → coeff`.
 Every one of these commutes with `MvPolynomial.map φ` for a ring homomorphism `φ`. This module
 records the commutation lemmas generically (any `CommRing`s `R → S`), and instantiates them at
 the F rows over the `p`-integral ring `A_p = Q12.PIntegral1048573`:
 
 * the image in `ℂ` (along the injective `Q12.pIntegralToComplex`) of the `A_p` rows is exactly
-  the consumer's row family `fun r => translate PointBridge.P (fRow (1/2) (1/3) r)`;
+  the complex row family `fun r => translate PointBridge.P (fRow (1/2) (1/3) r)`;
 * the image in `ZMod 1048573` (along `Q12.reduceMod1048573`) is the same construction with the
-  reduced point and the constants `2⁻¹`, `3⁻¹`;
-* consequently the consumer's Jacobian entries and annihilator quadrics are the `ℂ`-images of
+  reduced configuration and the constants `2⁻¹`, `3⁻¹`;
+* consequently the complex Jacobian entries and annihilator quadrics are the `ℂ`-images of
   the corresponding `A_p` objects, whose `ZMod p` images the kernel computes.
 
 What is verified: all statements, by the Lean kernel, standard axioms. The point membership
 `P ∈ A_p^1053` is one kernel evaluation over the 1053 literal coordinates.
-What is assumed: the consumer module `PolynomialJetPrerequisitesModule` (its `translate`,
+What is assumed: the module `PolynomialJetPrerequisitesModule` (its `translate`,
 `map_translate`, `equationLinearMatrix`, `equationAnnihilatorQuadric`, `homogeneousLinearMul`),
 the four-sheets modules `PointBridge` (`Rows.map_fRow`, `P`) and `PointQ12Bridge`
 (`pointQ12`, `P_literal`), with their original coordinate conventions.
@@ -61,17 +61,17 @@ theorem map_smul_polynomial (φ : R →+* S) (a : R) (f : MvPolynomial σ R) :
     map φ (a • f) = φ a • map φ f := by
   rw [smul_eq_C_mul, smul_eq_C_mul, map_mul, map_C]
 
-/-- Translation commutes with coefficient maps (the consumer's own lemma, restated). -/
+/-- Translation commutes with coefficient maps (`PolynomialJets.map_translate`, restated). -/
 theorem map_translate' (φ : R →+* S) (P : σ → R) (f : MvPolynomial σ R) :
     map φ (translate P f) = translate (fun j => φ (P j)) (map φ f) :=
   PolynomialJets.map_translate φ P f
 
-/-- The consumer's linear coefficient matrix is natural: entries map entrywise. -/
+/-- The linear coefficient matrix is natural: entries map entrywise. -/
 theorem map_equationLinearMatrix (φ : R →+* S) (g : ι → MvPolynomial σ R) (i : ι) (j : σ) :
     φ (equationLinearMatrix g i j) = equationLinearMatrix (fun i => map φ (g i)) i j :=
   (coeff_map φ (g i) (Finsupp.single j 1)).symm
 
-/-- The consumer's annihilator quadric `Σᵢ wᵢ • homogeneousComponent 2 (gᵢ)` is natural. -/
+/-- The annihilator quadric `Σᵢ wᵢ • homogeneousComponent 2 (gᵢ)` is natural. -/
 theorem map_equationAnnihilatorQuadric [Fintype ι] (φ : R →+* S) (g : ι → MvPolynomial σ R)
     (weights : ι → R) :
     map φ (equationAnnihilatorQuadric g weights) =
@@ -119,7 +119,7 @@ def mapHomogeneous (φ : R →+* S) (n : ℕ) :
 theorem mapHomogeneous_val (φ : R →+* S) (n : ℕ) (a : homogeneousSubmodule σ R n) :
     (mapHomogeneous φ n a).val = map φ a.val := rfl
 
-/-- The consumer's `homogeneousLinearMul` (used by premise 3, `a i = z · b i`) is natural. -/
+/-- Multiplication by a linear form, `homogeneousLinearMul`, is natural. -/
 theorem mapHomogeneous_homogeneousLinearMul (φ : R →+* S) (z : homogeneousSubmodule σ R 1)
     (n : ℕ) (b : homogeneousSubmodule σ R n) :
     mapHomogeneous φ (n + 1) (homogeneousLinearMul z n b) =
@@ -136,32 +136,32 @@ section FRows
 
 open Q12 NativePolynomial.ConfigurationResiduals
 
-/-- Every literal coordinate of the exact point lies in `A_p` (one kernel evaluation over the
+/-- Every coordinate of the configuration `P(ξ_*)` lies in `A_p` (one kernel evaluation over the
 `39 × 27` literal table). -/
 theorem pointQ12_mem_pIntegral :
     ∀ i : Fin 39, ∀ k : Fin 27, FourSheets.PointQ12.pointQ12 i k ∈ PIntegral1048573 := by
   decide +kernel
 
-/-- The exact point as a vector over `A_p`, in the consumer's 1053 variables. -/
+/-- The configuration `P(ξ_*)` as a vector over `A_p`, in the 1053 variables. -/
 def pointPIntegral : Fin 1053 → PIntegral1048573 := fun v =>
   ⟨FourSheets.PointQ12.pointQ12 (Fin.divNat (m := 39) (n := 27) v)
     (Fin.modNat (m := 39) (n := 27) v), pointQ12_mem_pIntegral _ _⟩
 
-/-- The complex image of the `A_p` point is the consumer's point `PointBridge.P`. -/
+/-- The complex image of the vector over `A_p` is the complex vector `PointBridge.P`. -/
 theorem pIntegralToComplex_pointPIntegral :
     (fun v => pIntegralToComplex 1048573 (pointPIntegral v)) = FourSheets.PointBridge.P := by
   unfold FourSheets.PointBridge.P
   rw [FourSheets.PointQ12.P_literal]
   rfl
 
-/-- The reduced point in `ZMod 1048573`. -/
+/-- The configuration reduced to `ZMod 1048573`. -/
 def pointModP : Fin 1053 → ZMod 1048573 := fun v => reduceMod1048573 (pointPIntegral v)
 
 /-- The translated F rows over `A_p`: `translate P (fRow (1/2) (1/3) r)`. -/
 def translatedRowPIntegral (r : Fin 2184) : MvPolynomial (Fin 1053) PIntegral1048573 :=
   translate pointPIntegral (fRow halfPIntegral thirdPIntegral r)
 
-/-- The consumer's row family over `ℂ`. -/
+/-- The translated F rows over `ℂ`. -/
 def translatedRowComplex (r : Fin 2184) : MvPolynomial (Fin 1053) ℂ :=
   translate FourSheets.PointBridge.P (fRow (1/2 : ℂ) (1/3 : ℂ) r)
 
@@ -169,7 +169,7 @@ def translatedRowComplex (r : Fin 2184) : MvPolynomial (Fin 1053) ℂ :=
 def translatedRowModP (r : Fin 2184) : MvPolynomial (Fin 1053) (ZMod 1048573) :=
   translate pointModP (fRow (2⁻¹ : ZMod 1048573) (3⁻¹ : ZMod 1048573) r)
 
-/-- **`ℂ`-image.** The `A_p` rows map to the consumer's rows. -/
+/-- **`ℂ`-image.** The `A_p` rows map to the complex rows. -/
 theorem map_translatedRowPIntegral_complex (r : Fin 2184) :
     map (pIntegralToComplex 1048573) (translatedRowPIntegral r) = translatedRowComplex r := by
   unfold translatedRowPIntegral translatedRowComplex
@@ -184,7 +184,7 @@ theorem map_translatedRowPIntegral_modP (r : Fin 2184) :
     reduceMod1048573_half, reduceMod1048573_third]
   rfl
 
-/-- The consumer's Jacobian entries are the complex images of the `A_p` Jacobian entries. -/
+/-- The complex Jacobian entries are the complex images of the `A_p` Jacobian entries. -/
 theorem equationLinearMatrix_complex_eq (r : Fin 2184) (j : Fin 1053) :
     equationLinearMatrix translatedRowComplex r j =
       pIntegralToComplex 1048573 (equationLinearMatrix translatedRowPIntegral r j) := by
@@ -198,7 +198,7 @@ theorem equationLinearMatrix_modP_eq (r : Fin 2184) (j : Fin 1053) :
   rw [map_equationLinearMatrix]
   simp only [map_translatedRowPIntegral_modP]
 
-/-- The consumer's annihilator quadric with complexified `A_p` weights is the complex image of
+/-- The complex annihilator quadric with weights from `A_p` is the complex image of
 the `A_p` quadric. -/
 theorem equationAnnihilatorQuadric_complex_eq (w : Fin 2184 → PIntegral1048573) :
     equationAnnihilatorQuadric translatedRowComplex (fun r => pIntegralToComplex 1048573 (w r)) =

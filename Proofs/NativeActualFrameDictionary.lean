@@ -6,23 +6,18 @@ public import NativeActualStateEquivalence
 @[expose] public section
 
 /-!
-# Ordered complementary frames at the actual twelve native labels
+# Ordered frames unbiased to the twelve points of quartet 0
 
 The actual-label equivalence is composed from the native state and frame dictionaries.
 
 The statement keeps the existing real Albert carrier, first twelve labels of
-the literal native configuration, all nine cross-frame readouts, and both
+the literal native configuration, all nine overlaps between two frames, and both
 central orders. It is an existence dictionary: no uniqueness, gauge quotient,
 global family, phase transport, smoothness, chart or exhaustion is asserted.
 
-This is first-party composition of accepted declarations. It completes the
-actual-label join anticipated in the retained NativeActualComplementaryFrame
-design, without editing that earlier prototype or copying upstream proof code.
-Dependencies: NativeActualStateEquivalence source SHA256
-1673c508d8546acc57599f0c8cbe8802816b02674d0e927b8bcca4f569c22805;
-NativeComplementaryDictionary source SHA256
-4acd0172c474eeb6fa2306a8317b95a100ef4f673a82683e718c8b075d983e65.
-Their unchanged owners retain source attribution, licenses and dependency pins.
+This is first-party composition of declarations of the package, from
+NativeActualStateEquivalence and NativeComplementaryDictionary. No upstream proof code is copied;
+those modules retain source attribution, licenses and dependency pins.
 Thanks to the native-model, CKM, Lean and mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac
 Newton, letter to Robert Hooke, 1676.
@@ -36,9 +31,9 @@ namespace CompactAlbert.ActualFrameDictionary
 open ActualQuartetStates
 open QuadraticCertificate.ExactCKMConfiguration
 
-/-- The original twelve native readouts, together with the existing ordered
-frame predicate, are equivalent to either central order of an explicit
-special-unitary matrix. No readout or idempotency premise is discarded. -/
+/-- An ordered frame whose points all have overlap 1/3 with the twelve points of
+quartet 0 is the triple of an explicit special-unitary matrix, in one of the two
+central orders, and conversely. No overlap or idempotency premise is discarded. -/
 theorem actual_frame_iff_specialUnitary_central_order
     (p : Fin 3 → Glennie.Albert) :
     (Glennie.Frame p ∧
@@ -62,8 +57,8 @@ theorem actual_frame_iff_specialUnitary_central_order
       (actualQuartetReadouts_iff_literal (p k)).mpr
         ⟨hcoordinate k, hphase k⟩⟩
 
-/-- Two actual complementary ordered frames have all nine cross-readouts
-equal to one third exactly when they have special-unitary central-order
+/-- Two ordered frames, each unbiased to quartet 0, have all nine mutual
+overlaps equal to one third exactly when they have special-unitary central-order
 representatives with zero complex Hilbert-Schmidt inner product. -/
 theorem actual_frame_pair_iff_trace_orthogonal_representatives
     (p q : Fin 3 → Glennie.Albert) :

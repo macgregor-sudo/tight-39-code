@@ -10,7 +10,8 @@ public import Mathlib.RingTheory.MvPolynomial.Ideal
 /-!
 # The ambient polynomial-to-analytic jet kernel
 
-First-party isolated proof, 2026-10-23. No outgoing project license is selected.
+First-party isolated proof.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 The hard direction differentiates actual analytic representatives and extracts
 polynomial coefficients in characteristic zero. There is no assumed Taylor map,
 jet equivalence, Noetherian instance or analytic/formal comparison.

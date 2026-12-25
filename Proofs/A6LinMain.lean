@@ -14,16 +14,16 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 @[expose] public section
 
 /-!
-# Lane LIN: the linear data theorems D1–D4 (top module)
+# The linear data theorems `StmtD1` to `StmtD4` (top module)
 
 `lin_annihilates : StmtD1`, `lin_pivot : StmtD2`, `lin_vanish : StmtD3`, `lin_dim : StmtD4` (statements of
-`W2/interface/A6SpecLin.lean`), for `g = translatedRowModP`, `E = id`, from
-* the row tie `equationLinearMatrix translatedRowModP r a = lRow r [a]` (Q's lane-B2 `equationLinearMatrix_translate_fRow`
-  + the kernel checks `A6LinRunTie*`),
+`A6SpecLin.lean`), for `g = translatedRowModP`, `E = id`, from
+* the row tie `equationLinearMatrix translatedRowModP r a = lRow r [a]`
+  (`RowBridge.equationLinearMatrix_translate_fRow` + the kernel checks `A6LinRunTie*`),
 * the packed-slot checks of `A6LinRunD1/D3/D4/Valid` (sound by `A6LinEngine`, `A6LinChecks`),
-* CHAINMID `RankBridge` (`cutLinearSpace_nil_le_linearAnnihilator`, `le_finrank_cutLinearSpace_nil_of_det`) and Mathlib's
-  triangular determinant (`Matrix.det_of_isUpperTriangular`).
-No kernel evaluation in this module. First-party code.
+* `RankBridge.lean` (`cutLinearSpace_nil_le_linearAnnihilator`,
+  `le_finrank_cutLinearSpace_nil_of_det`) and Mathlib's triangular determinant
+  (`Matrix.det_of_isUpperTriangular`). No kernel evaluation in this module. First-party code.
 -/
 
 open MvPolynomial Module PolynomialJets SliceLemmas QuarticCertificate.PipelineNaturality Finset

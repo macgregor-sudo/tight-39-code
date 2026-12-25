@@ -29,7 +29,7 @@ theorem Cn_pc (ξ : Fin 4 → ℂ) (p c : ℕ) (hp : p < 39) (hc : c < 27) :
   simp only [PartialAction.pack]
   rw [key _ _ (show (27 * p + c) / 27 = p by omega) (show (27 * p + c) % 27 = c by omega)]
 
-/-- The base link: the original `baseQ12` is the literal family at the Book base phases. -/
+/-- The base link: `baseQ12` is the literal family at the base parameter `exactPhases`. -/
 theorem base_link (n : ℕ) : Q12.toComplex (bq n) = Cn exactPhases n := by
   unfold bq Cn
   split_ifs with h

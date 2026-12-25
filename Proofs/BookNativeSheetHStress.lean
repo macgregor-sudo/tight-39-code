@@ -7,7 +7,7 @@ public import GSResidual
 @[expose] public section
 
 /-! The specified native inverse-slice group coordinate transports the fixed-anchor H stresses.
-No reproduction or positivity assumption is used. -/
+No reproduction or positivity assumption is used. Sheet `i` is the family of quartet `i`. -/
 set_option Elab.async false
 set_option maxRecDepth 8192
 noncomputable section
@@ -103,7 +103,7 @@ theorem rawFamily_eq_act (i : Fin 4) (p : FamilyCoordinates)
     rawFamily i p = actC (groupChart (familyGroupCoordinate i p)) (familyCfg i p) :=
   ((slicePH exactPhases exactPhases_unit).right_inv hp).symm
 
-/-- Differentiate the accepted off-shell covariance, in the actual full ambient domain. -/
+/-- Differentiate the off-shell covariance, in the actual full ambient domain. -/
 theorem derivative_covariance {A : CEnd} (hA : A ∈ autC) (C : Cfg) :
     (fderiv ℝ AnalyticDerivative.originalF (actC A C)).comp (actC A) =
       (rowAction A).comp (fderiv ℝ AnalyticDerivative.originalF C) := by
@@ -134,7 +134,7 @@ theorem componentField_annihilates (i : Fin 4) (a : Fin 3) (p : FamilyCoordinate
   rw [← hc]
   exact congrArg (fun L : Cfg →L[ℝ] ℂ => L (actC (groupChart (familyGroupCoordinate i p)) v)) hn
 
-/-- Explicit Hermitian combination, with the accepted factor three and real part. -/
+/-- Explicit Hermitian combination, with the factor three and real part. -/
 theorem realField_apply (i : Fin 4) (w : Blocks) (p : FamilyCoordinates) (q : RealResiduals) :
     realField i w p q = 3 *
       (∑ a : Fin 3, star (sigma (w i) a) * componentField i a p q).re := by

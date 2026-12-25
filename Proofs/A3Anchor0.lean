@@ -11,7 +11,7 @@ public import A3Anchor0Gauge
 /-!
 # Anchor H0: the native binding at every unit phase
 
-Construct the transport, relabelling, quartet and nine representative matrices for anchor H0 and prove
+Construct the transport, relabeling, quartet and nine representative matrices for anchor H0 and prove
 every `AnchorBinding` field, at arbitrary unit phases (resonant ones included).
 -/
 
@@ -24,7 +24,7 @@ namespace Anchor0
 open UnitaryErrorBases NativePolynomial NativePolynomial.ConfigurationResiduals
 open CompactAlbert UnitaryErrorBases.ComplexQuartet
 
-/-- Outcome relabelling of anchor H0: identity on frames 0–3, negation on hidden frames 4–12. -/
+/-- Outcome relabeling of anchor H0: identity on frames 0–3, negation on hidden frames 4–12. -/
 def anchor0τ (f : Fin 13) : Equiv.Perm (Fin 3) :=
   if f.val < 4 then Equiv.refl _ else Equiv.neg (Fin 3)
 

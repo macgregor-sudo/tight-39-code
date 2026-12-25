@@ -25,10 +25,6 @@ original file has no separate copyright/author header, per the upstream THIRD-PA
 Resolved ancestor repository: https://github.com/macgregor-sudo/albert-frame-triple-invariants; retained grant: LICENSES/Native-Albert-Apache-2.0.txt.
 SPDX-License-Identifier: Apache-2.0
 Modification: namespace `Glennie.CubicJordan` renamed to `CKM.NativeDerivationTriality.Reuse.CubicJordan`; bodies unchanged.
-
-Second-hand copy: this file is identical to the earlier source port `RealOrbitSlice/Reuse/CubicJordan.lean`
-(sha256 b19ca8891e7f3ad46169f7e7374f428c29f2d65952c60174e017d0f933dcc6c3, package claude-real-orbit-slice-2026-10-24) except that the
-namespace `RealOrbitSlice.Reuse` is renamed `CKM.NativeDerivationTriality.Reuse` and module names are flattened.
 -/
 
 @[expose] public section

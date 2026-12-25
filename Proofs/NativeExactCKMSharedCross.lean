@@ -6,24 +6,25 @@ public import LiteralComplexCharacterNorm
 public import NativeCoordinateTracePairing
 
 /-!
-# The54 original cross equations among shared CKM frames0–3
+# The54 original cross equations among frames 0–3, those of quartet 0
 
-Different phase frames reduce to the single scalar expression
+Two different frames among 1–3 reduce to the single scalar expression
 1+character(delta)+character(epsilon-delta), where epsilon is their nonzero
 frame difference and delta is the outcome difference. Its squared norm is3
 by six scalar cases; normalized rank-one products therefore have trace1/3.
 Coordinate/phase products use only the unit character norm. The actual native
 trace dictionary and original point-coordinate packing retain all labels.
 
-Only character_add is reused from the accepted q1 frame module; no hidden
+Only character_add is reused from the q1 frame module; no hidden
 cross equations are imported or proved. First-party composition and finite
 scalar proofs; no third-party proof body copied. Existing native/mathlib
-Apache-2.0 notices remain with their source owners: compact-albert-recognition
+Apache-2.0 notices remain with their source modules: compact-albert-recognition
 40d3b344180d9ddb78aaa2876873377c1e631515, mathlib
 065356127b1dc0016f66b7283ce0ce2c4055aa55; Lean4.35.0-rc2.
 Thanks to the original CKM construction, native-model and Lean/mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.”
-— Isaac Newton, letter to Robert Hooke,1676. No release license assigned.
+— Isaac Newton, letter to Robert Hooke,1676.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 @[expose] public section
@@ -210,7 +211,7 @@ theorem shared_cross_row_val (f g : Fin 4) (hfg : f < g) (a b : Fin 3) :
         3 * a.val + b.val :=
   gNumber_cross_val (sharedFramePair f g hfg) a b
 
-/-- All54 original value rows at the literal shared1053-variable CKM point. -/
+/-- All54 original value rows at the configuration P(ξ_*) (`exactPhases`). -/
 theorem shared_cross_value_zero (f g : Fin 4) (hfg : f < g) (a b : Fin 3) :
     valueRow (1/2 : ℝ) (1/3 : ℝ) pointCoordinates
       (gNumber (gCross (sharedFramePair f g hfg) a b)) = 0 := by
@@ -227,7 +228,7 @@ theorem shared_cross_eval_zero (f g : Fin 4) (hfg : f < g) (a b : Fin 3) :
   rw [gRow_eval]
   exact shared_cross_value_zero f g hfg a b
 
-/-- The identical evaluations reject changed value1, without an extra premise. -/
+/-- In particular the value is not 1 (a sanity check). -/
 theorem shared_cross_changed_value_control (f g : Fin 4) (hfg : f < g) (a b : Fin 3) :
     MvPolynomial.eval pointCoordinates
       (NativePolynomial.ConfigurationResiduals.gRow (1/2 : ℝ) (1/3 : ℝ)

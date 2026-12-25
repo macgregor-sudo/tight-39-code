@@ -3,9 +3,10 @@ public import PairingDefinitions
 public import NativePhaseA6
 public import NativePhaseRealSheetIsolation
 @[expose] public section
-/-! Native adapter for an existential-witness A6 interface. Not a standalone
-Challenge import closure; the compact germ definitions and A5 constructors
-must be supplied separately. Existing source provenance remains unchanged. -/
+/-! The result on the complex local algebra (`A6` in the Lean names), stated with its rows,
+families, pullbacks and prime ideals as existential witnesses: `native_A6_witnesses`.
+It is derived from `native_phase_A6`. Native adapter for an existential-witness interface, not a
+standalone Challenge import closure. Existing source provenance remains unchanged. -/
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace Option2StatementA6Witness

@@ -4,7 +4,8 @@ public import BookSheetConjugation
 
 @[expose] public section
 
-/-! Literal D6 sheet1/E01 against the unchanged T1-conjugation formula, all1053 coordinates. -/
+/-! The direction column `E01` of quartet 1 against the T1-conjugation formula, all 1053
+coordinates. -/
 set_option Elab.async false
 namespace Option2.NativeStress.BookHT.TangentCoordinates
 

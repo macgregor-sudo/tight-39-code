@@ -5,8 +5,8 @@ public import NativeRealSliceDerivative
 
 @[expose] public section
 
-/-! The actual raw-family derivative in the explicit entire-extension
-coordinates. Parameter inversion is the existing derivation-coordinate
+/-! The derivative of the raw family (62 parameters, before projection to the slice) in the
+explicit entire-extension coordinates. Parameter inversion is the existing derivation-coordinate
 equivalence and the two sum/product coordinate equivalences. -/
 
 noncomputable section
@@ -87,7 +87,7 @@ theorem packedRawDerivative_injective (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ
   apply PhaseRankA6.packEquiv.injective
   exact h
 
-/-- Every actual anchor's complex derivative, identified with the proved A5
+/-- The complex derivative for every quartet H, identified with the proved
 real derivative rather than an assumed complex rank witness. -/
 theorem rawExtension_fderiv_eq_complexMap (H : Fin 4) (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) :
     (fderiv ℂ (PhaseEntireFamiliesA6.rawExtension H ξ hξ) 0).toLinearMap =

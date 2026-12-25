@@ -6,11 +6,12 @@ public import LiteralNativeQuartetBinder
 @[expose] public section
 
 /-!
-One actual native39-point definition at the rational phases from MASTER6.3
-and exact_point_binder.py, using the existing native outer product, basis,
-complex plane and cube root with positive imaginary part. Point/outcome labels are fixed
-before coordinate packing; no orthogonality search, modular lift, Tits gauge
-or normalized two-phase monomial family defines this point.
+The configuration P(ξ_*) of 39 points: the family in equation (7) of the paper at its
+rational base parameter ξ_* (phases
+`exactPhases`), using the existing native outer product, basis,
+complex plane and cube root with positive imaginary part. Point/outcome labels are
+fixed before coordinate packing; no orthogonality search, modular lift, Tits
+normalization or normalized two-phase monomial family defines this point.
 
 The first12 points reuse the existing coordinate/phase anchor definitions.
 The remaining27 are explicit native vv*/3 field formulas with complex
@@ -27,7 +28,8 @@ upstream https://github.com/macgregor-sudo/compact-albert-recognition at
 mathlib065356127b1dc0016f66b7283ce0ce2c4055aa55.
 Thanks to the original family, native-model, Lean and mathlib contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac
-Newton, letter to Robert Hooke,1676. No release license is selected here.
+Newton, letter to Robert Hooke,1676.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 noncomputable section
@@ -39,12 +41,12 @@ open NativePolynomial.ConfigurationResiduals
 open NativePolynomial.ConfigurationResiduals.MixedCoefficients
 open UnitaryErrorBases.ComplexQuartet UnitaryErrorBases.ThreeCycleFourier
 
-/-- The four EXACT rational unit-circle phases, in original A,B,C,D order. -/
+/-- The paper's base parameter ξ_*, (A,B,C,D) = (ξ_1,…,ξ_4): rational unit complex numbers. -/
 def exactPhases : Fin 4 → ℂ :=
   ![(3 + 4 * Complex.I) / 5, (5 + 12 * Complex.I) / 13,
     (15 + 8 * Complex.I) / 17, (21 + 20 * Complex.I) / 29]
 
-/-- Native labelled family, with s naming a frame and t its outcome. -/
+/-- The family at ξ_*: q numbers the lobe, s the frame in it, the outcome t the point in it. -/
 def nativeFamilyPoint (q : Fin 4) (s t : PhaseIndex) : Glennie.Albert :=
   if q = 0 then literalNativePhasePoint s t
   else if q = 1 then
@@ -88,7 +90,7 @@ theorem pointValues_pointCoordinates (i : Fin 39) :
     exact Nat.add_comm _ _
   simp only [pointValues, pointCoordinates, hIndex, Equiv.symm_apply_apply]
 
-/-- Complete original point21, including the sign from left multiplication by n. -/
+/-- The coordinates of point 21, including the sign from left multiplication by n. -/
 theorem nativePoint21_readout :
     nativePoint (21 : Fin 39) =
       (⟨1/3, 1/3, 1/3,
@@ -107,14 +109,14 @@ theorem nativePoint21_readout :
       Complex.mul_re, Complex.mul_im, Complex.div_re, Complex.div_im,
       Complex.normSq_apply, smul_eq_mul]
 
-/-- The native upper02/e7 coordinate is POSITIVE4/13 at this labelled point. -/
+/-- The native upper02/e7 coordinate is POSITIVE4/13 at this labeled point. -/
 theorem point21_native_e7_value :
     pointCoordinates (variableIndex (21 : Fin 39) (18 : Fin 27)) = (4/13 : ℝ) := by
   change pointValues pointCoordinates (21 : Fin 39) (18 : Fin 27) = _
   rw [pointValues_pointCoordinates, nativePoint21_readout]
   rfl
 
-/-- Reversing that SAME native coordinate's sign is rejected. -/
+/-- In particular that coordinate does not have the opposite sign (a sanity check). -/
 theorem point21_native_e7_changed_sign :
     pointCoordinates (variableIndex (21 : Fin 39) (18 : Fin 27)) ≠ (-4/13 : ℝ) := by
   rw [point21_native_e7_value]

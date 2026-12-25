@@ -9,7 +9,7 @@ public import Mathlib.Data.Matrix.Mul
 # Restriction of polynomials to a linear slice
 
 Let `K` be a field and `B : Matrix (Fin n) (Fin m) K`. The columns of `B` span a linear
-subspace `U ⊆ K^n` of dimension at most `m`; the rows of `B` give a parametrisation
+subspace `U ⊆ K^n` of dimension at most `m`; the matrix `B` gives a parametrisation
 `K^m → U`, `y ↦ B y`. Pulling back polynomial functions along this parametrisation is the
 `K`-algebra homomorphism
 
@@ -19,6 +19,9 @@ This file sets up the linear forms (homogeneous polynomials of degree one), iden
 linear form with its coefficient vector, and proves that a linear form is killed by
 `restrict B` exactly when its coefficient vector annihilates the column space of `B`,
 i.e. `c ᵥ* B = 0`.
+
+In this file and the other `Slice*` files, "the slice" is the linear subspace `U`. It is not the
+affine slice through `P(ξ)` normal to the orbit (`sliceSet`), which is the slice of the paper.
 -/
 
 open MvPolynomial

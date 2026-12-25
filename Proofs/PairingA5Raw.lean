@@ -5,18 +5,18 @@ public import A5Main
 @[expose] public section
 
 noncomputable section
-/- Inline after the checked native algebra/coordinates. This is the actual
- native automorphism saturation, with no label permutations. The four branch
- parametrizations and the chosen normal-slice chart are not replaced by it. -/
+/- The action of an automorphism on a configuration and `saturation`, the union of the
+ orbits of the points of a set, are defined in PairingDefinitions.lean. No relabeling
+ is included. -/
 namespace Option2StatementA5
 open Glennie NativePolynomial CKM.NativeTightCode
 
 end Option2StatementA5
 
-/- Concrete raw family constructors. The bilinear product is constrained by
- its full native coordinate formula, not by conclusions about its solutions.
- A statement must existentially supply it with NativeProduct; no arbitrary
- product premise is intended. Native prodC supplies the exact witness. -/
+/- The families before projection to the slice (`rawMap` with 70 parameters, `rawMap62`) and
+ `commonMap` are defined in PairingDefinitions.lean, for a bilinear product `m`. A statement
+ about them supplies `m` with `NativeProduct m`: `m` is the Jordan product in the 27
+ coordinates. `native_product_exists` gives one. -/
 namespace Option2StatementA5Raw
 open Glennie NativePolynomial CKM.NativeFirstOrder
 open Option2StatementA5Anchor Option2StatementA5

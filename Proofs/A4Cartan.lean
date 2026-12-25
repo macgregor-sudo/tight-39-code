@@ -9,7 +9,8 @@ public import A4KClassify
 # The common Cartan `t = Der(J)^K` and the actual roots of `s`
 
 `commonCartan` is the actual Lie algebra of native Jordan derivations commuting with both `K`
-generators. It lies in the ordered diagonal fixer `s` (a `K`-invariant derivation preserves
+generators. It lies in the ordered diagonal fixer `s`, the derivations that vanish on the diagonal
+idempotents `e₀, e₁, e₂` (a `K`-invariant derivation preserves
 `J^K = ℝ e₀ ⊕ ℝ e₁ ⊕ ℝ e₂`, and a derivation of three real fields vanishes), is abelian of dimension
 four, and is self-centralizing in `s`. Under `psi` (second projection, slot `o12`) it is the span of
 the four plane rotations, the skew-adjoint commutant of the `K`-action on `o12`, whose plane characters

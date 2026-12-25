@@ -45,7 +45,7 @@ theorem sparseShapeEntry_eq (h : Q12) (s : RowShape) (P : Fin 1053 → Q12) (a :
   unfold sparseShapeEntry fastShapeEntry
   rw [h1, h2]
 
-/-- Skip zero row values before multiplying by their exact frozen H weights. -/
+/-- Skip zero row values before multiplying by their exact H weights. -/
 def sparseContraction (entries : List Entry) (spec : HSpec)
     (h : Q12) (P : Fin 1053 → Q12) (c : Fin 1053) : Q12 :=
   (((entries.filter fun e => (labelSlots e.label).contains (variableSlot c)).map fun e =>

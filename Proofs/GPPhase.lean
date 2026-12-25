@@ -10,13 +10,14 @@ public import GPResonance
 
 `PhaseTorus` is the native unit-phase torus `{ξ : Fin 4 → ℂ // IsUnitPhase ξ}` (an abbreviation only).
 For an ordinary complex polynomial `p` in the four phase variables, `GoodAvoid p` is the set of phases
-satisfying A5's twelve nonresonance tests (`IsGoodPhase`) with `eval ξ p ≠ 0`. By the resonance
-binding it is the nonvanishing locus of `resonancePoly * p`, so for `p ≠ 0` it is open and dense, and
-every phase is the limit of a sequence of such phases different from it.
+satisfying the twelve nonresonance tests of `A5Defs` (`IsGoodPhase`) with `eval ξ p ≠ 0`. By the
+resonance binding it is the nonvanishing locus of `resonancePoly * p`, so for `p ≠ 0` it is open and
+dense, and every phase is the limit of a sequence of such phases different from it.
 
 The four unit phases are the parameters of the deformation of the 39-point code in Cohn–Kumar–Minton,
 arXiv:1308.3188v4, p.49 (the code itself at `ξ = 1`); that text asserts the family and states nothing about
-genericity of the parameters. The correspondence of its `ξ₁, …, ξ₄` with `ξ 0, …, ξ 3` is not fixed here.
+genericity of the parameters. Its `ξ₁, …, ξ₄` are
+`ξ 0, …, ξ 3` here, by the table of `P(ξ)`, equation (7) of the paper; Lean does not state this.
 -/
 
 noncomputable section
@@ -28,7 +29,7 @@ namespace CKM.NativeGoodPhase
 /-- The native four-phase torus. -/
 abbrev PhaseTorus := {ξ : Fin 4 → ℂ // IsUnitPhase ξ}
 
-/-- Good phases avoiding the zero set of `p`. -/
+/-- Good phases (nonresonant parameters in the paper) avoiding the zero set of `p`. -/
 def GoodAvoid (p : MvPolynomial (Fin 4) ℂ) : Set PhaseTorus :=
   {u : PhaseTorus | IsGoodPhase u.1 ∧ eval u.1 p ≠ 0}
 

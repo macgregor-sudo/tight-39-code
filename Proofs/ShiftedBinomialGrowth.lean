@@ -107,8 +107,9 @@ theorem enat_bound_of_shifted_binomial_bounds
     _ = (a * cl + b) * (cu + cl + 2) ^ d * (N + 1) ^ d := by
       rw [mul_pow, mul_assoc]
 
-/-- The literal quartic envelope and a shifted four-branch lower bound leave
-at most degree-61 growth. The constant and both fixed shifts are uniform. -/
+/-- An upper bound with leading term `4 * (N + cu + 62).choose 62` and a shifted lower bound with
+the same leading coefficient leave at most degree-61 growth. The constant and both fixed shifts
+are uniform. -/
 theorem exists_degree_sixty_one_bound
     (L B : ℕ → ℕ∞) (cu cl : ℕ) (hMono : Monotone L)
     (hUpper : ∀ N : ℕ, L N + B (N + cu) ≤

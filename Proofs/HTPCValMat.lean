@@ -6,7 +6,7 @@ public import DirKTransfer
 @[expose] public section
 
 /-!
-# Complex derivation extensions `A_j`, the anchor operators `N_j = A_j − K_j`, and their support
+# Complex derivation extensions `A_j`, the operators `N_j = A_j − K_j`, and their support
 (first-party)
 
 * `aMat j = ½ · (2 A_j)` with `2 A_j = aZ j ∈ ℤ[i]` read from the certificate's derivation extensions
@@ -15,7 +15,7 @@ public import DirKTransfer
   (`dirDer_props`), from the 24 integer generator checks `gen_ok_*`.
 * `nZ j = aZ j − kZ j = 2 N_j`: kernel checks `nCheck j` give the support statement `nZ_support`
   (`N_j[c,n] ≠ 0 → c, n ∈ J_{s(j)}`) and `nZ_unit` (`N_j e = 0`), with `J_s` = diagonal plus the three
-  planes of window `s` (`jMem`).
+  coordinate planes belonging to quartet `s` (`jMem`).
 -/
 
 set_option autoImplicit false
@@ -136,14 +136,14 @@ def dirDer {R : Type*} [CommRing R] (ι : Q12 →+* R) (y : Fin 24 → R) : Fin 
 theorem dirDer_props {R : Type*} [CommRing R] (ι : Q12 →+* R) (y : Fin 24 → R) : GoodOp (dirDer ι y) :=
   goodOp_sum Finset.univ y _ (aMat_good ι)
 
-/-! ## The anchor operators and their support -/
+/-! ## The operators `N_j` and their support -/
 
 def nZ (j : Fin 24) (k c : Fin 27) : GaussianInt := aZ j k c - kZ j k c
 
-/-- Window of plane `p` (coordinates `3+2p, 4+2p`): W0 {0,4,8}, W1 {1,6,11}, W2 {2,7,9}, W3 {3,5,10}. -/
+/-- Quartet of plane `p` (coordinates `3+2p, 4+2p`): 0 {0,4,8}, 1 {1,6,11}, 2 {2,7,9}, 3 {3,5,10} -/
 def winOf (p : ℕ) : ℕ := [0, 1, 2, 3, 0, 3, 1, 2, 0, 2, 3, 1].getD p 4
 
-/-- Membership in `J_s` = diagonal ⊕ the three planes of window `s`. -/
+/-- Membership in `J_s` = diagonal ⊕ the three coordinate planes belonging to quartet `s`. -/
 def jMem (s : ℕ) (c : Fin 27) : Bool := decide (c.val < 3) || winOf ((c.val - 3) / 2) == s
 
 def sheetOf (j : Fin 24) : ℕ := match aPairOf j with | none => 4 | some pr => pr.1

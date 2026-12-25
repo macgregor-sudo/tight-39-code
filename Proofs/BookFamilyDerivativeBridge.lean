@@ -6,7 +6,7 @@ public import A5AnchorF
 
 @[expose] public section
 
-/-! The accepted actual solution families differentiate to the original packed kernel.
+/-! The actual solution families differentiate to the original packed kernel.
 This module supplies no D6-to-family equality; that literal binding is separate. -/
 set_option Elab.async false
 noncomputable section

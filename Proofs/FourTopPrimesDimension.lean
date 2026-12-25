@@ -9,12 +9,12 @@ public import MinimalPrimeExhaustion
 @[expose] public section
 
 /-!
-# Four top-dimensional minimal primes and their localized ideals (part C)
+# Four top-dimensional minimal primes and their localized ideals
 
-Dimension-hypothesis form of the contract `FOUR-TOP-PRIMES-LOCALIZATION-CONTRACT.md`.
-The general theorem is stated for any finite index type; the contract-named theorem
-specialises to `Fin 4`, dimension `62`, drop `61`, with the contract's `[IsNoetherianRing R]`
-(unused by the proof).
+The general theorem is stated for any finite index type and takes the dimensions as hypotheses.
+`top_minimalPrimes_and_localized_ideal_eq` is the case of four primes whose quotients have dimension
+`62`, with a colon quotient of dimension at most `61`; its hypothesis `[IsNoetherianRing R]` is not
+used by the proof.
 -/
 
 namespace FourTopPrimes
@@ -109,7 +109,7 @@ theorem top_minimalPrimes_and_localized_ideal_eq_general {R : Type*} [CommRing R
     exact map_localization_eq_primeSpectrum Finset.univ P I K hContain hKJ i
       (Finset.mem_univ i) (hC1 _ (hDim i)) (fun j _ hji => hInc i j hji)
 
-/-- The contract's exact boundary (`Fin 4`, dimension 62, drop ≤ 61). -/
+/-- The case of four primes: quotients of dimension 62, colon quotient of dimension at most 61. -/
 theorem top_minimalPrimes_and_localized_ideal_eq {R : Type*} [CommRing R] [IsNoetherianRing R]
     (I : Ideal R) (P : Fin 4 → PrimeSpectrum R)
     (hDistinct : Function.Injective P)

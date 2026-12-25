@@ -14,24 +14,25 @@ public import A5Chart
 
 Notation. `P = literalCfg ξ₀` is A3's literal 39-point configuration (original labels, 1053 real
 coordinates), `G = autC` the full native automorphism group and `slicePH` the analytic slice chart of
-the group/slice package, `N = normalC ξ₀` (dimension 1001).
+`GSSlice.lean`, `N = normalC ξ₀` (dimension 1001).
 
 **Anchored model (A3's bindings).** For each anchor `H`, A3 proves
 `anchorΨ H (literalPoint ξ (anchorRelabel H i)) = stdAnchored q W i` with a signed native transport
-`anchorΨ H` (identity or `T⁻¹`), a frame/outcome relabelling, the quartet `q = anchorQuartet ξ H`
+`anchorΨ H` (identity or `T⁻¹`), a frame/outcome relabeling, the quartet `q = anchorQuartet ξ H`
 (the standard complex quartet conjugated by the diagonal unitary `quartetConj ξ H`) and a unitary
 error basis `W` in gauge form `W l = c l • (L * E_(σ l)(d) * R)`, `E = monomialFamily`, `d` the
 anchor's phase triple. All these data are explicit functions of `ξ`.
 
 **Raw fixed-quartet family.** `preCfg ξ₀ H g h d` keeps the quartet of anchor `H` fixed and puts
 the hidden matrix `c l • (g * L * E_(σ l)(d) * R * hᴴ)` (with `L, R, c, σ` frozen at `ξ₀`) in label
-`l`, transported back to the original labels. In the brief's notation this is the eighteen-parameter
-model `Ψ(g', h', d) = g' E(d) h'ᴴ` with `g' = g L`, `h' = h Rᴴ`, read at label `σ l` and rephased by
-the cube root of unity `c l`; the constants come from A3's binding at `ξ₀`. At `g = h = 1`,
-`d = d_H(ξ₀)` it is `P` (`preCfg_base`). `preMap` reads `g, h` through the `SU(3)` chart `suExp`
-and `d` through the torus chart `torusPhase`; `rawMap` saturates by `G` through `groupChart`
-(52 + 8 + 8 + 2 = 70 parameters); `rawMap62` fixes `h = 1` (the proved complement of the
-eight-dimensional kernel).
+`l`, transported back to the original labels. This is equation (17) of the paper, the
+eighteen-parameter model `Ψ(g', h', d) = g' E(d) h'ᴴ` with `g' = g L`, `h' = h Rᴴ`, read at label
+`σ l` and rephased by the cube root of unity `c l`; the constants come from A3's binding at `ξ₀`. At
+`g = h = 1`, `d = d_H(ξ₀)` it is `P` (`preCfg_base`). `preMap` reads `g, h` through the `SU(3)`
+chart `suExp` and `d` through the torus chart `torusPhase`; `rawMap` saturates by `G` through
+`groupChart` (52 + 8 + 8 + 2 = 70 parameters); `rawMap62` fixes `h = 1` (the proved complement of
+the eight-dimensional kernel). *Raw* is said both of `preCfg` and of its saturations `rawMap` and
+`rawMap62`: none of them has been projected to the slice.
 
 **Common family.** `commonMap ξ₀ (D, θ) = groupChart D • P(ξ₀ · e^{iθ})` (52 + 4 parameters).
 
@@ -51,7 +52,8 @@ namespace CKM.NativeFourFamily
 
 /-! ## Phases -/
 
-/-- The explicit good-phase predicate: unit phases and all twelve signed anchor phases have cube `≠ 1`. -/
+/-- The phase is nonresonant (*good*, in the Lean names): unit phases, and all twelve entries of the
+phase triples `d_H(ξ)` have cube `≠ 1`. -/
 def IsGoodPhase (ξ : Fin 4 → ℂ) : Prop :=
   IsUnitPhase ξ ∧ ∀ (H : Fin 4) (j : Index), anchorPhases ξ H j ^ 3 ≠ 1
 
@@ -90,7 +92,7 @@ def anchorΨinv : Fin 4 → Glennie.Albert →ₗ[ℝ] Glennie.Albert
   | 2 => transportT 1
   | 3 => transportT 2
 
-/-- A3's frame/outcome relabelling. -/
+/-- A3's frame/outcome relabeling. -/
 def anchorRelabel : Fin 4 → Equiv.Perm (Fin 39)
   | 0 => pointRelabel (Equiv.refl _) Anchor0.anchor0τ
   | 1 => pointRelabel Anchor1.fperm1 Anchor1.tau1
@@ -111,14 +113,14 @@ def quartetConj (ξ : Fin 4 → ℂ) : Fin 4 → TitsComplexMatrix
   | 2 => Anchor2.g2 ξ
   | 3 => Anchor3.g3 ξ
 
-/-- Left gauge `L` of A3's gauge form. -/
+/-- Left factor `L` of A3's gauge form. -/
 def gaugeLeft (ξ : Fin 4 → ℂ) : Fin 4 → Mat
   | 0 => Anchor0.gaugeL ξ
   | 1 => Anchor1.asMat (Anchor1.Lg ξ)
   | 2 => Anchor2.gaugeL ξ
   | 3 => Anchor3.gaugeL3
 
-/-- Right gauge `R` of A3's gauge form. -/
+/-- Right factor `R` of A3's gauge form. -/
 def gaugeRight (ξ : Fin 4 → ℂ) : Fin 4 → Mat
   | 0 => Anchor0.gaugeR ξ
   | 1 => Anchor1.asMat (Anchor1.Rg ξ)
@@ -233,13 +235,13 @@ def phaseDer (ξ₀ : Fin 4 → ℂ) : (Fin 4 → ℝ) →L[ℝ] Cfg :=
 def commonDer (ξ₀ : Fin 4 → ℂ) : CommonParam →L[ℝ] Cfg :=
   fderiv ℝ (commonMap ξ₀) 0
 
-/-! ## The right gauge and the quartet fixer -/
+/-! ## The infinitesimal right gauge and the quartet fixer -/
 
 /-- Infinitesimal right multiplication `(a, B) ↦ (0, B Z)`. -/
 def rightDer (Z : TitsComplexMatrix) : Module.End ℝ Glennie.Albert :=
   nativeRightMultiply Z - nativeRightMultiply 0
 
-/-- The right gauge of anchor `H`, transported to the original frame, in coordinates. -/
+/-- The infinitesimal right gauge of anchor `H`, transported to the original frame. -/
 def gaugeDer (H : Fin 4) (k : Fin 8 → ℝ) : CEnd :=
   coordEnd (anchorΨinv H ∘ₗ rightDer (suMat k) ∘ₗ anchorΨ H)
 
@@ -254,7 +256,7 @@ def quartetFixer (ξ₀ : Fin 4 → ℂ) (H : Fin 4) : Submodule ℝ CEnd :=
 
 /-! ## Slices -/
 
-/-- The slice coordinate of `y` (its `normalC` component in the group/slice chart). -/
+/-- The slice coordinate of `y` (its `normalC` component in the chart `slicePH`). -/
 def sliceRep (ξ₀ : Fin 4 → ℂ) (hξ₀ : IsUnitPhase ξ₀) (y : Cfg) : ↥(normalC ξ₀) :=
   ((slicePH ξ₀ hξ₀).symm y).2
 

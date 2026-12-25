@@ -5,7 +5,7 @@ public import BookLiteralFamilyBindings
 
 @[expose] public section
 
-/-! Exact six-root parameter directions in the accepted SU3 family; every original label retained. -/
+/-! Exact six-root parameter directions in the SU(3) family; every original label retained. -/
 set_option Elab.async false
 noncomputable section
 namespace Option2.NativeStress.BookHT.TangentCoordinates

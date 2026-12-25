@@ -6,15 +6,15 @@ public import A5Fixer
 @[expose] public section
 
 /-!
-# The derivative kernel of the saturated family is the right gauge (piece RANK)
+# The derivative kernel of the saturated family is the infinitesimal right gauge
 
-`preDer` is injective on all eighteen parameters at every unit phase (MASTER §6.7: the identity label
+`preDer` is injective on all eighteen parameters at every unit phase: the identity label
 gives `X = Y`-type agreement, the clock and shift labels force a scalar, tracelessness kills it, then
-the `(0,2)` label kills the torus direction). An element `(D, X, Y, e)` of `ker rawDer` has
+the `(0,2)` label kills the torus direction. An element `(D, X, Y, e)` of `ker rawDer` has
 `D` vanishing on the quartet points (`preVar` does not move them), so `D = gaugeDer H k`
 (`mem_quartetFixer_iff`); `gaugeDer H k • P = -preDer (0, k, 0)` then forces `(X, Y, e) = (0, k, 0)`.
-Hence the kernel is exactly the eight-dimensional right gauge, and the complement `h = 1` gives an
-injective 62-parameter derivative.
+Hence the kernel is exactly the eight-dimensional infinitesimal right gauge, and the complement
+`h = 1` gives an injective 62-parameter derivative.
 -/
 
 noncomputable section
@@ -122,7 +122,7 @@ private lemma rank_Ψ_Ψinv (H : Fin 4) (x : Glennie.Albert) : anchorΨ H (ancho
 private lemma rank_Ψinv_eq_zero {H : Fin 4} {x : Glennie.Albert} (h : anchorΨinv H x = 0) : x = 0 := by
   rw [← rank_Ψ_Ψinv H x, h, map_zero]
 
-/-- The hidden outcome-0 point of label `l`. -/
+/-- The value at point 0 of the frame with label `l`. -/
 private lemma rank_stdAnchoredVar_label (V : Family) (l : Label) :
     stdAnchoredVar V ⟨12 + 3 * (hiddenFrameEquiv l).val, by have := (hiddenFrameEquiv l).isLt; omega⟩ =
       hiddenVec (V l) := by
@@ -138,7 +138,7 @@ private lemma rank_stdAnchoredVar_low (V : Family) (j : Fin 39) (hj : j.val < 12
     stdAnchoredVar V j = 0 := by
   simp only [stdAnchoredVar, hj, ↓reduceDIte]
 
-/-- Core matrix computation of MASTER §6.7. -/
+/-- The matrix computation behind `rank_preVar_eq_zero`. -/
 private lemma rank_matrix_core (L R X Y : Mat) (d : PhaseTriple) (δ : Index → ℂ)
     (hL : Lᴴ * L = 1) (hR : R * Rᴴ = 1) (hX : X.trace = 0)
     (h : ∀ m, X * L * monomialFamily d m * R + L * monomialFamily d m * R * Yᴴ +
@@ -207,7 +207,7 @@ private lemma rank_suMat_zero : suMat 0 = 0 := by simp [suMat]
 
 /-! ## The eighteen-parameter derivative is injective -/
 
-/-- `preVar p = 0` forces `p = 0` (MASTER §6.7). -/
+/-- `preVar p = 0` forces `p = 0`. -/
 private lemma rank_preVar_eq_zero {ξ₀ : Fin 4 → ℂ} (hξ₀ : IsUnitPhase ξ₀) (H : Fin 4) (p : PreParam)
     (hp : preVar ξ₀ hξ₀ H p = 0) : p = 0 := by
   set V := hidVar ξ₀ H (anchorTriple ξ₀ hξ₀ H) (suMat p.1) (suMat p.2.1)

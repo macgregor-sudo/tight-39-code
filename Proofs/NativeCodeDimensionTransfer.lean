@@ -15,13 +15,13 @@ open CKM.NativeFirstOrder CKM.NativeGroupSlice CKM.NativeFourFamily
 open CKM.NativeUnlabelledSlice CKM.NativeGoodPhase
 open PhasePivotA6 PhasePivotLocusA6
 
-/-- The source locus is exactly the same named nonempty open dense locus
-already carrying the admitted A6 and good-phase accumulation outputs. -/
+/-- The source locus is the nonempty open dense locus of the theorems on the
+complex local algebra and on accumulation at the original code. -/
 theorem nativeAdmittedGoodLocus_eq_nativeA6Locus :
     nativeAdmittedGoodLocus = PhaseA6.nativeA6Locus := rfl
 
 /-- Actual native quotient/code transfer of the ten-dimensional upper bound.
-The source is the whole finite slice quotient and its map is the frozen native
+The source is the whole finite slice quotient and its map is the native
 open embedding, so its range is a genuine CodeModuli neighborhood. -/
 theorem code_neighborhood_ind_le_ten_of_slice (u : NativePhaseTorus)
     (W : Set Cfg) (hP : literalCfg u.1 ∈ W)

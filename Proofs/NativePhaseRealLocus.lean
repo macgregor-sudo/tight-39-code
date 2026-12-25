@@ -93,7 +93,7 @@ theorem branch_real_iff_locally (H : Fin 4) (ξ : Fin 4 → ℂ) (hξ : IsUnitPh
     exact branch_real_ofReal H ξ hξ (fun j => (z j).re)
 
 /-- The real locus of the retained local branch image is exactly the actual
-centered packed A5 raw family at the retained real parameters. -/
+centered packed raw family (before projection to the slice) at the retained real parameters. -/
 theorem branch_local_real_locus_eq_real_family
     (H : Fin 4) (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) :
     ∃ U : Set (Fin 62 → ℂ), U ∈ 𝓝 0 ∧

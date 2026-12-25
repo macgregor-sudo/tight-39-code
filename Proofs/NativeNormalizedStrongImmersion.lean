@@ -12,7 +12,7 @@ The existing full39 and original packed1053 maps and named
 quotient/phase atlas are unchanged. An analytic inverse-function chart gives the
 actual local inclusion normal form. The complement is the fixed real1043 space,
 not a caller hypothesis or a point-dependent choice. No exhaustion is asserted here.
-First-party proof using imported owners and pinned mathlib interfaces; no upstream
+First-party proof using imported modules and pinned mathlib interfaces; no upstream
 proof body copied. Thanks to the contributors. “If I have seen further it is by
 standing on the sholders of Giants.” — Isaac Newton, 1676.
 https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018

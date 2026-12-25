@@ -9,7 +9,8 @@ public import A3Anchor0Gauge
 # Anchor H2: the nine hidden representatives and their gauge relation
 
 * `anchor2W ξ hξ (a, b) = χ(ab − a) • (L · M_d(a, b) · R)` with `d = anchorPhases ξ 2`,
-  `L = G_L · diag(1, −C⁻¹, (CD)⁻¹)` (`G_L = −[[1,0,0],[0,0,1],[0,1,0]]`), `R = diag(−1, −C, −CD)`.
+  `L = G_L · diag(1, −C⁻¹, (CD)⁻¹)` (`G_L = −[[1,0,0],[0,0,1],[0,1,0]]`), `R = diag(−1, −C, −CD)`;
+  here `χ(t) = ω^t`.
 * Unitary-error-basis property and the first-order dimension `18 + 2 r(d_H2)`, at every unit phase.
 * The three family identities: the `T₂⁻¹`-images of the hidden literal points are `χ(t) • W l`.
 -/
@@ -129,7 +130,7 @@ theorem famA (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (s t i j : Index) :
     (try simp only [Anchor0.omega_cube, Anchor0.omega_pow_four, Anchor0.omega_pow_five,
       Anchor0.omega_pow_six, Anchor0.omega_pow_seven])
 
-/-- Literal frames `4 + s` (group-0 hidden matrices): label `(s, 2)`, outcome factor `χ t`. -/
+/-- Literal frames `4 + s` (lobe 1): label `(s, 2)`, outcome factor `χ t`. -/
 theorem famB (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (s t i j : Index) :
     imgTwo (χ t) (χ (s + t)) i j = χ t * anchor2W ξ hξ (s, 2) i j := by
   rw [anchor2W_apply, imgTwo_apply]
@@ -153,7 +154,7 @@ theorem famB (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (s t i j : Index) :
     (try simp only [Anchor0.omega_cube, Anchor0.omega_pow_four, Anchor0.omega_pow_five,
       Anchor0.omega_pow_six, Anchor0.omega_pow_seven, Anchor0.omega_pow_eight])
 
-/-- Literal frames `10 + s` (group-2 hidden matrices) at outcome `−t`: label `(−s, 1)`, factor `χ t`. -/
+/-- Literal frames `10 + s` (lobe 3) at outcome `−t`: label `(−s, 1)`, factor `χ t`. -/
 theorem famC (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ) (s t i j : Index) :
     imgNj (ξ 2 * χ (-t)) (ξ 3 * χ (s + -t)) i j = χ t * anchor2W ξ hξ (-s, 1) i j := by
   rw [anchor2W_apply, imgNj_apply]

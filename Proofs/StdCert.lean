@@ -5,7 +5,7 @@ public import StdCount
 @[expose] public section
 
 /-!
-# Kernel-checkable cone-partition certificate for `cnt` 
+# A cone-partition certificate for `cnt`, checkable by the Lean kernel 
 
 Computable data: monomials as `List ℕ` (exponent lists), the active variable set as `List ℕ`.  A certificate is a binary
 tree; a split on variable `x` carries two bitmasks selecting which generators are kept (weakening) in the kill child
@@ -166,7 +166,8 @@ theorem check_sound : ∀ (c : Cert) (L : List (List ℕ)) (V : List ℕ), check
       rw [Nat.add_mul, Nat.add_mul]
       omega
 
-/-- the final statement shape used by step 7 -/
+/-- A certificate accepted by `check`, with at most 4 `leaf` nodes of 6 active variables and at most
+1540 of fewer, bounds the number of standard monomials of degree `m` in 24 variables. -/
 theorem bound_of_check (L : List (List ℕ)) (c : Cert) (hc : check 24 L (List.range 24) c = true)
     (h6 : (counts (List.range 24) c).1 ≤ 4) (h5 : (counts (List.range 24) c).2 ≤ 1540) (m : ℕ) :
     cnt (L.map den) (Finset.univ : Finset (Fin 24)) m ≤ 4 * (m + 5).choose 5 + 1540 * (m + 4).choose 4 := by

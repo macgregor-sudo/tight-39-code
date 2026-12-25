@@ -4,8 +4,8 @@ public import NativePhaseCommonHessian
 
 @[expose] public section
 
-/-! Common56 is in the radical of every equilibrium stress Hessian.
-This uses actual zero-family tangents and the exact raw Book equivalence.
+/-! The 52 orbit and 4 common directions are in the radical of every equilibrium stress Hessian.
+This uses actual zero-family tangents and the exact raw tangent equivalence `rawBookEquiv`.
 The result is a real Hessian identity, not yet a complex polynomial coefficient bridge. -/
 
 noncomputable section

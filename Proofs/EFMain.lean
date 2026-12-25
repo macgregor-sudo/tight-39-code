@@ -8,14 +8,16 @@ public import EFSums
 /-!
 # Native exact-frame energy sandwich and equality
 
-For `P : Fin 39 → Albert`, a label equivalence `e : Fin 39 ≃ Fin 13 × Fin 3` with
-`∀ h, Frame (framesOf e P h)`, and the literal hypotheses of the source-admitted
+An *exact-frame configuration* is a `P : Fin 39 → Albert` whose 39 points form thirteen Jordan
+frames, `∀ h, Frame (framesOf e P h)` for a label equivalence `e : Fin 39 ≃ Fin 13 × Fin 3`; the
+overlaps between different frames are arbitrary. For such `P`, under the hypotheses of
 `SupportedStress.NativeFrames.thirteen_frame_overlap_loss_sandwich` (reused, not reproved):
 * `(m/2) D ≤ E39 φ P - E0 φ ≤ (M/2) D`;
 * `E39 φ P = E0 φ ↔ (all 702 cross overlaps = 1/3) ↔ OverlapBound P`;
 * at equality `P` is injective (from purity, self-overlap `1` and `OverlapBound`).
-The baseline is a sharp minimum on this exact-frame/domain-restricted class only. No best curvature
-constant, distance exponent or global optimality among arbitrary 39 pure points is asserted.
+The baseline is a sharp minimum only among these configurations, with cross overlaps in `U`. No best
+curvature constant, distance exponent or global optimality among arbitrary 39 pure points is
+asserted.
 
 References. The 39-point code of thirteen orthogonal triples with cross overlap `1/3` is
 Cohn–Kumar–Minton, arXiv:1308.3188v4, Thm 8.3 (p. 49); they cite its universal optimality
@@ -49,7 +51,7 @@ theorem native_energy_sandwich (P : Fin 39 → Albert) (e : Fin 39 ≃ Fin 13 ×
   exact thirteen_frame_overlap_loss_sandwich (framesOf e P) hframe φ U hU hconvex hφ hbase
     m M hm hcurv hnear
 
-/-- For an exact-frame labelling, all cross overlaps are `1/3` iff the native overlap bound holds. -/
+/-- For an exact-frame labeling, all cross overlaps are `1/3` iff the native overlap bound holds. -/
 theorem cross_eq_third_iff_overlapBound (P : Fin 39 → Albert) (e : Fin 39 ≃ Fin 13 × Fin 3)
     (hframe : ∀ h, Frame (framesOf e P h)) :
     (∀ k : ThirteenCrossPair, thirteenCrossOverlap (framesOf e P) k = 1 / 3) ↔
@@ -125,7 +127,7 @@ theorem energy_eq_baseline_iff_overlapBound (P : Fin 39 → Albert) (e : Fin 39 
   obtain ⟨h1, h2⟩ := native_energy_equality P e hframe φ U hU hconvex hφ hbase m M hm hcurv hnear
   exact h1.trans h2
 
-/-- The baseline is a lower bound on this exact-frame/domain-restricted class. -/
+/-- The baseline is a lower bound for exact-frame configurations with cross overlaps in `U`. -/
 theorem baseline_le_energy (P : Fin 39 → Albert) (e : Fin 39 ≃ Fin 13 × Fin 3)
     (hframe : ∀ h, Frame (framesOf e P h))
     (φ : ℝ → ℝ) (U : Set ℝ) (hU : IsOpen U) (hconvex : Convex ℝ U)
@@ -152,7 +154,7 @@ theorem injective_of_overlapBound {N : ℕ} (P : Fin N → Albert) (hpure : ∀ 
   rw [h1] at h
   norm_num at h
 
-/-- At equality the 39 labelled points are distinct; derived, not assumed. -/
+/-- At equality the 39 labeled points are distinct; derived, not assumed. -/
 theorem injective_of_energy_eq_baseline (P : Fin 39 → Albert) (e : Fin 39 ≃ Fin 13 × Fin 3)
     (hframe : ∀ h, Frame (framesOf e P h))
     (φ : ℝ → ℝ) (U : Set ℝ) (hU : IsOpen U) (hconvex : Convex ℝ U)

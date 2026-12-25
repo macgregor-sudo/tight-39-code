@@ -7,9 +7,9 @@ public import NativePhaseQuadraticBinding
 
 @[expose] public section
 
-/-! Actual pointwise complex D2/D3/D4 witnesses on the proved native pivot locus.
-The80 free coordinates complement the exact retained973 column selection.
-No claim of Laurent coefficients, Book normalization, or the48 Book stresses. -/
+/-! Pointwise complex kernel basis of dimension 80 at phases where the selected minor is nonzero.
+The 80 free coordinates complement the exact retained 973 column selection. No claim of Laurent
+coefficients, of the 24 transverse coordinates, or of the stresses for the 48 quadrics. -/
 
 noncomputable section
 namespace Option2.NativeStress.PhaseKernelA6
@@ -47,7 +47,7 @@ theorem native_linear_slice_on_locus (u : NativePhaseTorus) (hu : u ∈ nativePi
   exists_native_linear_slice u.1 u.2 hu
 
 /-- Applying the same construction to the transpose supplies1211 independent
-pointwise full-row annihilators. These are NOT asserted to be the Book48 family. -/
+pointwise full-row annihilators. These are not asserted to give the 48 quadrics. -/
 theorem exists_native_row_annihilators (ξ : Fin 4 → ℂ) (hξ : IsUnitPhase ξ)
     (hminor : (selectedMinor (nativeJ ξ)).det ≠ 0) :
     ∃ (w : Fin 1211 → Fin 2184 → ℂ) (piv : Fin 1211 → Fin 2184),

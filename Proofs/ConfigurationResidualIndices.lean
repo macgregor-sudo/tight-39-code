@@ -10,14 +10,15 @@ all 741 lexicographic F pairs, and all 78 lexicographic G frame pairs.
 This first-party index adapter implements the typed-row indexing. It
 does not define residual polynomials or prove any native equation, ideal or
 certificate identity. No enumeration table, default lookup or cardinality-only
-equivalence is used. The small grouped-order controls distinguish an earlier
-sample checker's within-first order from the canonical original F row order.
+equivalence is used. The examples at the end distinguish the row order of F used
+here from that of an earlier program, which numbered the pairs within frames first.
 
 Imported finite-equivalence and finite-sum results are from mathlib:
 https://github.com/leanprover-community/mathlib4,
 commit 065356127b1dc0016f66b7283ce0ce2c4055aa55, Apache-2.0.
 No upstream proof body is copied. Thanks to mathlib's contributors for these
-standard results. No release license is assigned to new first-party code.
+standard results.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 “If I have seen further it is by standing on the sholders of Giants.”
 — Isaac Newton, letter to Robert Hooke, 1676.
 Quotation source: https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018
@@ -330,11 +331,11 @@ theorem gNumber_first_cross (b : Fin 3) :
   have h := gNumber_cross_val ⟨(0, 1), by decide⟩ 0 b
   simpa [lexRank] using h
 
-/-- Canonical F row 1445 is `(0,3)`, not the sample checker's third within pair. -/
+/-- Row 1445 of F is the pair `(0,3)`. -/
 theorem canonical_pair_zero_three :
     fNumber (fPair ⟨(0, 3), by decide⟩) = (1445 : Fin 2184) := by decide
 
-/-- The earlier grouped row 1445 is pair `(1,2)` and therefore canonical row 1481. -/
+/-- The pair `(1,2)` is row 1481 of F. -/
 theorem grouped_within_1445_to_canonical :
     fNumber (fPair ⟨(1, 2), by decide⟩) = (1481 : Fin 2184) := by decide
 
@@ -343,7 +344,7 @@ def firstFramePair (p : Pair 3) : Pair 39 :=
   ⟨(⟨p.val.1.val, by have hi := p.val.1.isLt; omega⟩,
     ⟨p.val.2.val, by have hj := p.val.2.isLt; omega⟩), p.property⟩
 
-/-- Grouped row `1443+2` uses the third literal within pair and maps to 1481. -/
+/-- The third pair of points of the first frame, `(1,2)`, is row 1481 of F. -/
 theorem grouped_first_frame_third_pair :
     fNumber (fPair (firstFramePair (withinPair 2))) = (1481 : Fin 2184) := by
   rw [withinPair_two]
@@ -356,7 +357,7 @@ theorem canonical_1445_inverse :
 
 end ConfigurationResidualIndices
 
-/- Public-boundary consumer of the canonical F/G row indices. -/
+/- Declaration types and axiom dependencies of the F/G row indices. -/
 
 
 #check ConfigurationResidualIndices.Pair

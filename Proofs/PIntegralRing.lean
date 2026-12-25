@@ -5,10 +5,10 @@ public import SpanningDescent
 /-!
 # The `p`-integral subring `A_p ⊂ Q12` and its reduction modulo `p`
 
-Purpose. The exact parameters of the quartic certificate (the constants `1/2`, `1/3`, the point,
-the annihilator weights, the slice basis) are elements of `Q12 = ℚ(i, √3)` whose rational
-coordinates have denominators coprime to the prime `p = 1048573`. This module builds the ring
-that carries them both to `ℂ` and to `ZMod p`:
+Purpose. The constants `1/2`, `1/3`, the coordinates of the 39 points, the annihilator weights and
+the slice basis are elements of `Q12 = ℚ(i, √3)` whose rational coordinates have denominators
+coprime to the prime `p = 1048573`. This module builds the ring that carries them both to `ℂ` and
+to `ZMod p`, for the check modulo `p` that a Jacobian minor is nonzero (NativePhasePivotReference):
 
 * `Q12.ratLocalSubring p : Subring ℚ` — rationals whose reduced denominator is coprime to `p`
   (the localisation `ℤ_(p)`), with the reduction `Q12.ratReduceHom p hp : … →+* ZMod p`,

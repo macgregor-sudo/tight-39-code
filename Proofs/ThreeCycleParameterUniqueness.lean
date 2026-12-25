@@ -7,8 +7,9 @@ import all FourierTransport
 # Exact read-back and uniqueness for the tangent constructor
 
 These small inverse identities leave only real-linear packaging and canonical
-finite-index reindexing for the frozen NormalForm equivalence.
-First-party proof; imported mathlib provenance unchanged. No release license assigned.
+finite-index reindexing for the NormalForm equivalence.
+First-party proof; imported mathlib provenance unchanged.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 @[expose] public section

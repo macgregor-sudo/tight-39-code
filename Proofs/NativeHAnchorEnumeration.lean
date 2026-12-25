@@ -11,7 +11,7 @@ open scoped BigOperators
 open NativePolynomial.ConfigurationResiduals PolynomialJets AnchorSupport
 open QuadraticCertificate.ExactCKMConfiguration
 
-/-- Common points0..2, followed by the panel's actual nine labelled points. -/
+/-- The twelve points of quartet i: points 0..2, then the nine points of its other frames. -/
 def anchorPoint (i : Fin 4) (p : Fin 12) : Fin 39 :=
   ⟨if p.val < 3 then p.val else 9 * i.val + p.val, by split_ifs <;> omega⟩
 
@@ -38,8 +38,8 @@ theorem anchorPoint_covers (i : Fin 4) (v : Fin 1053) (hv : AnchorCoordinate i v
     simp only [variableIndex_val, anchorPoint, p, k]
     split_ifs <;> omega
 
-/-- One complete finite panel-component cancellation plus accepted off-anchor
-support gives all1053 columns of that component at the exact fixed point. -/
+/-- The finite cancellation at the twelve points of quartet i, with the support off them,
+gives all1053 columns of that covector at the exact fixed point. -/
 theorem all_columns_of_fast_anchor (i : Fin 4) (a : Fin 3)
     (hzero : ∀ (p : Fin 12) (k : Fin 27),
       fastContraction (rawEntries i a) (hSpec i a) (Q12.lit 1 0 0 0 2) baseQ12

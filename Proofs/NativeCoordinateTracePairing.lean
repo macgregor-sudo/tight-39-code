@@ -19,7 +19,8 @@ imports, https://github.com/macgregor-sudo/compact-albert-recognition at
 40d3b344180d9ddb78aaa2876873377c1e631515. Lean4.35.0-rc2; mathlib
 065356127b1dc0016f66b7283ce0ce2c4055aa55. Thanks to their contributors.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac
-Newton, letter to Robert Hooke,1676. No release license is selected here.
+Newton, letter to Robert Hooke,1676.
+License: Apache-2.0, as declared for this package in formalization.yaml.
 -/
 
 noncomputable section

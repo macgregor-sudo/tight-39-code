@@ -8,7 +8,7 @@ public import FourTopPrimesDimension
 
 /-! Ring-theoretic dimension and localization for the actual fixed-phase
 original-F ideal and its four proved branch kernels. Generic algebra and
-germ-dimension theorems are imported; no fixed-seed native ideal is used.
+germ-dimension theorems are imported; the ideal at the fixed reference phase is not used.
 No ordinary multiplicity or component interpretation is asserted here. -/
 
 noncomputable section

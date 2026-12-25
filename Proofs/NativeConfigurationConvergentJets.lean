@@ -15,7 +15,7 @@ polynomial germ map. The analytic F jet is bounded by the literal polynomial
 G jet at every order. The separate pointed criterion retains explicit
 vanishing of the actual F rows at that same point; no solution is fabricated.
 
-First-party composition of accepted native ideal equality, polynomial/germ
+First-party composition of native ideal equality, polynomial/germ
 evaluation and analytic dimension-transfer APIs. No upstream proof code is
 copied. This is ordinary ideal transport and a surjective-map dimension
 inequality, not a concrete numerical bound or a geometric theorem.
