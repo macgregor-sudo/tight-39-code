@@ -42,10 +42,10 @@
         "Abhinav Kumar",
         "Gregory Minton"
       ],
-      "relationship": "background",
+      "relationship": "formalizes",
       "id": "https://arxiv.org/abs/1308.3188v4",
       "location": "Section 8.2, Theorem 8.3 (configuration), the four-parameter family and Conjecture 8.4 (p. 50); Proposition 2.5 (the bound of 39 points)",
-      "note": "Source of the configuration, the family and the conjecture. The compared statements exclude the conjectured 24-dimensional manifold neighborhood of the original code."
+      "note": "Source of the configuration, the family and the conjecture. The explicit four-parameter construction is formalized: a compared statement verifies that it gives tight codes at every parameter. Conjecture 8.4 is the motivation for the neighborhood obstruction: the compared statements exclude the conjectured 24-dimensional manifold neighborhood of the original code."
     },
     {
       "type": "paper",
